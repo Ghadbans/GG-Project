@@ -5,6 +5,7 @@ const { requireCEOOrAdmin } = require('../Middleware/auth');
 
 // Fleet Routes
 router.get('/active-list', fleetController.getActiveFleets);
+router.post('/auto-link-all', fleetController.autoLinkAllFleetMaintenance);
 router.post('/', fleetController.createFleet);
 router.get('/', fleetController.getAllFleets);
 router.get('/:id', fleetController.getFleetById);
@@ -15,6 +16,7 @@ router.post('/deleteMultiple', requireCEOOrAdmin, fleetController.deleteMultiple
 // Fleet Maintenance Linkage Routes
 router.get('/:id/maintenance', fleetController.getFleetMaintenance);
 router.get('/:id/maintenance-suggestions', fleetController.getFleetMaintenanceSuggestions);
+router.post('/:id/auto-link-maintenance', fleetController.autoLinkMaintenanceForFleet);
 router.post('/:id/link-maintenance', fleetController.linkMaintenanceToFleet);
 router.delete('/:id/maintenance/:maintenanceId', fleetController.unlinkMaintenanceFromFleet);
 

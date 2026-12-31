@@ -53,6 +53,7 @@ import ItemThumbnail from '../../../component/ItemThumbnail';
 import AssetControlReportSection, { DEFAULT_ASSET_CONTROL_REPORT } from './AssetControlReportSection';
 import { CoverLetterEditor } from '../../../component/CoverLetterSection';
 import { notifyWarning } from '../../../utils/nonBlockingDialog';
+import { sanitizeNumericInput } from '../../../utils/fleetUtils';
 
 
 
@@ -520,13 +521,20 @@ function MaintenanceUpdateView() {
     }
     const list = [...items];
     const i = items.findIndex(Item => Item.idRow === idRow)
-    list[i][name] = value;
-    list[i]['totalAmount'] = Math.round((list[i]['itemQty'] * list[i]['itemRate']) * 100) / 100;
-    list[i]['totalCost'] = Math.round((list[i]['itemQty'] * list[i]['itemCost']) * 100) / 100;
-    list[i]['discount'] = list[i]['totalAmount'] * list[i]['itemDiscount'];
+    const numericFields = ['itemQty', 'itemRate', 'itemDiscount', 'itemCost', 'itemBuy'];
+    const cleanValue = numericFields.includes(name) ? sanitizeNumericInput(value) : value;
+    list[i][name] = cleanValue;
+    const qtyNum = parseFloat(list[i]['itemQty']) || 0;
+    const rateNum = parseFloat(list[i]['itemRate']) || 0;
+    const costNum = parseFloat(list[i]['itemCost']) || 0;
+    const discNum = parseFloat(list[i]['itemDiscount']) || 0;
+    const buyNum = parseFloat(list[i]['itemBuy']) || 0;
+    list[i]['totalAmount'] = Math.round((qtyNum * rateNum) * 100) / 100;
+    list[i]['totalCost'] = Math.round((qtyNum * costNum) * 100) / 100;
+    list[i]['discount'] = list[i]['totalAmount'] * discNum;
     list[i]['percentage'] = list[i]['discount'] / 100;
     list[i]['itemAmount'] = Math.round((list[i]['totalAmount'] - list[i]['percentage']) * 100) / 100;
-    list[i]['totalGenerale'] = Math.round((list[i]['itemCost'] * list[i]['itemBuy']) * 100) / 100;
+    list[i]['totalGenerale'] = Math.round((costNum * buyNum) * 100) / 100;
     SetItems(list);
   }
   //addItem

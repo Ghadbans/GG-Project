@@ -171,6 +171,7 @@ const maintenanceSchema= new Schema(
        },
         branchId: { type: String, default: 'HQ' },
         fleetId: { type: Schema.Types.ObjectId, ref: 'Fleet', default: null },
+        fleetUnlinkedIds: [{ type: Schema.Types.ObjectId, ref: 'Fleet' }],
         fleetPlateNumber: { type: String, trim: true, default: '' },
         fleetVehicleName: { type: String, trim: true, default: '' },
         attachedLetter: { type: String, trim: true, default: '' },

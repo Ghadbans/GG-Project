@@ -18,7 +18,8 @@ import axios from 'axios';
 import { ENDPOINT_URL } from '../apiConfig';
 import { useModuleSearchState } from '../hooks/useModuleSearchState';
 import { renderStatusBadge } from '../utils/formatUtils';
-import { Add, Delete, Edit, Visibility, DirectionsCar as DirectionsCarIcon } from '@mui/icons-material';
+import { Add, Delete, Edit, Visibility, DirectionsCar as DirectionsCarIcon, Sync as SyncIcon } from '@mui/icons-material';
+import { toast } from 'react-toastify';
 import dayjs from 'dayjs';
 import { evaluateFleetCompliance, getEffectiveVehicleColor, STANDARD_VEHICLE_COLORS, resolveColorHex } from '../utils/fleetUtils';
 import Loader from '../component/Loader';
@@ -106,6 +107,7 @@ export default function FleetViewAdmin() {
   const [sideBar, setSideBar] = useState(false);
   const [fleets, setFleets] = useState([]);
   const [loadingData, setLoadingData] = useState(true);
+  const [autoLinkingAll, setAutoLinkingAll] = useState(false);
   const {
     searchTerm,
     setSearchTerm,
@@ -307,6 +309,25 @@ export default function FleetViewAdmin() {
     navigate('/LoginSystem');
   };
 
+  const handleAutoLinkAllFleet = async () => {
+    if (autoLinkingAll) return;
+    setAutoLinkingAll(true);
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/fleet/auto-link-all`);
+      const total = res.data?.totalLinkedCount || 0;
+      if (total > 0) {
+        toast.success(res.data?.message || `Auto-linked ${total} maintenance order(s).`);
+      } else {
+        toast.info(res.data?.message || 'All matching maintenance orders are already linked.');
+      }
+      fetchData();
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to auto-link fleet maintenance orders.');
+    } finally {
+      setAutoLinkingAll(false);
+    }
+  };
+
   if (isMobile) {
     return (
       <Box sx={{ p: 2, pb: 6 }}>
@@ -369,7 +390,29 @@ export default function FleetViewAdmin() {
           <Toolbar />
           <Container maxWidth="none" sx={{ mt: 1 }} >
                 <div >
-                  <section style={{ position: 'relative', float: 'right', margin: '10px' }}>
+                  <section style={{ position: 'relative', float: 'right', margin: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <ViewTooltip title="Scan all fleet vehicles and auto-link matching unlinked Maintenance Orders">
+                      <span>
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          disabled={autoLinkingAll}
+                          onClick={handleAutoLinkAllFleet}
+                          startIcon={<SyncIcon />}
+                          sx={{
+                            borderColor: '#0f766e',
+                            color: '#0f766e',
+                            backgroundColor: 'white',
+                            '&:hover': { borderColor: '#115e59', backgroundColor: '#f0fdfa' },
+                            textTransform: 'none',
+                            fontWeight: 700,
+                            fontSize: '12px'
+                          }}
+                        >
+                          {autoLinkingAll ? 'Auto-Linking...' : 'Auto-Link Maintenance'}
+                        </Button>
+                      </span>
+                    </ViewTooltip>
                     <ViewTooltip>
                       <span>
                         <IconButton>

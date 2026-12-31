@@ -26,6 +26,12 @@ let notificationSchema = require("../model/notificationSchema");
 let expenseSchema = require("../model/ExpenseSchema");
 const { buildCustomerFilter, applyCustomerFilter } = require("../utils/customerFilterUtils");
 const { unlockQuotationIfOrphaned } = require("../utils/conversionUnlockUtils");
+const Fleet = require("../model/fleetSchema");
+const {
+  findMatchingFleetForMaintenance,
+  parseCanonicalNumericBackend,
+  sanitizeMaintenanceItemsNumeric
+} = require("../utils/fleetAutoLinkUtils");
 
 // CORS OPTIONS
 var whitelist = ["http://localhost:8080", "http://localhost:4000"];
@@ -464,19 +470,47 @@ Route.route("/create-maintenance").post(async (req, res, next) => {
     const digits = String(finalServiceNumber).padStart(6, '0');
     const finalServiceName = 'M-' + digits;
 
+    // Rule 255: Sanitize accidental "O.4" typos in item quantities & auto-link matching fleet vehicle
+    const sanitizedItems = sanitizeMaintenanceItemsNumeric(items);
+    let resolvedFleetId = req.body.fleetId || null;
+    let resolvedFleetPlate = req.body.fleetPlateNumber || '';
+    let resolvedFleetVehicleName = req.body.fleetVehicleName || '';
+    if (!resolvedFleetId) {
+      try {
+        const matchedFleet = await findMatchingFleetForMaintenance(
+          Fleet,
+          {
+            serialNo,
+            plateNumber: req.body.plateNumber,
+            fleetPlateNumber: resolvedFleetPlate,
+            itemDescriptionInfo,
+            branchId
+          },
+          branchId
+        );
+        if (matchedFleet) {
+          resolvedFleetId = matchedFleet._id;
+          resolvedFleetPlate = matchedFleet.plateNumber || '';
+          resolvedFleetVehicleName = `${matchedFleet.carMake || ''} ${matchedFleet.carModel || ''} (${matchedFleet.plateNumber || ''})`.trim();
+        }
+      } catch (autoLinkErr) {
+        console.error('Auto-link fleet on create-maintenance error (non-blocking):', autoLinkErr.message);
+      }
+    }
+
     const result = await maintenanceSchema.create({
       customerName, serviceNumber: finalServiceNumber,
       serviceName: finalServiceName, serviceDate, laborQty, totalLaborFeesGenerale, action,
       technicianAssign, note, totalLaborFees, laborPercentage, totalDiscount, laborDiscount,
-      visitDate, status, items, itemDescriptionInfo, brand, actionTaken, model,
+      visitDate, status, items: sanitizedItems, itemDescriptionInfo, brand, actionTaken, model,
       warranty, serialNo, defectDescription, adjustment, adjustmentNumber,
       totalInvoice, subTotal, Create, Converted, ReferenceName,
       includeAssetControl: !!includeAssetControl,
       assetControlReport: assetControlReport || {},
       branchId,
-      fleetId: req.body.fleetId || null,
-      fleetPlateNumber: req.body.fleetPlateNumber || '',
-      fleetVehicleName: req.body.fleetVehicleName || '',
+      fleetId: resolvedFleetId,
+      fleetPlateNumber: resolvedFleetPlate,
+      fleetVehicleName: resolvedFleetVehicleName,
       includeLetter: Boolean(includeLetter),
       attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : ''
     });
@@ -581,7 +615,7 @@ Route.route('/technician-update-maintenance/:id').put(async (req, res, next) => 
         const idStr = reqItem.itemName && reqItem.itemName._id ? String(reqItem.itemName._id) : '';
         const prevLine = (reqItem.idRow && existingByRow.get(String(reqItem.idRow))) || (idStr ? existingByItemId.get(idStr) : null);
 
-        const qty = Math.max(0, parseFloat(reqItem.itemQty) || 0);
+        const qty = Math.max(0, parseCanonicalNumericBackend(reqItem.itemQty, 0));
         const rate = parseFloat(reqItem.itemRate) > 0 ? parseFloat(reqItem.itemRate) : (parseFloat(prevLine?.itemRate) || 0);
         const cost = parseFloat(reqItem.itemCost) > 0 ? parseFloat(reqItem.itemCost) : (parseFloat(prevLine?.itemCost) || 0);
         const itemDiscount = reqItem.itemDiscount !== undefined && reqItem.itemDiscount !== ''
@@ -676,6 +710,38 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
     }
     if ('attachedLetter' in updatePayload) {
       updatePayload.attachedLetter = typeof updatePayload.attachedLetter === 'string' ? updatePayload.attachedLetter.trim() : '';
+    }
+
+    // Rule 255: Sanitize accidental "O.4" typos in item quantities on save
+    if (Array.isArray(updatePayload.items)) {
+      updatePayload.items = sanitizeMaintenanceItemsNumeric(updatePayload.items);
+    }
+
+    // Rule 255: Auto-link unlinked maintenance orders when plate/serial/description cleanly matches a fleet vehicle
+    if (
+      updatePayload.fleetId === undefined &&
+      ('serialNo' in updatePayload || 'itemDescriptionInfo' in updatePayload || 'plateNumber' in updatePayload || 'fleetPlateNumber' in updatePayload)
+    ) {
+      try {
+        const existingForFleet = await maintenanceSchema
+          .findById(req.params.id)
+          .select('fleetId fleetUnlinkedIds serialNo itemDescriptionInfo fleetPlateNumber branchId')
+          .lean();
+        if (existingForFleet && !existingForFleet.fleetId) {
+          const candidateDoc = {
+            ...existingForFleet,
+            ...updatePayload
+          };
+          const matchedFleet = await findMatchingFleetForMaintenance(Fleet, candidateDoc, candidateDoc.branchId);
+          if (matchedFleet) {
+            updatePayload.fleetId = matchedFleet._id;
+            updatePayload.fleetPlateNumber = matchedFleet.plateNumber || '';
+            updatePayload.fleetVehicleName = `${matchedFleet.carMake || ''} ${matchedFleet.carModel || ''} (${matchedFleet.plateNumber || ''})`.trim();
+          }
+        }
+      } catch (autoLinkErr) {
+        console.error('Auto-link fleet on update-maintenance error (non-blocking):', autoLinkErr.message);
+      }
     }
 
     // Rule 249 & Rule 250: Unconditionally overwrite assetControlReport.technicianName and $unset legacy

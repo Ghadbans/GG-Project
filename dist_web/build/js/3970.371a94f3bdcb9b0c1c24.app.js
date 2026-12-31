@@ -117,6 +117,25 @@
 
 /***/ },
 
+/***/ 45586
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8m0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4z"
+}), 'Sync'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 53071
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -760,6 +779,8 @@ var InputLabel = __webpack_require__(29571);
 var Select = __webpack_require__(2071);
 // EXTERNAL MODULE: ./node_modules/@mui/material/MenuItem/MenuItem.js + 1 modules
 var MenuItem = __webpack_require__(73896);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
+var Tooltip = __webpack_require__(56655);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TableContainer/TableContainer.js + 1 modules
 var TableContainer = __webpack_require__(33198);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Paper/Paper.js + 2 modules
@@ -776,8 +797,6 @@ var TableCell = __webpack_require__(70691);
 var Checkbox = __webpack_require__(27558);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TableBody/TableBody.js + 1 modules
 var TableBody = __webpack_require__(43884);
-// EXTERNAL MODULE: ./node_modules/@mui/material/Tooltip/Tooltip.js
-var Tooltip = __webpack_require__(56655);
 // EXTERNAL MODULE: ./node_modules/@mui/material/Modal/Modal.js + 3 modules
 var Modal = __webpack_require__(35406);
 // EXTERNAL MODULE: ./node_modules/@mui/material/TextField/TextField.js + 2 modules
@@ -858,6 +877,8 @@ var Build = __webpack_require__(34485);
 /* harmony default export */ const AutoAwesome = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
   d: "m19 9 1.25-2.75L23 5l-2.75-1.25L19 1l-1.25 2.75L15 5l2.75 1.25zm-7.5.5L9 4 6.5 9.5 1 12l5.5 2.5L9 20l2.5-5.5L17 12zM19 15l-1.25 2.75L15 19l2.75 1.25L19 23l1.25-2.75L23 19l-2.75-1.25z"
 }), 'AutoAwesome'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Sync.js
+var Sync = __webpack_require__(45586);
 ;// ./node_modules/@mui/icons-material/esm/Link.js
 "use client";
 
@@ -1166,16 +1187,20 @@ function FleetFormUpdate() {
     _useState46 = _slicedToArray(_useState45, 2),
     linkingOrder = _useState46[0],
     setLinkingOrder = _useState46[1];
-
-  // Slip Modal
   var _useState47 = (0,react.useState)(false),
     _useState48 = _slicedToArray(_useState47, 2),
-    slipModalOpen = _useState48[0],
-    setSlipModalOpen = _useState48[1];
-  var _useState49 = (0,react.useState)(null),
+    autoLinking = _useState48[0],
+    setAutoLinking = _useState48[1];
+
+  // Slip Modal
+  var _useState49 = (0,react.useState)(false),
     _useState50 = _slicedToArray(_useState49, 2),
-    selectedSlipOrder = _useState50[0],
-    setSelectedSlipOrder = _useState50[1];
+    slipModalOpen = _useState50[0],
+    setSlipModalOpen = _useState50[1];
+  var _useState51 = (0,react.useState)(null),
+    _useState52 = _slicedToArray(_useState51, 2),
+    selectedSlipOrder = _useState52[0],
+    setSelectedSlipOrder = _useState52[1];
   var user = (0,es/* useSelector */.d4)(authSlice/* selectCurrentUser */.xu);
   var navigate = (0,dist/* useNavigate */.Zp)();
   (0,react.useEffect)(() => {
@@ -1304,18 +1329,77 @@ function FleetFormUpdate() {
       return _ref7.apply(this, arguments);
     };
   }();
+  var handleAutoLinkOrders = /*#__PURE__*/function () {
+    var _ref8 = _asyncToGenerator(function* () {
+      if (!id || autoLinking) return;
+      setAutoLinking(true);
+      try {
+        var _res$data3;
+        var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id, "/auto-link-maintenance"));
+        var count = ((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.linkedCount) || 0;
+        if (count > 0) {
+          var _res$data4;
+          react_toastify_esm/* toast */.oR.success(((_res$data4 = res.data) === null || _res$data4 === void 0 ? void 0 : _res$data4.message) || "Auto-linked ".concat(count, " matching maintenance order(s)."));
+        } else {
+          var _res$data5;
+          react_toastify_esm/* toast */.oR.info(((_res$data5 = res.data) === null || _res$data5 === void 0 ? void 0 : _res$data5.message) || 'All matching maintenance orders are already linked.');
+        }
+        yield Promise.all([fetchMaintenanceOrders(), fetchSuggestions()]);
+      } catch (err) {
+        var _err$response4;
+        react_toastify_esm/* toast */.oR.error(((_err$response4 = err.response) === null || _err$response4 === void 0 || (_err$response4 = _err$response4.data) === null || _err$response4 === void 0 ? void 0 : _err$response4.message) || 'Failed to auto-link maintenance orders.');
+      } finally {
+        setAutoLinking(false);
+      }
+    });
+    return function handleAutoLinkOrders() {
+      return _ref8.apply(this, arguments);
+    };
+  }();
   var handlePrintSlip = () => {
     var printContent = document.getElementById('printable-maintenance-slip');
     if (!printContent) return;
     var safeServiceName = String((selectedSlipOrder === null || selectedSlipOrder === void 0 ? void 0 : selectedSlipOrder.serviceName) || 'Order').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    var printWindow = window.open('', '', 'width=900,height=700');
-    printWindow.document.write("\n      <html>\n        <head>\n          <title>Maintenance Slip - ".concat(safeServiceName, "</title>\n          <style>\n            body { font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif; padding: 25px; color: #1e293b; }\n            table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }\n            th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; font-size: 13px; }\n            th { background-color: #f1f5f9; font-weight: bold; }\n            .header { border-bottom: 2px solid #202a5a; padding-bottom: 12px; margin-bottom: 15px; }\n            .title { font-size: 20px; font-weight: bold; color: #202a5a; }\n            .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }\n            .total-box { margin-top: 20px; text-align: right; font-size: 16px; font-weight: bold; }\n            @media print {\n              body { padding: 0; }\n              @page { margin: 10mm; }\n            }\n          </style>\n        </head>\n        <body>\n          ").concat(printContent.innerHTML, "\n        </body>\n      </html>\n    "));
-    printWindow.document.close();
-    printWindow.focus();
-    setTimeout(() => {
-      printWindow.print();
-      printWindow.close();
-    }, 250);
+    var htmlDoc = "<!DOCTYPE html>\n      <html>\n        <head>\n          <meta charset=\"utf-8\" />\n          <title>Maintenance Slip - ".concat(safeServiceName, "</title>\n          <style>\n            body { font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif; padding: 24px; color: #1e293b; margin: 0; }\n            table { width: 100%; border-collapse: collapse; margin-top: 12px; margin-bottom: 14px; }\n            th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; font-size: 12.5px; }\n            th { background-color: #f1f5f9; font-weight: bold; }\n            .header { border-bottom: 2px solid #202a5a; padding-bottom: 10px; margin-bottom: 14px; }\n            @media print {\n              body { padding: 0; }\n              @page { margin: 10mm; }\n            }\n          </style>\n        </head>\n        <body>\n          ").concat(printContent.innerHTML, "\n        </body>\n      </html>");
+
+    // Rule 255: Null-safe hidden iframe print helper (works cleanly in Electron Desktop & Web where window.open() returns null)
+    try {
+      var iframe = document.createElement('iframe');
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      iframe.style.visibility = 'hidden';
+      document.body.appendChild(iframe);
+      var frameWin = iframe.contentWindow;
+      var frameDoc = (frameWin === null || frameWin === void 0 ? void 0 : frameWin.document) || iframe.contentDocument;
+      if (!frameDoc || !frameWin) {
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        window.print();
+        return;
+      }
+      frameDoc.open();
+      frameDoc.write(htmlDoc);
+      frameDoc.close();
+      setTimeout(() => {
+        try {
+          frameWin.focus();
+          frameWin.print();
+        } catch (printErr) {
+          console.error('Maintenance Slip print error:', printErr);
+          react_toastify_esm/* toast */.oR.error('Unable to open print dialog.');
+        } finally {
+          setTimeout(() => {
+            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          }, 1500);
+        }
+      }, 250);
+    } catch (err) {
+      console.error('Maintenance Slip print setup error:', err);
+      react_toastify_esm/* toast */.oR.error('Unable to prepare Maintenance Slip for printing.');
+    }
   };
   var renderMaintStatusChip = (st, isConverted) => {
     var upper = String(st || '').toUpperCase();
@@ -1371,13 +1455,13 @@ function FleetFormUpdate() {
     });
   };
   var fetchAccess = /*#__PURE__*/function () {
-    var _ref8 = _asyncToGenerator(function* () {
+    var _ref9 = _asyncToGenerator(function* () {
       try {
         var _user$data;
         var res = yield (0,apiCache/* cachedGet */.Fe)("".concat(apiConfig/* ENDPOINT_URL */.m, "/grantAccess"));
         if (user !== null && user !== void 0 && (_user$data = user.data) !== null && _user$data !== void 0 && _user$data.id) {
-          var _res$data3;
-          var userAccess = (_res$data3 = res.data) === null || _res$data3 === void 0 || (_res$data3 = _res$data3.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.filter(row => row.userID === user.data.id);
+          var _res$data6;
+          var userAccess = (_res$data6 = res.data) === null || _res$data6 === void 0 || (_res$data6 = _res$data6.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.filter(row => row.userID === user.data.id);
           if (userAccess.length > 0) {
             setGrantAccess(userAccess[0].modules);
           }
@@ -1387,15 +1471,15 @@ function FleetFormUpdate() {
       }
     });
     return function fetchAccess() {
-      return _ref8.apply(this, arguments);
+      return _ref9.apply(this, arguments);
     };
   }();
   var fetchBranches = /*#__PURE__*/function () {
-    var _ref9 = _asyncToGenerator(function* () {
+    var _ref0 = _asyncToGenerator(function* () {
       try {
-        var _res$data4;
+        var _res$data7;
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/companyProfile"));
-        if ((_res$data4 = res.data) !== null && _res$data4 !== void 0 && (_res$data4 = _res$data4.data) !== null && _res$data4 !== void 0 && (_res$data4 = _res$data4[0]) !== null && _res$data4 !== void 0 && _res$data4.branches) {
+        if ((_res$data7 = res.data) !== null && _res$data7 !== void 0 && (_res$data7 = _res$data7.data) !== null && _res$data7 !== void 0 && (_res$data7 = _res$data7[0]) !== null && _res$data7 !== void 0 && _res$data7.branches) {
           setBranches(res.data.data[0].branches);
         }
       } catch (error) {
@@ -1403,7 +1487,7 @@ function FleetFormUpdate() {
       }
     });
     return function fetchBranches() {
-      return _ref9.apply(this, arguments);
+      return _ref0.apply(this, arguments);
     };
   }();
   (0,react.useEffect)(() => {
@@ -1417,7 +1501,7 @@ function FleetFormUpdate() {
   var canEdit = isMasterOrCEO || FleetInfoU.length > 0;
   var canDelete = isMasterOrCEO || FleetInfoD.length > 0;
   var fetchFleet = /*#__PURE__*/function () {
-    var _ref0 = _asyncToGenerator(function* () {
+    var _ref1 = _asyncToGenerator(function* () {
       try {
         var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id));
         setFleet(res.data);
@@ -1427,11 +1511,11 @@ function FleetFormUpdate() {
       }
     });
     return function fetchFleet() {
-      return _ref0.apply(this, arguments);
+      return _ref1.apply(this, arguments);
     };
   }();
   var handleStatusChange = /*#__PURE__*/function () {
-    var _ref1 = _asyncToGenerator(function* (e) {
+    var _ref10 = _asyncToGenerator(function* (e) {
       var newStatus = e.target.value;
       setStatus(newStatus);
       try {
@@ -1445,11 +1529,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleStatusChange(_x5) {
-      return _ref1.apply(this, arguments);
+      return _ref10.apply(this, arguments);
     };
   }();
   var handleUpdateCar = /*#__PURE__*/function () {
-    var _ref10 = _asyncToGenerator(function* () {
+    var _ref11 = _asyncToGenerator(function* () {
       try {
         var payload = _objectSpread({}, carData);
         if (payload.chassisNumber && (0,fleetUtils/* isColorWord */.sb)(payload.chassisNumber)) {
@@ -1466,11 +1550,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleUpdateCar() {
-      return _ref10.apply(this, arguments);
+      return _ref11.apply(this, arguments);
     };
   }();
   var handleDeleteCar = /*#__PURE__*/function () {
-    var _ref11 = _asyncToGenerator(function* () {
+    var _ref12 = _asyncToGenerator(function* () {
       if (yield (0,nonBlockingDialog/* confirmAction */.fN)("Are you sure you want to delete this vehicle and all its records?")) {
         try {
           yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id));
@@ -1482,11 +1566,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleDeleteCar() {
-      return _ref11.apply(this, arguments);
+      return _ref12.apply(this, arguments);
     };
   }();
   var handleImageFileChange = /*#__PURE__*/function () {
-    var _ref12 = _asyncToGenerator(function* (e) {
+    var _ref13 = _asyncToGenerator(function* (e) {
       var _e$target$files;
       var file = (_e$target$files = e.target.files) === null || _e$target$files === void 0 ? void 0 : _e$target$files[0];
       if (!file) return;
@@ -1497,7 +1581,7 @@ function FleetFormUpdate() {
       try {
         var reader = new FileReader();
         reader.onload = /*#__PURE__*/function () {
-          var _ref13 = _asyncToGenerator(function* (event) {
+          var _ref14 = _asyncToGenerator(function* (event) {
             var img = new Image();
             img.onload = /*#__PURE__*/_asyncToGenerator(function* () {
               var canvas = document.createElement('canvas');
@@ -1533,7 +1617,7 @@ function FleetFormUpdate() {
             img.src = event.target.result;
           });
           return function (_x7) {
-            return _ref13.apply(this, arguments);
+            return _ref14.apply(this, arguments);
           };
         }();
         reader.readAsDataURL(file);
@@ -1543,11 +1627,11 @@ function FleetFormUpdate() {
       e.target.value = '';
     });
     return function handleImageFileChange(_x6) {
-      return _ref12.apply(this, arguments);
+      return _ref13.apply(this, arguments);
     };
   }();
   var handleRemovePhoto = /*#__PURE__*/function () {
-    var _ref15 = _asyncToGenerator(function* () {
+    var _ref16 = _asyncToGenerator(function* () {
       if (yield (0,nonBlockingDialog/* confirmAction */.fN)('Are you sure you want to remove the vehicle photo?')) {
         try {
           yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id), {
@@ -1563,11 +1647,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleRemovePhoto() {
-      return _ref15.apply(this, arguments);
+      return _ref16.apply(this, arguments);
     };
   }();
   var handleAddDocument = /*#__PURE__*/function () {
-    var _ref16 = _asyncToGenerator(function* () {
+    var _ref17 = _asyncToGenerator(function* () {
       try {
         if (isEditDoc) {
           yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id, "/documents/").concat(docData._id), docData);
@@ -1585,11 +1669,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleAddDocument() {
-      return _ref16.apply(this, arguments);
+      return _ref17.apply(this, arguments);
     };
   }();
   var handleDeleteDocument = /*#__PURE__*/function () {
-    var _ref17 = _asyncToGenerator(function* (docId) {
+    var _ref18 = _asyncToGenerator(function* (docId) {
       if (yield (0,nonBlockingDialog/* confirmAction */.fN)("Are you sure you want to delete this document?")) {
         try {
           yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id, "/documents/").concat(docId));
@@ -1601,11 +1685,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleDeleteDocument(_x8) {
-      return _ref17.apply(this, arguments);
+      return _ref18.apply(this, arguments);
     };
   }();
   var handleAddOilChange = /*#__PURE__*/function () {
-    var _ref18 = _asyncToGenerator(function* () {
+    var _ref19 = _asyncToGenerator(function* () {
       try {
         if (isEditOil) {
           yield axios/* default */.A.put("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id, "/oilChanges/").concat(oilData._id), oilData);
@@ -1623,11 +1707,11 @@ function FleetFormUpdate() {
       }
     });
     return function handleAddOilChange() {
-      return _ref18.apply(this, arguments);
+      return _ref19.apply(this, arguments);
     };
   }();
   var handleDeleteOilChange = /*#__PURE__*/function () {
-    var _ref19 = _asyncToGenerator(function* (oilId) {
+    var _ref20 = _asyncToGenerator(function* (oilId) {
       if (yield (0,nonBlockingDialog/* confirmAction */.fN)("Are you sure you want to delete this oil change log?")) {
         try {
           yield axios/* default */.A.delete("".concat(apiConfig/* ENDPOINT_URL */.m, "/fleet/").concat(id, "/oilChanges/").concat(oilId));
@@ -1639,7 +1723,7 @@ function FleetFormUpdate() {
       }
     });
     return function handleDeleteOilChange(_x9) {
-      return _ref19.apply(this, arguments);
+      return _ref20.apply(this, arguments);
     };
   }();
   if (!fleet) {
@@ -2694,7 +2778,40 @@ function FleetFormUpdate() {
       textTransform: 'none',
       fontWeight: 700
     }
-  }, showSuggestions ? 'Hide Suggestions' : "Smart Match (".concat(suggestions.length, ")")), /*#__PURE__*/react.createElement(Button/* default */.A, {
+  }, showSuggestions ? 'Hide Suggestions' : "Smart Match (".concat(suggestions.length, ")")), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Automatically scan & link unlinked maintenance orders matching this vehicle's Plate # or Chassis #"
+  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    disabled: !canAdd || autoLinking,
+    onClick: handleAutoLinkOrders,
+    startIcon: /*#__PURE__*/react.createElement(Sync/* default */.A, {
+      sx: {
+        animation: autoLinking ? 'spin 1s linear infinite' : 'none',
+        '@keyframes spin': {
+          from: {
+            transform: 'rotate(0deg)'
+          },
+          to: {
+            transform: 'rotate(360deg)'
+          }
+        }
+      }
+    }),
+    sx: {
+      borderColor: '#0f766e',
+      color: '#0f766e',
+      '&:hover': {
+        borderColor: '#115e59',
+        backgroundColor: '#f0fdfa'
+      },
+      fontSize: '11.5px',
+      py: 0.7,
+      px: 1.5,
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, autoLinking ? 'Scanning...' : 'Auto-Link'))), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
     size: "small",
     disabled: !canAdd,
@@ -3563,180 +3680,218 @@ function FleetFormUpdate() {
       mt: 0.5,
       fontWeight: 500
     }
-  }, selectedSlipOrder.actionTaken || selectedSlipOrder.note || 'Repairs performed and tested in workshop.')))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle2",
-    sx: {
-      fontWeight: 700,
-      mb: 1,
-      color: '#1e293b'
-    }
-  }, "Spare Parts & Consumables Replaced"), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
-    component: Paper/* default */.A,
-    sx: {
-      mb: 2,
-      boxShadow: 'none',
-      border: '1px solid #e2e8f0'
-    }
-  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
-    size: "small"
-  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, {
-    sx: {
-      backgroundColor: '#f1f5f9'
-    }
-  }, /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700,
-      width: 40
-    }
-  }, "#"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700
-    }
-  }, "Part / Description"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700,
-      width: 70,
-      textAlign: 'center'
-    }
-  }, "Qty"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700,
-      width: 110,
-      textAlign: 'right'
-    }
-  }, "Rate"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    sx: {
-      fontWeight: 700,
-      width: 110,
-      textAlign: 'right'
-    }
-  }, "Amount"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, selectedSlipOrder.items && selectedSlipOrder.items.length > 0 ? selectedSlipOrder.items.map((item, idx) => {
-    var _item$itemName, _item$itemName2;
-    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
-      key: idx
+  }, selectedSlipOrder.actionTaken || selectedSlipOrder.note || 'Repairs performed and tested in workshop.')))), (() => {
+    var slip = (0,fleetUtils/* normalizeMaintenanceSlipData */.lE)(selectedSlipOrder);
+    var hasItemDiscount = slip.rows.some(r => r.discountPct > 0);
+    return /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle2",
+      sx: {
+        fontWeight: 700,
+        mb: 1,
+        color: '#1e293b'
+      }
+    }, "Spare Parts & Consumables Replaced"), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+      component: Paper/* default */.A,
+      sx: {
+        mb: 2,
+        boxShadow: 'none',
+        border: '1px solid #e2e8f0'
+      }
+    }, /*#__PURE__*/react.createElement(Table/* default */.A, {
+      size: "small"
+    }, /*#__PURE__*/react.createElement(TableHead/* default */.A, {
+      sx: {
+        backgroundColor: '#f1f5f9'
+      }
+    }, /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        width: 40
+      }
+    }, "#"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700
+      }
+    }, "Part / Description"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        width: 95,
+        textAlign: 'center'
+      }
+    }, "Qty"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        width: 105,
+        textAlign: 'right'
+      }
+    }, "Rate"), hasItemDiscount && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        width: 75,
+        textAlign: 'right'
+      }
+    }, "Disc"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        width: 115,
+        textAlign: 'right'
+      }
+    }, "Amount"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, slip.rows.length > 0 ? slip.rows.map((item, idx) => /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: item.id || idx
     }, /*#__PURE__*/react.createElement(TableCell/* default */.A, null, idx + 1), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
       sx: {
         fontWeight: 500
       }
-    }, ((_item$itemName = item.itemName) === null || _item$itemName === void 0 ? void 0 : _item$itemName.itemName) || ((_item$itemName2 = item.itemName) === null || _item$itemName2 === void 0 ? void 0 : _item$itemName2.name) || item.itemName || item.itemDescription || item.description || 'Spare Part'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    }, /*#__PURE__*/react.createElement("div", null, item.name), item.description && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
       sx: {
-        textAlign: 'center'
+        color: '#64748b',
+        display: 'block',
+        lineHeight: 1.25
       }
-    }, item.quantity || 1), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    }, item.description)), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
       sx: {
-        textAlign: 'right'
+        textAlign: 'center',
+        whiteSpace: 'nowrap'
       }
-    }, "$", Number(item.rate || 0).toLocaleString(undefined, {
-      minimumFractionDigits: 2
-    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      sx: {
-        textAlign: 'right',
+    }, /*#__PURE__*/react.createElement("span", null, item.qty, item.unit ? " ".concat(item.unit) : ''), item.hadQtyTypo && /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Normalized from \"".concat(item.rawQty, "\" typo")
+    }, /*#__PURE__*/react.createElement("span", {
+      style: {
+        display: 'block',
+        fontSize: '10px',
+        color: '#b45309',
         fontWeight: 600
       }
-    }, "$", Number(item.amount || (item.quantity || 1) * (item.rate || 0)).toLocaleString(undefined, {
-      minimumFractionDigits: 2
-    })));
-  }) : /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    colSpan: 5,
-    sx: {
-      textAlign: 'center',
-      color: '#94a3b8',
-      py: 2
-    }
-  }, "No individual parts logged (Labor-only service or package repair)"))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'flex-end',
-      mb: 2
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      minWidth: 260,
-      p: 1.5,
-      borderRadius: '8px',
-      backgroundColor: '#f8fafc',
-      border: '1px solid #e2e8f0'
-    }
-  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      mb: 0.5
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#64748b'
-    }
-  }, "Parts Subtotal:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      fontWeight: 600
-    }
-  }, "$", Number(selectedSlipOrder.subTotal || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2
-  }))), Number(selectedSlipOrder.totalLaborFeesGenerale || selectedSlipOrder.totalLaborFees || 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      mb: 0.5
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#64748b'
-    }
-  }, "Labor Fees:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      fontWeight: 600
-    }
-  }, "+$", Number(selectedSlipOrder.totalLaborFeesGenerale || selectedSlipOrder.totalLaborFees || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2
-  }))), Number(selectedSlipOrder.totalDiscount || 0) > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      mb: 0.5
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      color: '#dc2626'
-    }
-  }, "Discount:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "caption",
-    sx: {
-      fontWeight: 600,
-      color: '#dc2626'
-    }
-  }, "-$", Number(selectedSlipOrder.totalDiscount || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2
-  }))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
-    sx: {
-      my: 0.8
-    }
-  }), /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      justifyContent: 'space-between',
-      alignItems: 'center'
-    }
-  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle2",
-    sx: {
-      fontWeight: 700,
-      color: '#0f172a'
-    }
-  }, "Total Maintenance Cost:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
-    variant: "subtitle1",
-    sx: {
-      fontWeight: 800,
-      color: '#15803d'
-    }
-  }, "$", Number(selectedSlipOrder.totalInvoice || selectedSlipOrder.subTotal || 0).toLocaleString(undefined, {
-    minimumFractionDigits: 2
-  }))))))), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
+    }, "(was ", item.rawQty, ")"))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        textAlign: 'right',
+        whiteSpace: 'nowrap'
+      }
+    }, "$", Number(item.rate || 0).toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 3
+    })), hasItemDiscount && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        textAlign: 'right',
+        whiteSpace: 'nowrap',
+        color: item.discountPct > 0 ? '#dc2626' : '#64748b'
+      }
+    }, item.discountPct > 0 ? "".concat(item.discountPct, "%") : '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        textAlign: 'right',
+        fontWeight: 600,
+        whiteSpace: 'nowrap'
+      }
+    }, "$", Number(item.amount || 0).toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    })))) : /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      colSpan: hasItemDiscount ? 6 : 5,
+      sx: {
+        textAlign: 'center',
+        color: '#94a3b8',
+        py: 2
+      }
+    }, "No individual parts logged (Labor-only service or package repair)"))))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'flex-end',
+        mb: 2
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        minWidth: 270,
+        p: 1.5,
+        borderRadius: '8px',
+        backgroundColor: '#f8fafc',
+        border: '1px solid #e2e8f0'
+      }
+    }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        mb: 0.5
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      sx: {
+        color: '#64748b'
+      }
+    }, "Parts Subtotal:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      sx: {
+        fontWeight: 600
+      }
+    }, "$", slip.partsSubtotal.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }))), slip.grossLabor > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        mb: 0.5
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      sx: {
+        color: '#64748b'
+      }
+    }, "Labor Fees:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      sx: {
+        fontWeight: 600
+      }
+    }, "+$", slip.grossLabor.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }))), slip.laborDiscountAmount > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        mb: 0.5
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      sx: {
+        color: '#dc2626'
+      }
+    }, "Discount", slip.laborDiscountPct > 0 ? " (".concat(slip.laborDiscountPct, "%)") : '', ":"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "caption",
+      sx: {
+        fontWeight: 600,
+        color: '#dc2626'
+      }
+    }, "-$", slip.laborDiscountAmount.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }))), /*#__PURE__*/react.createElement(Divider/* default */.A, {
+      sx: {
+        my: 0.8
+      }
+    }), /*#__PURE__*/react.createElement(Box/* default */.A, {
+      sx: {
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center'
+      }
+    }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle2",
+      sx: {
+        fontWeight: 700,
+        color: '#0f172a'
+      }
+    }, "Total Maintenance Cost:"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+      variant: "subtitle1",
+      sx: {
+        fontWeight: 800,
+        color: '#15803d'
+      }
+    }, "$", slip.totalCost.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    }))))));
+  })())), /*#__PURE__*/react.createElement(DialogActions/* default */.A, {
     sx: {
       px: 3,
       pb: 2,
@@ -3771,11 +3926,13 @@ function FleetFormUpdate() {
 /* harmony export */   $y: () => (/* binding */ getEffectiveVehicleColor),
 /* harmony export */   Hx: () => (/* binding */ evaluateFleetCompliance),
 /* harmony export */   Os: () => (/* binding */ STANDARD_VEHICLE_COLORS),
+/* harmony export */   Tk: () => (/* binding */ sanitizeNumericInput),
 /* harmony export */   bO: () => (/* binding */ resolveColorHex),
+/* harmony export */   lE: () => (/* binding */ normalizeMaintenanceSlipData),
 /* harmony export */   sb: () => (/* binding */ isColorWord),
 /* harmony export */   u_: () => (/* binding */ isTruckVehicle)
 /* harmony export */ });
-/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK */
+/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK, parseCanonicalNumeric */
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
 
@@ -4207,6 +4364,136 @@ function evaluateFleetCompliance(car) {
     expiringSoonDocs,
     checklist,
     requiredList
+  };
+}
+
+/**
+ * Parses numeric values while normalizing accidental letter O/o typed in place of digit 0
+ * (e.g., "O.4" -> 0.4, "o.5" -> 0.5, "0,4" -> 0.4) so quantities are never silently zeroed out.
+ */
+function parseCanonicalNumeric(raw) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+  if (raw === null || raw === undefined || raw === '') return fallback;
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : fallback;
+  var trimmed = String(raw).trim();
+  if (!trimmed) return fallback;
+  var normalized = /^[+-]?[0-9Oo]*[.,]?[0-9Oo]+$/.test(trimmed) ? trimmed.replace(/[Oo]/g, '0').replace(/,/g, '.') : trimmed;
+  var n = Number(normalized);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/**
+ * Live input sanitizer for numeric fields (itemQty, itemRate, itemDiscount, itemCost, itemBuy).
+ * Replaces accidental letter O/o with digit 0 and comma with decimal point so users can type cleanly.
+ */
+function sanitizeNumericInput(raw) {
+  if (typeof raw !== 'string') return raw;
+  if (/^[+-]?[0-9Oo]*[.,]?[0-9Oo]*$/.test(raw.trim())) {
+    return raw.replace(/[Oo]/g, '0').replace(/,/g, '.');
+  }
+  return raw;
+}
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+/**
+ * Canonical Maintenance Slip normalizer (Rule 255).
+ * - Maps canonical Maintenance Order item fields (`itemQty`, `unit`, `itemRate`, `itemDiscount`, `itemAmount`)
+ *   with fallbacks for legacy shapes (`quantity`, `rate`, `price`, `amount`).
+ * - Handles `EMPTY` custom-description rows properly (displays `itemDescription` instead of "EMPTY" and
+ *   filters out truly blank placeholder rows).
+ * - Normalizes accidental "O.4" typos in quantities so amounts compute cleanly.
+ * - Computes canonical Labor Fees & Discount ($ amount = grossLabor * (laborDiscount / 100) or `laborPercentage`,
+ *   NEVER raw `totalDiscount` which stores `labor * pct` before dividing by 100).
+ */
+function normalizeMaintenanceSlipData(order) {
+  if (!order || typeof order !== 'object') {
+    return {
+      rows: [],
+      partsSubtotal: 0,
+      grossLabor: 0,
+      laborDiscountPct: 0,
+      laborDiscountAmount: 0,
+      netLabor: 0,
+      totalCost: 0,
+      hadAnyQtyTypo: false
+    };
+  }
+  var rawItems = Array.isArray(order.items) ? order.items : [];
+  var rows = [];
+  var hadAnyQtyTypo = false;
+  for (var i = 0; i < rawItems.length; i++) {
+    var item = rawItems[i];
+    if (!item || typeof item !== 'object') continue;
+    var rawNameObj = item.itemName;
+    var rawNameStr = typeof rawNameObj === 'object' && rawNameObj !== null ? String(rawNameObj.itemName || rawNameObj.name || '').trim() : String(rawNameObj || '').trim();
+    var descStr = String(item.itemDescription || item.description || item.newDescription || '').trim();
+    var isEmptyName = !rawNameStr || rawNameStr.toUpperCase() === 'EMPTY';
+    var rawQtyVal = item.itemQty !== undefined && item.itemQty !== null && item.itemQty !== '' ? item.itemQty : item.quantity !== undefined && item.quantity !== null && item.quantity !== '' ? item.quantity : 0;
+    var qty = Math.max(0, parseCanonicalNumeric(rawQtyVal, 0));
+    var hadQtyTypo = typeof rawQtyVal === 'string' && /[Oo]/.test(rawQtyVal) && qty > 0;
+    if (hadQtyTypo) hadAnyQtyTypo = true;
+    var unit = String(item.unit || item.itemUnit || (typeof rawNameObj === 'object' && rawNameObj !== null ? rawNameObj.unit || '' : '')).trim().toUpperCase();
+    var rate = parseCanonicalNumeric(item.itemRate !== undefined && item.itemRate !== '' ? item.itemRate : item.rate !== undefined ? item.rate : item.price, 0);
+    var discountPct = parseCanonicalNumeric(item.itemDiscount !== undefined && item.itemDiscount !== '' ? item.itemDiscount : item.discountPct, 0);
+    var grossLine = round2(qty * rate);
+    var netLineComputed = round2(grossLine - grossLine * discountPct / 100);
+    var storedAmt = parseCanonicalNumeric(item.itemAmount !== undefined && item.itemAmount !== '' ? item.itemAmount : item.amount, NaN);
+    var amount = void 0;
+    if (hadQtyTypo && netLineComputed > 0 && (!Number.isFinite(storedAmt) || storedAmt === 0)) {
+      amount = netLineComputed;
+    } else if (Number.isFinite(storedAmt) && (storedAmt > 0 || netLineComputed === 0)) {
+      amount = round2(storedAmt);
+    } else {
+      amount = netLineComputed;
+    }
+
+    // Filter out truly blank EMPTY placeholder rows (no description, no rate, no amount)
+    if (isEmptyName && !descStr && rate === 0 && amount === 0) {
+      continue;
+    }
+    var displayName = !isEmptyName ? rawNameStr : descStr || 'Service / Spare Part';
+    var displaySubtext = !isEmptyName && descStr && descStr.toUpperCase() !== rawNameStr.toUpperCase() ? descStr : '';
+    rows.push({
+      id: item.idRow || item._id || "row-".concat(i),
+      name: displayName,
+      description: displaySubtext,
+      qty,
+      rawQty: String(rawQtyVal),
+      hadQtyTypo,
+      unit,
+      rate,
+      discountPct,
+      amount
+    });
+  }
+  var partsSubtotal = rows.length > 0 ? round2(rows.reduce((sum, r) => sum + r.amount, 0)) : round2(parseCanonicalNumeric(order.subTotal, 0));
+  var laborQty = parseCanonicalNumeric(order.laborQty, 0);
+  var adjustmentNumber = parseCanonicalNumeric(order.adjustmentNumber, 0);
+  var grossLaborRaw = parseCanonicalNumeric(order.totalLaborFees, 0);
+  var grossLabor = grossLaborRaw > 0 ? round2(grossLaborRaw) : round2(adjustmentNumber * laborQty);
+  var laborDiscountPct = parseCanonicalNumeric(order.laborDiscount, 0);
+  var storedLaborDiscountAmt = parseCanonicalNumeric(order.laborPercentage, NaN);
+  var laborDiscountAmount = 0;
+  if (grossLabor > 0 && laborDiscountPct > 0) {
+    laborDiscountAmount = round2(grossLabor * (laborDiscountPct / 100));
+  } else if (Number.isFinite(storedLaborDiscountAmt) && storedLaborDiscountAmt > 0 && (grossLabor === 0 || storedLaborDiscountAmt <= grossLabor)) {
+    laborDiscountAmount = round2(storedLaborDiscountAmt);
+  }
+  var netLabor = round2(Math.max(0, grossLabor - laborDiscountAmount));
+  var storedTotal = parseCanonicalNumeric(order.totalInvoice, NaN);
+  var computedTotal = round2(partsSubtotal + netLabor);
+  var totalCost = hadAnyQtyTypo ? computedTotal : Number.isFinite(storedTotal) && storedTotal > 0 ? round2(storedTotal) : computedTotal;
+  return {
+    rows,
+    partsSubtotal,
+    grossLabor,
+    laborDiscountPct,
+    laborDiscountAmount,
+    netLabor,
+    totalCost,
+    hadAnyQtyTypo
   };
 }
 

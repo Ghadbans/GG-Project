@@ -40,6 +40,26 @@
 
 /***/ },
 
+/***/ 45586
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8m0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4z"
+}), 'Sync'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 53071
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -678,21 +698,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _utils_formatUtils__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(37402);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(99682);
 /* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(27341);
-/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(52653);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(74353);
-/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_32___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_32__);
-/* harmony import */ var _utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(95025);
-/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(65821);
-/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(13561);
-/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(32005);
-/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(40301);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(20453);
-/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_38___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_38__);
-/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(14519);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(45663);
-/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(53071);
-/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(83818);
-/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(95236);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(45586);
+/* harmony import */ var _mui_icons_material__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(52653);
+/* harmony import */ var react_toastify__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(99571);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(74353);
+/* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_34___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_34__);
+/* harmony import */ var _utils_fleetUtils__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(95025);
+/* harmony import */ var _component_Loader__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(65821);
+/* harmony import */ var react_redux__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(13561);
+/* harmony import */ var _features_auth_authSlice__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(32005);
+/* harmony import */ var _component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(40301);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(20453);
+/* harmony import */ var _img_no_data_png__WEBPACK_IMPORTED_MODULE_40___default = /*#__PURE__*/__webpack_require__.n(_img_no_data_png__WEBPACK_IMPORTED_MODULE_40__);
+/* harmony import */ var _mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(14519);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(45663);
+/* harmony import */ var _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(53071);
+/* harmony import */ var _MessageAdminView__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(83818);
+/* harmony import */ var _NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_45__ = __webpack_require__(95236);
 var _excluded = ["className"];
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
@@ -711,6 +733,7 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -838,25 +861,29 @@ function FleetViewAdmin() {
     _useState6 = _slicedToArray(_useState5, 2),
     loadingData = _useState6[0],
     setLoadingData = _useState6[1];
+  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState8 = _slicedToArray(_useState7, 2),
+    autoLinkingAll = _useState8[0],
+    setAutoLinkingAll = _useState8[1];
   var _useModuleSearchState = (0,_hooks_useModuleSearchState__WEBPACK_IMPORTED_MODULE_27__/* .useModuleSearchState */ .pi)('fleet'),
     searchTerm = _useModuleSearchState.searchTerm,
     setSearchTerm = _useModuleSearchState.setSearchTerm,
     page = _useModuleSearchState.page,
     setPage = _useModuleSearchState.setPage;
   var limit = 100;
-  var _useState7 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
-    _useState8 = _slicedToArray(_useState7, 2),
-    totalPage = _useState8[0],
-    setTotalPage = _useState8[1];
-  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(searchTerm),
+  var _useState9 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(1),
     _useState0 = _slicedToArray(_useState9, 2),
-    debouncedSearchTerm = _useState0[0],
-    setDebouncedSearchTerm = _useState0[1];
-  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    totalPage = _useState0[0],
+    setTotalPage = _useState0[1];
+  var _useState1 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(searchTerm),
     _useState10 = _slicedToArray(_useState1, 2),
-    totalItemCount = _useState10[0],
-    setTotalItemCount = _useState10[1];
-  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_35__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_36__/* .selectCurrentUser */ .xu);
+    debouncedSearchTerm = _useState10[0],
+    setDebouncedSearchTerm = _useState10[1];
+  var _useState11 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(0),
+    _useState12 = _slicedToArray(_useState11, 2),
+    totalItemCount = _useState12[0],
+    setTotalItemCount = _useState12[1];
+  var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_37__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_38__/* .selectCurrentUser */ .xu);
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_6__/* .useNavigate */ .Zp)();
   var toggleDrawer = () => {
     setSideBar(!sideBar);
@@ -942,15 +969,15 @@ function FleetViewAdmin() {
     headerName: 'Vehicle Color',
     flex: 1,
     minWidth: 120,
-    valueGetter: params => (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .getEffectiveVehicleColor */ .$y)(params.row),
+    valueGetter: params => (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_35__/* .getEffectiveVehicleColor */ .$y)(params.row),
     renderCell: params => {
-      var colorName = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .getEffectiveVehicleColor */ .$y)(params.row);
+      var colorName = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_35__/* .getEffectiveVehicleColor */ .$y)(params.row);
       if (!colorName) return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
         style: {
           color: '#94a3b8'
         }
       }, "\u2014");
-      var _resolveColorHex = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .resolveColorHex */ .bO)(colorName),
+      var _resolveColorHex = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_35__/* .resolveColorHex */ .bO)(colorName),
         hex = _resolveColorHex.hex,
         border = _resolveColorHex.border;
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
@@ -994,7 +1021,7 @@ function FleetViewAdmin() {
     flex: 1.5,
     minWidth: 170,
     renderCell: params => {
-      var compliance = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .evaluateFleetCompliance */ .Hx)(params.row);
+      var compliance = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_35__/* .evaluateFleetCompliance */ .Hx)(params.row);
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
         title: compliance.tooltip,
         placement: "top"
@@ -1079,7 +1106,7 @@ function FleetViewAdmin() {
         }
       }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("div", {
         className: "viewButton"
-      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null)))));
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_32__/* ["default"] */ .A, null)))));
     }
   }];
   var handleLogout = () => {
@@ -1087,6 +1114,33 @@ function FleetViewAdmin() {
     localStorage.removeItem('expiration');
     navigate('/LoginSystem');
   };
+  var handleAutoLinkAllFleet = /*#__PURE__*/function () {
+    var _ref6 = _asyncToGenerator(function* () {
+      if (autoLinkingAll) return;
+      setAutoLinkingAll(true);
+      try {
+        var _res$data;
+        var res = yield axios__WEBPACK_IMPORTED_MODULE_25__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_26__/* .ENDPOINT_URL */ .m, "/fleet/auto-link-all"));
+        var total = ((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.totalLinkedCount) || 0;
+        if (total > 0) {
+          var _res$data2;
+          react_toastify__WEBPACK_IMPORTED_MODULE_33__/* .toast */ .oR.success(((_res$data2 = res.data) === null || _res$data2 === void 0 ? void 0 : _res$data2.message) || "Auto-linked ".concat(total, " maintenance order(s)."));
+        } else {
+          var _res$data3;
+          react_toastify__WEBPACK_IMPORTED_MODULE_33__/* .toast */ .oR.info(((_res$data3 = res.data) === null || _res$data3 === void 0 ? void 0 : _res$data3.message) || 'All matching maintenance orders are already linked.');
+        }
+        fetchData();
+      } catch (err) {
+        var _err$response;
+        react_toastify__WEBPACK_IMPORTED_MODULE_33__/* .toast */ .oR.error(((_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to auto-link fleet maintenance orders.');
+      } finally {
+        setAutoLinkingAll(false);
+      }
+    });
+    return function handleAutoLinkAllFleet() {
+      return _ref6.apply(this, arguments);
+    };
+  }();
   if (isMobile) {
     return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_8__/* ["default"] */ .A, {
       sx: {
@@ -1140,7 +1194,7 @@ function FleetViewAdmin() {
     sx: {
       display: 'flex'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_CssBaseline__WEBPACK_IMPORTED_MODULE_41__/* ["default"] */ .Ay, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(AppBar, {
     position: "absolute",
     open: sideBar,
     style: {
@@ -1168,13 +1222,13 @@ function FleetViewAdmin() {
     sx: {
       flexGrow: 1
     }
-  }, "Fleet Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_43__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_42__/* ["default"] */ .A, {
+  }, "Fleet Management"), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_NotificationVIewInfo__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A, null), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_MessageAdminView__WEBPACK_IMPORTED_MODULE_44__/* ["default"] */ .A, {
     name: user === null || user === void 0 || (_user$data = user.data) === null || _user$data === void 0 ? void 0 : _user$data.userName,
     role: user === null || user === void 0 || (_user$data2 = user.data) === null || _user$data2 === void 0 ? void 0 : _user$data2.role
   }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, {
     color: "inherit",
     onClick: handleLogout
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_37__/* ["default"] */ .A, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_component_NetworkLogoutIcon__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
     style: {
       color: 'white'
     }
@@ -1214,9 +1268,32 @@ function FleetViewAdmin() {
     style: {
       position: 'relative',
       float: 'right',
-      margin: '10px'
+      margin: '10px',
+      display: 'flex',
+      alignItems: 'center',
+      gap: '8px'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_5__/* .NavLink */ .k2, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, {
+    title: "Scan all fleet vehicles and auto-link matching unlinked Maintenance Orders"
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .A, {
+    variant: "outlined",
+    size: "small",
+    disabled: autoLinkingAll,
+    onClick: handleAutoLinkAllFleet,
+    startIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material__WEBPACK_IMPORTED_MODULE_31__/* ["default"] */ .A, null),
+    sx: {
+      borderColor: '#0f766e',
+      color: '#0f766e',
+      backgroundColor: 'white',
+      '&:hover': {
+        borderColor: '#115e59',
+        backgroundColor: '#f0fdfa'
+      },
+      textTransform: 'none',
+      fontWeight: 700,
+      fontSize: '12px'
+    }
+  }, autoLinkingAll ? 'Auto-Linking...' : 'Auto-Link Maintenance'))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(ViewTooltip, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_12__/* ["default"] */ .A, null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(react_router_dom__WEBPACK_IMPORTED_MODULE_5__/* .NavLink */ .k2, {
     to: '/FleetFormView',
     className: "LinkName"
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
@@ -1238,11 +1315,11 @@ function FleetViewAdmin() {
         }
       }
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_40__/* .DataGrid */ .zh, {
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_x_data_grid__WEBPACK_IMPORTED_MODULE_42__/* .DataGrid */ .zh, {
     rowHeight: 52,
     getRowClassName: params => {
       if (params.row.status !== 'Running') return '';
-      var compliance = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_33__/* .evaluateFleetCompliance */ .Hx)(params.row);
+      var compliance = (0,_utils_fleetUtils__WEBPACK_IMPORTED_MODULE_35__/* .evaluateFleetCompliance */ .Hx)(params.row);
       if (compliance.severity === 'error') return 'super-app-theme--Expiring';
       if (compliance.severity === 'warning') return 'row-expiring-soon';
       return '';
@@ -1258,7 +1335,7 @@ function FleetViewAdmin() {
     columns: columns,
     loading: loadingData,
     slots: {
-      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_41__/* .GridToolbar */ .O
+      toolbar: _mui_x_data_grid__WEBPACK_IMPORTED_MODULE_43__/* .GridToolbar */ .O
     },
     getRowId: row => row._id,
     slotProps: {
@@ -1299,11 +1376,13 @@ function FleetViewAdmin() {
 /* harmony export */   $y: () => (/* binding */ getEffectiveVehicleColor),
 /* harmony export */   Hx: () => (/* binding */ evaluateFleetCompliance),
 /* harmony export */   Os: () => (/* binding */ STANDARD_VEHICLE_COLORS),
+/* harmony export */   Tk: () => (/* binding */ sanitizeNumericInput),
 /* harmony export */   bO: () => (/* binding */ resolveColorHex),
+/* harmony export */   lE: () => (/* binding */ normalizeMaintenanceSlipData),
 /* harmony export */   sb: () => (/* binding */ isColorWord),
 /* harmony export */   u_: () => (/* binding */ isTruckVehicle)
 /* harmony export */ });
-/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK */
+/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK, parseCanonicalNumeric */
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
 
@@ -1735,6 +1814,136 @@ function evaluateFleetCompliance(car) {
     expiringSoonDocs,
     checklist,
     requiredList
+  };
+}
+
+/**
+ * Parses numeric values while normalizing accidental letter O/o typed in place of digit 0
+ * (e.g., "O.4" -> 0.4, "o.5" -> 0.5, "0,4" -> 0.4) so quantities are never silently zeroed out.
+ */
+function parseCanonicalNumeric(raw) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+  if (raw === null || raw === undefined || raw === '') return fallback;
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : fallback;
+  var trimmed = String(raw).trim();
+  if (!trimmed) return fallback;
+  var normalized = /^[+-]?[0-9Oo]*[.,]?[0-9Oo]+$/.test(trimmed) ? trimmed.replace(/[Oo]/g, '0').replace(/,/g, '.') : trimmed;
+  var n = Number(normalized);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/**
+ * Live input sanitizer for numeric fields (itemQty, itemRate, itemDiscount, itemCost, itemBuy).
+ * Replaces accidental letter O/o with digit 0 and comma with decimal point so users can type cleanly.
+ */
+function sanitizeNumericInput(raw) {
+  if (typeof raw !== 'string') return raw;
+  if (/^[+-]?[0-9Oo]*[.,]?[0-9Oo]*$/.test(raw.trim())) {
+    return raw.replace(/[Oo]/g, '0').replace(/,/g, '.');
+  }
+  return raw;
+}
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+/**
+ * Canonical Maintenance Slip normalizer (Rule 255).
+ * - Maps canonical Maintenance Order item fields (`itemQty`, `unit`, `itemRate`, `itemDiscount`, `itemAmount`)
+ *   with fallbacks for legacy shapes (`quantity`, `rate`, `price`, `amount`).
+ * - Handles `EMPTY` custom-description rows properly (displays `itemDescription` instead of "EMPTY" and
+ *   filters out truly blank placeholder rows).
+ * - Normalizes accidental "O.4" typos in quantities so amounts compute cleanly.
+ * - Computes canonical Labor Fees & Discount ($ amount = grossLabor * (laborDiscount / 100) or `laborPercentage`,
+ *   NEVER raw `totalDiscount` which stores `labor * pct` before dividing by 100).
+ */
+function normalizeMaintenanceSlipData(order) {
+  if (!order || typeof order !== 'object') {
+    return {
+      rows: [],
+      partsSubtotal: 0,
+      grossLabor: 0,
+      laborDiscountPct: 0,
+      laborDiscountAmount: 0,
+      netLabor: 0,
+      totalCost: 0,
+      hadAnyQtyTypo: false
+    };
+  }
+  var rawItems = Array.isArray(order.items) ? order.items : [];
+  var rows = [];
+  var hadAnyQtyTypo = false;
+  for (var i = 0; i < rawItems.length; i++) {
+    var item = rawItems[i];
+    if (!item || typeof item !== 'object') continue;
+    var rawNameObj = item.itemName;
+    var rawNameStr = typeof rawNameObj === 'object' && rawNameObj !== null ? String(rawNameObj.itemName || rawNameObj.name || '').trim() : String(rawNameObj || '').trim();
+    var descStr = String(item.itemDescription || item.description || item.newDescription || '').trim();
+    var isEmptyName = !rawNameStr || rawNameStr.toUpperCase() === 'EMPTY';
+    var rawQtyVal = item.itemQty !== undefined && item.itemQty !== null && item.itemQty !== '' ? item.itemQty : item.quantity !== undefined && item.quantity !== null && item.quantity !== '' ? item.quantity : 0;
+    var qty = Math.max(0, parseCanonicalNumeric(rawQtyVal, 0));
+    var hadQtyTypo = typeof rawQtyVal === 'string' && /[Oo]/.test(rawQtyVal) && qty > 0;
+    if (hadQtyTypo) hadAnyQtyTypo = true;
+    var unit = String(item.unit || item.itemUnit || (typeof rawNameObj === 'object' && rawNameObj !== null ? rawNameObj.unit || '' : '')).trim().toUpperCase();
+    var rate = parseCanonicalNumeric(item.itemRate !== undefined && item.itemRate !== '' ? item.itemRate : item.rate !== undefined ? item.rate : item.price, 0);
+    var discountPct = parseCanonicalNumeric(item.itemDiscount !== undefined && item.itemDiscount !== '' ? item.itemDiscount : item.discountPct, 0);
+    var grossLine = round2(qty * rate);
+    var netLineComputed = round2(grossLine - grossLine * discountPct / 100);
+    var storedAmt = parseCanonicalNumeric(item.itemAmount !== undefined && item.itemAmount !== '' ? item.itemAmount : item.amount, NaN);
+    var amount = void 0;
+    if (hadQtyTypo && netLineComputed > 0 && (!Number.isFinite(storedAmt) || storedAmt === 0)) {
+      amount = netLineComputed;
+    } else if (Number.isFinite(storedAmt) && (storedAmt > 0 || netLineComputed === 0)) {
+      amount = round2(storedAmt);
+    } else {
+      amount = netLineComputed;
+    }
+
+    // Filter out truly blank EMPTY placeholder rows (no description, no rate, no amount)
+    if (isEmptyName && !descStr && rate === 0 && amount === 0) {
+      continue;
+    }
+    var displayName = !isEmptyName ? rawNameStr : descStr || 'Service / Spare Part';
+    var displaySubtext = !isEmptyName && descStr && descStr.toUpperCase() !== rawNameStr.toUpperCase() ? descStr : '';
+    rows.push({
+      id: item.idRow || item._id || "row-".concat(i),
+      name: displayName,
+      description: displaySubtext,
+      qty,
+      rawQty: String(rawQtyVal),
+      hadQtyTypo,
+      unit,
+      rate,
+      discountPct,
+      amount
+    });
+  }
+  var partsSubtotal = rows.length > 0 ? round2(rows.reduce((sum, r) => sum + r.amount, 0)) : round2(parseCanonicalNumeric(order.subTotal, 0));
+  var laborQty = parseCanonicalNumeric(order.laborQty, 0);
+  var adjustmentNumber = parseCanonicalNumeric(order.adjustmentNumber, 0);
+  var grossLaborRaw = parseCanonicalNumeric(order.totalLaborFees, 0);
+  var grossLabor = grossLaborRaw > 0 ? round2(grossLaborRaw) : round2(adjustmentNumber * laborQty);
+  var laborDiscountPct = parseCanonicalNumeric(order.laborDiscount, 0);
+  var storedLaborDiscountAmt = parseCanonicalNumeric(order.laborPercentage, NaN);
+  var laborDiscountAmount = 0;
+  if (grossLabor > 0 && laborDiscountPct > 0) {
+    laborDiscountAmount = round2(grossLabor * (laborDiscountPct / 100));
+  } else if (Number.isFinite(storedLaborDiscountAmt) && storedLaborDiscountAmt > 0 && (grossLabor === 0 || storedLaborDiscountAmt <= grossLabor)) {
+    laborDiscountAmount = round2(storedLaborDiscountAmt);
+  }
+  var netLabor = round2(Math.max(0, grossLabor - laborDiscountAmount));
+  var storedTotal = parseCanonicalNumeric(order.totalInvoice, NaN);
+  var computedTotal = round2(partsSubtotal + netLabor);
+  var totalCost = hadAnyQtyTypo ? computedTotal : Number.isFinite(storedTotal) && storedTotal > 0 ? round2(storedTotal) : computedTotal;
+  return {
+    rows,
+    partsSubtotal,
+    grossLabor,
+    laborDiscountPct,
+    laborDiscountAmount,
+    netLabor,
+    totalCost,
+    hadAnyQtyTypo
   };
 }
 

@@ -469,11 +469,13 @@ function FleetFormView() {
 /* harmony export */   $y: () => (/* binding */ getEffectiveVehicleColor),
 /* harmony export */   Hx: () => (/* binding */ evaluateFleetCompliance),
 /* harmony export */   Os: () => (/* binding */ STANDARD_VEHICLE_COLORS),
+/* harmony export */   Tk: () => (/* binding */ sanitizeNumericInput),
 /* harmony export */   bO: () => (/* binding */ resolveColorHex),
+/* harmony export */   lE: () => (/* binding */ normalizeMaintenanceSlipData),
 /* harmony export */   sb: () => (/* binding */ isColorWord),
 /* harmony export */   u_: () => (/* binding */ isTruckVehicle)
 /* harmony export */ });
-/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK */
+/* unused harmony exports MANDATORY_DOCS_CAR, MANDATORY_DOCS_TRUCK, parseCanonicalNumeric */
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(74353);
 /* harmony import */ var dayjs__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(dayjs__WEBPACK_IMPORTED_MODULE_0__);
 
@@ -905,6 +907,136 @@ function evaluateFleetCompliance(car) {
     expiringSoonDocs,
     checklist,
     requiredList
+  };
+}
+
+/**
+ * Parses numeric values while normalizing accidental letter O/o typed in place of digit 0
+ * (e.g., "O.4" -> 0.4, "o.5" -> 0.5, "0,4" -> 0.4) so quantities are never silently zeroed out.
+ */
+function parseCanonicalNumeric(raw) {
+  var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
+  if (raw === null || raw === undefined || raw === '') return fallback;
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : fallback;
+  var trimmed = String(raw).trim();
+  if (!trimmed) return fallback;
+  var normalized = /^[+-]?[0-9Oo]*[.,]?[0-9Oo]+$/.test(trimmed) ? trimmed.replace(/[Oo]/g, '0').replace(/,/g, '.') : trimmed;
+  var n = Number(normalized);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/**
+ * Live input sanitizer for numeric fields (itemQty, itemRate, itemDiscount, itemCost, itemBuy).
+ * Replaces accidental letter O/o with digit 0 and comma with decimal point so users can type cleanly.
+ */
+function sanitizeNumericInput(raw) {
+  if (typeof raw !== 'string') return raw;
+  if (/^[+-]?[0-9Oo]*[.,]?[0-9Oo]*$/.test(raw.trim())) {
+    return raw.replace(/[Oo]/g, '0').replace(/,/g, '.');
+  }
+  return raw;
+}
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+/**
+ * Canonical Maintenance Slip normalizer (Rule 255).
+ * - Maps canonical Maintenance Order item fields (`itemQty`, `unit`, `itemRate`, `itemDiscount`, `itemAmount`)
+ *   with fallbacks for legacy shapes (`quantity`, `rate`, `price`, `amount`).
+ * - Handles `EMPTY` custom-description rows properly (displays `itemDescription` instead of "EMPTY" and
+ *   filters out truly blank placeholder rows).
+ * - Normalizes accidental "O.4" typos in quantities so amounts compute cleanly.
+ * - Computes canonical Labor Fees & Discount ($ amount = grossLabor * (laborDiscount / 100) or `laborPercentage`,
+ *   NEVER raw `totalDiscount` which stores `labor * pct` before dividing by 100).
+ */
+function normalizeMaintenanceSlipData(order) {
+  if (!order || typeof order !== 'object') {
+    return {
+      rows: [],
+      partsSubtotal: 0,
+      grossLabor: 0,
+      laborDiscountPct: 0,
+      laborDiscountAmount: 0,
+      netLabor: 0,
+      totalCost: 0,
+      hadAnyQtyTypo: false
+    };
+  }
+  var rawItems = Array.isArray(order.items) ? order.items : [];
+  var rows = [];
+  var hadAnyQtyTypo = false;
+  for (var i = 0; i < rawItems.length; i++) {
+    var item = rawItems[i];
+    if (!item || typeof item !== 'object') continue;
+    var rawNameObj = item.itemName;
+    var rawNameStr = typeof rawNameObj === 'object' && rawNameObj !== null ? String(rawNameObj.itemName || rawNameObj.name || '').trim() : String(rawNameObj || '').trim();
+    var descStr = String(item.itemDescription || item.description || item.newDescription || '').trim();
+    var isEmptyName = !rawNameStr || rawNameStr.toUpperCase() === 'EMPTY';
+    var rawQtyVal = item.itemQty !== undefined && item.itemQty !== null && item.itemQty !== '' ? item.itemQty : item.quantity !== undefined && item.quantity !== null && item.quantity !== '' ? item.quantity : 0;
+    var qty = Math.max(0, parseCanonicalNumeric(rawQtyVal, 0));
+    var hadQtyTypo = typeof rawQtyVal === 'string' && /[Oo]/.test(rawQtyVal) && qty > 0;
+    if (hadQtyTypo) hadAnyQtyTypo = true;
+    var unit = String(item.unit || item.itemUnit || (typeof rawNameObj === 'object' && rawNameObj !== null ? rawNameObj.unit || '' : '')).trim().toUpperCase();
+    var rate = parseCanonicalNumeric(item.itemRate !== undefined && item.itemRate !== '' ? item.itemRate : item.rate !== undefined ? item.rate : item.price, 0);
+    var discountPct = parseCanonicalNumeric(item.itemDiscount !== undefined && item.itemDiscount !== '' ? item.itemDiscount : item.discountPct, 0);
+    var grossLine = round2(qty * rate);
+    var netLineComputed = round2(grossLine - grossLine * discountPct / 100);
+    var storedAmt = parseCanonicalNumeric(item.itemAmount !== undefined && item.itemAmount !== '' ? item.itemAmount : item.amount, NaN);
+    var amount = void 0;
+    if (hadQtyTypo && netLineComputed > 0 && (!Number.isFinite(storedAmt) || storedAmt === 0)) {
+      amount = netLineComputed;
+    } else if (Number.isFinite(storedAmt) && (storedAmt > 0 || netLineComputed === 0)) {
+      amount = round2(storedAmt);
+    } else {
+      amount = netLineComputed;
+    }
+
+    // Filter out truly blank EMPTY placeholder rows (no description, no rate, no amount)
+    if (isEmptyName && !descStr && rate === 0 && amount === 0) {
+      continue;
+    }
+    var displayName = !isEmptyName ? rawNameStr : descStr || 'Service / Spare Part';
+    var displaySubtext = !isEmptyName && descStr && descStr.toUpperCase() !== rawNameStr.toUpperCase() ? descStr : '';
+    rows.push({
+      id: item.idRow || item._id || "row-".concat(i),
+      name: displayName,
+      description: displaySubtext,
+      qty,
+      rawQty: String(rawQtyVal),
+      hadQtyTypo,
+      unit,
+      rate,
+      discountPct,
+      amount
+    });
+  }
+  var partsSubtotal = rows.length > 0 ? round2(rows.reduce((sum, r) => sum + r.amount, 0)) : round2(parseCanonicalNumeric(order.subTotal, 0));
+  var laborQty = parseCanonicalNumeric(order.laborQty, 0);
+  var adjustmentNumber = parseCanonicalNumeric(order.adjustmentNumber, 0);
+  var grossLaborRaw = parseCanonicalNumeric(order.totalLaborFees, 0);
+  var grossLabor = grossLaborRaw > 0 ? round2(grossLaborRaw) : round2(adjustmentNumber * laborQty);
+  var laborDiscountPct = parseCanonicalNumeric(order.laborDiscount, 0);
+  var storedLaborDiscountAmt = parseCanonicalNumeric(order.laborPercentage, NaN);
+  var laborDiscountAmount = 0;
+  if (grossLabor > 0 && laborDiscountPct > 0) {
+    laborDiscountAmount = round2(grossLabor * (laborDiscountPct / 100));
+  } else if (Number.isFinite(storedLaborDiscountAmt) && storedLaborDiscountAmt > 0 && (grossLabor === 0 || storedLaborDiscountAmt <= grossLabor)) {
+    laborDiscountAmount = round2(storedLaborDiscountAmt);
+  }
+  var netLabor = round2(Math.max(0, grossLabor - laborDiscountAmount));
+  var storedTotal = parseCanonicalNumeric(order.totalInvoice, NaN);
+  var computedTotal = round2(partsSubtotal + netLabor);
+  var totalCost = hadAnyQtyTypo ? computedTotal : Number.isFinite(storedTotal) && storedTotal > 0 ? round2(storedTotal) : computedTotal;
+  return {
+    rows,
+    partsSubtotal,
+    grossLabor,
+    laborDiscountPct,
+    laborDiscountAmount,
+    netLabor,
+    totalCost,
+    hadAnyQtyTypo
   };
 }
 

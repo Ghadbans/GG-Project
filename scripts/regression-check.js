@@ -6412,6 +6412,95 @@ async function runTests() {
     assert(Math.abs(sumPo - consolidated) < 0.005 && consolidated === 378.14, `1-to-1 Project Costing parity ($0.00 variance): sumPo=${sumPo}, consolidated=${consolidated}`);
   }
 
+  // Group 2cz: Rule 255 — Fleet Maintenance Slip Fixes, Electron Print, O.4 Typo & Strict Auto-Link
+  console.log('\n[Group 2cz: Rule 255 — Fleet Maintenance Slip & Strict Auto-Link]');
+  {
+    const vm = require('vm');
+    const fleetUtilsSrc = fs.readFileSync(path.join(__dirname, '../src/js/utils/fleetUtils.js'), 'utf8');
+    const cjsFleetUtils = fleetUtilsSrc
+      .replace(/import\s+dayjs\s+from\s+['"]dayjs['"];?/g, 'const dayjs = () => ({ diff: () => 999, format: () => "" });')
+      .replace(/export\s+const\s+/g, 'const ')
+      .replace(/export\s+function\s+/g, 'function ')
+      + '\nmodule.exports = { parseCanonicalNumeric, sanitizeNumericInput, normalizeMaintenanceSlipData };';
+    const sandbox = { module: { exports: {} }, exports: {} };
+    vm.runInNewContext(cjsFleetUtils, sandbox);
+    const { parseCanonicalNumeric, sanitizeNumericInput, normalizeMaintenanceSlipData } = sandbox.module.exports;
+
+    // 1. M-001302 reproduction: $50 labor with 100% discount (raw totalDiscount = 5000), EMPTY custom rows, canonical fields & O.4 typo
+    const m1302 = normalizeMaintenanceSlipData({
+      serviceName: 'M-001302',
+      subTotal: 998.85,
+      totalInvoice: 998.85,
+      adjustmentNumber: 50,
+      laborQty: 1,
+      totalLaborFees: 50,
+      laborDiscount: 100,
+      totalDiscount: 5000,
+      laborPercentage: 50,
+      totalLaborFeesGenerale: 0,
+      items: [
+        { itemName: { itemName: 'EMPTY' }, itemDescription: 'DEMARREUR " STARTER "', itemQty: 1, itemRate: 170, itemDiscount: 0, itemAmount: 170 },
+        { itemName: { itemName: 'EMPTY' }, itemDescription: '', itemQty: 0, itemRate: 0, itemDiscount: 0, itemAmount: 0 },
+        { itemName: { itemName: 'GEN OIL 15W40 TOTAL 180L' }, itemDescription: '15W40 ENRGY TOTAL', itemQty: 15, unit: 'LTR', itemRate: 7, itemDiscount: 0, itemAmount: 105 },
+        { itemName: { itemName: 'CALCIUM CREASE 15KG' }, itemDescription: 'MP-3 15KG', itemQty: 'O.4', unit: 'UNIT', itemRate: 70, itemDiscount: 0, itemAmount: 0 }
+      ]
+    });
+
+    assert(
+      m1302.grossLabor === 50 && m1302.laborDiscountPct === 100 && m1302.laborDiscountAmount === 50 && m1302.netLabor === 0,
+      `M-001302 labor discount resolves to -$50.00 (100% of $50), never -$5,000.00 (got -${m1302.laborDiscountAmount})`
+    );
+    assert(
+      m1302.rows.length === 3 && m1302.rows[0].name === 'DEMARREUR " STARTER "' && m1302.rows[0].amount === 170,
+      `EMPTY custom row displays itemDescription and truly blank EMPTY placeholder is filtered out (rows=${m1302.rows.length}, first="${m1302.rows[0]?.name}")`
+    );
+    assert(
+      m1302.rows[1].qty === 15 && m1302.rows[1].unit === 'LTR' && m1302.rows[1].rate === 7 && m1302.rows[1].amount === 105,
+      `GEN OIL maps canonical itemQty/unit/itemRate/itemAmount (got qty=${m1302.rows[1]?.qty}, rate=${m1302.rows[1]?.rate}, amt=${m1302.rows[1]?.amount})`
+    );
+    assert(
+      m1302.rows[2].qty === 0.4 && m1302.rows[2].hadQtyTypo === true && m1302.rows[2].amount === 28 && parseCanonicalNumeric('O.4') === 0.4 && sanitizeNumericInput('O.4') === '0.4',
+      `CALCIUM CREASE "O.4" typo normalizes to 0.4 * $70 = $28.00 (got qty=${m1302.rows[2]?.qty}, amt=${m1302.rows[2]?.amount})`
+    );
+
+    // 2. Electron-safe iframe printing & Auto-Link UI button in FleetFormUpdate.js
+    const fleetFormSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/FleetFormUpdate.js'), 'utf8');
+    assert(
+      fleetFormSrc.includes("document.createElement('iframe')") && !fleetFormSrc.includes("const printWindow = window.open("),
+      'FleetFormUpdate.js Print Slip uses null-safe hidden iframe instead of window.open() (Electron crash fix)'
+    );
+    assert(
+      fleetFormSrc.includes('auto-link-maintenance') && fleetFormSrc.includes('Auto-Link') && fleetFormSrc.includes('normalizeMaintenanceSlipData'),
+      'FleetFormUpdate.js wires Auto-Link button and canonical normalizeMaintenanceSlipData'
+    );
+
+    // 3. Backend strict auto-link rules (zero false positives on "WHITE" chassis & respects fleetUnlinkedIds)
+    const autoLinkUtils = require('../server/utils/fleetAutoLinkUtils');
+    assert(
+      autoLinkUtils.isValidPlateIdentifier('1857AW05') === true && autoLinkUtils.isValidPlateIdentifier('N/A') === false,
+      'fleetAutoLinkUtils validates real plate numbers and rejects N/A'
+    );
+    assert(
+      autoLinkUtils.isValidChassisIdentifier('WHITE') === false && autoLinkUtils.isValidChassisIdentifier('MR0FZ29G501234567') === true,
+      'fleetAutoLinkUtils rejects non-VIN words like "WHITE" as Chassis # and accepts valid >=6 char alphanumeric VINs'
+    );
+
+    const mockFleet = { _id: '507f1f77bcf86cd799439011', plateNumber: '1857AW05', chassisNumber: 'WHITE' };
+    assert(
+      autoLinkUtils.doesMaintenanceMatchVehicle({ serialNo: '1857AW05' }, mockFleet) === true &&
+        autoLinkUtils.doesMaintenanceMatchVehicle({ itemDescriptionInfo: 'NEW HILUX WHITE 1857-AW-05' }, mockFleet) === true &&
+        autoLinkUtils.doesMaintenanceMatchVehicle({ itemDescriptionInfo: 'WHITE TOYOTA COROLLA 9999ZZ99' }, mockFleet) === false &&
+        autoLinkUtils.doesMaintenanceMatchVehicle({ serialNo: '1857AW05', fleetUnlinkedIds: ['507f1f77bcf86cd799439011'] }, mockFleet) === false,
+      'fleetAutoLinkUtils matches normalized Plate #, ignores "WHITE" chassis false positives, and respects explicit fleetUnlinkedIds'
+    );
+
+    const sanitized = autoLinkUtils.sanitizeMaintenanceItemsNumeric([{ itemQty: 'O.4', itemRate: 70, itemDiscount: 0, itemCost: 50 }]);
+    assert(
+      sanitized[0].itemQty === 0.4 && sanitized[0].itemAmount === 28,
+      `Backend sanitizeMaintenanceItemsNumeric converts "O.4" -> 0.4 & itemAmount=$28.00 (got qty=${sanitized[0].itemQty}, amt=${sanitized[0].itemAmount})`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

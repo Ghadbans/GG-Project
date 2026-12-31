@@ -14,7 +14,7 @@ import ChevronLeftIcon from '@mui/icons-material/ChevronLeft';
 import axios from 'axios';
 import { cachedGet } from '../utils/apiCache';
 import { ENDPOINT_URL } from '../apiConfig';
-import { Add, Close, ArrowBack, Edit, Delete, Print as PrintIcon, PhotoCamera, DeleteOutline as DeleteOutlineIcon, DirectionsCar as DirectionsCarIcon, Build as BuildIcon, Link as LinkIcon, LinkOff as LinkOffIcon, Visibility as VisibilityIcon, AutoAwesome as AutoAwesomeIcon, OpenInNew as OpenInNewIcon, ReceiptLong as ReceiptLongIcon, CheckCircle as CheckCircleIcon } from '@mui/icons-material';
+import { Add, Close, ArrowBack, Edit, Delete, Print as PrintIcon, PhotoCamera, DeleteOutline as DeleteOutlineIcon, DirectionsCar as DirectionsCarIcon, Build as BuildIcon, Link as LinkIcon, LinkOff as LinkOffIcon, Visibility as VisibilityIcon, AutoAwesome as AutoAwesomeIcon, OpenInNew as OpenInNewIcon, ReceiptLong as ReceiptLongIcon, CheckCircle as CheckCircleIcon, Sync as SyncIcon } from '@mui/icons-material';
 import { useSelector, useDispatch } from "react-redux"
 import { selectCurrentUser } from '../features/auth/authSlice';
 import Logout from '../component/NetworkLogoutIcon';
@@ -25,7 +25,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { DataGrid, GridToolbar } from '@mui/x-data-grid';
 import dayjs from 'dayjs';
-import { evaluateFleetCompliance, getEffectiveVehicleColor, STANDARD_VEHICLE_COLORS, isColorWord, isTruckVehicle, resolveColorHex } from '../utils/fleetUtils';
+import { evaluateFleetCompliance, getEffectiveVehicleColor, STANDARD_VEHICLE_COLORS, isColorWord, isTruckVehicle, resolveColorHex, normalizeMaintenanceSlipData } from '../utils/fleetUtils';
 import { confirmAction } from '../utils/nonBlockingDialog';
 
 const drawerWidth = 240;
@@ -97,6 +97,7 @@ export default function FleetFormUpdate() {
   const [linkModalOpen, setLinkModalOpen] = useState(false);
   const [orderNumberInput, setOrderNumberInput] = useState('');
   const [linkingOrder, setLinkingOrder] = useState(false);
+  const [autoLinking, setAutoLinking] = useState(false);
 
   // Slip Modal
   const [slipModalOpen, setSlipModalOpen] = useState(false);
@@ -207,6 +208,25 @@ export default function FleetFormUpdate() {
     }
   };
 
+  const handleAutoLinkOrders = async () => {
+    if (!id || autoLinking) return;
+    setAutoLinking(true);
+    try {
+      const res = await axios.post(`${ENDPOINT_URL}/fleet/${id}/auto-link-maintenance`);
+      const count = res.data?.linkedCount || 0;
+      if (count > 0) {
+        toast.success(res.data?.message || `Auto-linked ${count} matching maintenance order(s).`);
+      } else {
+        toast.info(res.data?.message || 'All matching maintenance orders are already linked.');
+      }
+      await Promise.all([fetchMaintenanceOrders(), fetchSuggestions()]);
+    } catch (err) {
+      toast.error(err.response?.data?.message || 'Failed to auto-link maintenance orders.');
+    } finally {
+      setAutoLinking(false);
+    }
+  };
+
   const handlePrintSlip = () => {
     const printContent = document.getElementById('printable-maintenance-slip');
     if (!printContent) return;
@@ -216,20 +236,17 @@ export default function FleetFormUpdate() {
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
-    const printWindow = window.open('', '', 'width=900,height=700');
-    printWindow.document.write(`
+    const htmlDoc = `<!DOCTYPE html>
       <html>
         <head>
+          <meta charset="utf-8" />
           <title>Maintenance Slip - ${safeServiceName}</title>
           <style>
-            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 25px; color: #1e293b; }
-            table { width: 100%; border-collapse: collapse; margin-top: 15px; margin-bottom: 15px; }
-            th, td { border: 1px solid #cbd5e1; padding: 8px 12px; text-align: left; font-size: 13px; }
+            body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; padding: 24px; color: #1e293b; margin: 0; }
+            table { width: 100%; border-collapse: collapse; margin-top: 12px; margin-bottom: 14px; }
+            th, td { border: 1px solid #cbd5e1; padding: 7px 10px; text-align: left; font-size: 12.5px; }
             th { background-color: #f1f5f9; font-weight: bold; }
-            .header { border-bottom: 2px solid #202a5a; padding-bottom: 12px; margin-bottom: 15px; }
-            .title { font-size: 20px; font-weight: bold; color: #202a5a; }
-            .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
-            .total-box { margin-top: 20px; text-align: right; font-size: 16px; font-weight: bold; }
+            .header { border-bottom: 2px solid #202a5a; padding-bottom: 10px; margin-bottom: 14px; }
             @media print {
               body { padding: 0; }
               @page { margin: 10mm; }
@@ -239,14 +256,49 @@ export default function FleetFormUpdate() {
         <body>
           ${printContent.innerHTML}
         </body>
-      </html>
-    `);
-    printWindow.document.close();
-    printWindow.focus();
-    setTimeout(() => {
-      printWindow.print();
-      printWindow.close();
-    }, 250);
+      </html>`;
+
+    // Rule 255: Null-safe hidden iframe print helper (works cleanly in Electron Desktop & Web where window.open() returns null)
+    try {
+      const iframe = document.createElement('iframe');
+      iframe.style.position = 'fixed';
+      iframe.style.right = '0';
+      iframe.style.bottom = '0';
+      iframe.style.width = '0';
+      iframe.style.height = '0';
+      iframe.style.border = '0';
+      iframe.style.visibility = 'hidden';
+      document.body.appendChild(iframe);
+
+      const frameWin = iframe.contentWindow;
+      const frameDoc = frameWin?.document || iframe.contentDocument;
+      if (!frameDoc || !frameWin) {
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        window.print();
+        return;
+      }
+
+      frameDoc.open();
+      frameDoc.write(htmlDoc);
+      frameDoc.close();
+
+      setTimeout(() => {
+        try {
+          frameWin.focus();
+          frameWin.print();
+        } catch (printErr) {
+          console.error('Maintenance Slip print error:', printErr);
+          toast.error('Unable to open print dialog.');
+        } finally {
+          setTimeout(() => {
+            if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+          }, 1500);
+        }
+      }, 250);
+    } catch (err) {
+      console.error('Maintenance Slip print setup error:', err);
+      toast.error('Unable to prepare Maintenance Slip for printing.');
+    }
   };
 
   const renderMaintStatusChip = (st, isConverted) => {
@@ -1054,6 +1106,31 @@ export default function FleetFormUpdate() {
                     </Button>
                   )}
 
+                  {/* Auto-Link Matching Orders Button (Rule 255) */}
+                  <Tooltip title="Automatically scan & link unlinked maintenance orders matching this vehicle's Plate # or Chassis #">
+                    <span>
+                      <Button
+                        variant="outlined"
+                        size="small"
+                        disabled={!canAdd || autoLinking}
+                        onClick={handleAutoLinkOrders}
+                        startIcon={<SyncIcon sx={{ animation: autoLinking ? 'spin 1s linear infinite' : 'none', '@keyframes spin': { from: { transform: 'rotate(0deg)' }, to: { transform: 'rotate(360deg)' } } }} />}
+                        sx={{
+                          borderColor: '#0f766e',
+                          color: '#0f766e',
+                          '&:hover': { borderColor: '#115e59', backgroundColor: '#f0fdfa' },
+                          fontSize: '11.5px',
+                          py: 0.7,
+                          px: 1.5,
+                          textTransform: 'none',
+                          fontWeight: 700
+                        }}
+                      >
+                        {autoLinking ? 'Scanning...' : 'Auto-Link'}
+                      </Button>
+                    </span>
+                  </Tooltip>
+
                   {/* Link Order Button */}
                   <Button
                     variant="contained"
@@ -1586,85 +1663,117 @@ export default function FleetFormUpdate() {
                 </Grid>
               </Grid>
 
-              {/* Parts & Spares Used Table */}
-              <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#1e293b' }}>
-                Spare Parts & Consumables Replaced
-              </Typography>
-              <TableContainer component={Paper} sx={{ mb: 2, boxShadow: 'none', border: '1px solid #e2e8f0' }}>
-                <Table size="small">
-                  <TableHead sx={{ backgroundColor: '#f1f5f9' }}>
-                    <TableRow>
-                      <TableCell sx={{ fontWeight: 700, width: 40 }}>#</TableCell>
-                      <TableCell sx={{ fontWeight: 700 }}>Part / Description</TableCell>
-                      <TableCell sx={{ fontWeight: 700, width: 70, textAlign: 'center' }}>Qty</TableCell>
-                      <TableCell sx={{ fontWeight: 700, width: 110, textAlign: 'right' }}>Rate</TableCell>
-                      <TableCell sx={{ fontWeight: 700, width: 110, textAlign: 'right' }}>Amount</TableCell>
-                    </TableRow>
-                  </TableHead>
-                  <TableBody>
-                    {selectedSlipOrder.items && selectedSlipOrder.items.length > 0 ? (
-                      selectedSlipOrder.items.map((item, idx) => (
-                        <TableRow key={idx}>
-                          <TableCell>{idx + 1}</TableCell>
-                          <TableCell sx={{ fontWeight: 500 }}>
-                            {item.itemName?.itemName || item.itemName?.name || item.itemName || item.itemDescription || item.description || 'Spare Part'}
-                          </TableCell>
-                          <TableCell sx={{ textAlign: 'center' }}>{item.quantity || 1}</TableCell>
-                          <TableCell sx={{ textAlign: 'right' }}>
-                            ${Number(item.rate || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                          </TableCell>
-                          <TableCell sx={{ textAlign: 'right', fontWeight: 600 }}>
-                            ${Number(item.amount || ((item.quantity || 1) * (item.rate || 0))).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                          </TableCell>
-                        </TableRow>
-                      ))
-                    ) : (
-                      <TableRow>
-                        <TableCell colSpan={5} sx={{ textAlign: 'center', color: '#94a3b8', py: 2 }}>
-                          No individual parts logged (Labor-only service or package repair)
-                        </TableCell>
-                      </TableRow>
-                    )}
-                  </TableBody>
-                </Table>
-              </TableContainer>
+              {/* Parts & Spares Used Table (Rule 255: Canonical Maintenance Order fields & Discount fix) */}
+              {(() => {
+                const slip = normalizeMaintenanceSlipData(selectedSlipOrder);
+                const hasItemDiscount = slip.rows.some((r) => r.discountPct > 0);
+                return (
+                  <>
+                    <Typography variant="subtitle2" sx={{ fontWeight: 700, mb: 1, color: '#1e293b' }}>
+                      Spare Parts & Consumables Replaced
+                    </Typography>
+                    <TableContainer component={Paper} sx={{ mb: 2, boxShadow: 'none', border: '1px solid #e2e8f0' }}>
+                      <Table size="small">
+                        <TableHead sx={{ backgroundColor: '#f1f5f9' }}>
+                          <TableRow>
+                            <TableCell sx={{ fontWeight: 700, width: 40 }}>#</TableCell>
+                            <TableCell sx={{ fontWeight: 700 }}>Part / Description</TableCell>
+                            <TableCell sx={{ fontWeight: 700, width: 95, textAlign: 'center' }}>Qty</TableCell>
+                            <TableCell sx={{ fontWeight: 700, width: 105, textAlign: 'right' }}>Rate</TableCell>
+                            {hasItemDiscount && (
+                              <TableCell sx={{ fontWeight: 700, width: 75, textAlign: 'right' }}>Disc</TableCell>
+                            )}
+                            <TableCell sx={{ fontWeight: 700, width: 115, textAlign: 'right' }}>Amount</TableCell>
+                          </TableRow>
+                        </TableHead>
+                        <TableBody>
+                          {slip.rows.length > 0 ? (
+                            slip.rows.map((item, idx) => (
+                              <TableRow key={item.id || idx}>
+                                <TableCell>{idx + 1}</TableCell>
+                                <TableCell sx={{ fontWeight: 500 }}>
+                                  <div>{item.name}</div>
+                                  {item.description && (
+                                    <Typography variant="caption" sx={{ color: '#64748b', display: 'block', lineHeight: 1.25 }}>
+                                      {item.description}
+                                    </Typography>
+                                  )}
+                                </TableCell>
+                                <TableCell sx={{ textAlign: 'center', whiteSpace: 'nowrap' }}>
+                                  <span>{item.qty}{item.unit ? ` ${item.unit}` : ''}</span>
+                                  {item.hadQtyTypo && (
+                                    <Tooltip title={`Normalized from "${item.rawQty}" typo`}>
+                                      <span style={{ display: 'block', fontSize: '10px', color: '#b45309', fontWeight: 600 }}>
+                                        (was {item.rawQty})
+                                      </span>
+                                    </Tooltip>
+                                  )}
+                                </TableCell>
+                                <TableCell sx={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                                  ${Number(item.rate || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 3 })}
+                                </TableCell>
+                                {hasItemDiscount && (
+                                  <TableCell sx={{ textAlign: 'right', whiteSpace: 'nowrap', color: item.discountPct > 0 ? '#dc2626' : '#64748b' }}>
+                                    {item.discountPct > 0 ? `${item.discountPct}%` : '—'}
+                                  </TableCell>
+                                )}
+                                <TableCell sx={{ textAlign: 'right', fontWeight: 600, whiteSpace: 'nowrap' }}>
+                                  ${Number(item.amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                </TableCell>
+                              </TableRow>
+                            ))
+                          ) : (
+                            <TableRow>
+                              <TableCell colSpan={hasItemDiscount ? 6 : 5} sx={{ textAlign: 'center', color: '#94a3b8', py: 2 }}>
+                                No individual parts logged (Labor-only service or package repair)
+                              </TableCell>
+                            </TableRow>
+                          )}
+                        </TableBody>
+                      </Table>
+                    </TableContainer>
 
-              {/* Labor Fees & Grand Total */}
-              <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
-                <Box sx={{ minWidth: 260, p: 1.5, borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                    <Typography variant="caption" sx={{ color: '#64748b' }}>Parts Subtotal:</Typography>
-                    <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                      ${Number(selectedSlipOrder.subTotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                    </Typography>
-                  </Box>
-                  {Number(selectedSlipOrder.totalLaborFeesGenerale || selectedSlipOrder.totalLaborFees || 0) > 0 && (
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                      <Typography variant="caption" sx={{ color: '#64748b' }}>Labor Fees:</Typography>
-                      <Typography variant="caption" sx={{ fontWeight: 600 }}>
-                        +${Number(selectedSlipOrder.totalLaborFeesGenerale || selectedSlipOrder.totalLaborFees || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                      </Typography>
+                    {/* Labor Fees & Grand Total */}
+                    <Box sx={{ display: 'flex', justifyContent: 'flex-end', mb: 2 }}>
+                      <Box sx={{ minWidth: 270, p: 1.5, borderRadius: '8px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0' }}>
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
+                          <Typography variant="caption" sx={{ color: '#64748b' }}>Parts Subtotal:</Typography>
+                          <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                            ${slip.partsSubtotal.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </Typography>
+                        </Box>
+                        {slip.grossLabor > 0 && (
+                          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
+                            <Typography variant="caption" sx={{ color: '#64748b' }}>Labor Fees:</Typography>
+                            <Typography variant="caption" sx={{ fontWeight: 600 }}>
+                              +${slip.grossLabor.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </Typography>
+                          </Box>
+                        )}
+                        {slip.laborDiscountAmount > 0 && (
+                          <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
+                            <Typography variant="caption" sx={{ color: '#dc2626' }}>
+                              Discount{slip.laborDiscountPct > 0 ? ` (${slip.laborDiscountPct}%)` : ''}:
+                            </Typography>
+                            <Typography variant="caption" sx={{ fontWeight: 600, color: '#dc2626' }}>
+                              -${slip.laborDiscountAmount.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </Typography>
+                          </Box>
+                        )}
+                        <Divider sx={{ my: 0.8 }} />
+                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0f172a' }}>
+                            Total Maintenance Cost:
+                          </Typography>
+                          <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#15803d' }}>
+                            ${slip.totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                          </Typography>
+                        </Box>
+                      </Box>
                     </Box>
-                  )}
-                  {Number(selectedSlipOrder.totalDiscount || 0) > 0 && (
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', mb: 0.5 }}>
-                      <Typography variant="caption" sx={{ color: '#dc2626' }}>Discount:</Typography>
-                      <Typography variant="caption" sx={{ fontWeight: 600, color: '#dc2626' }}>
-                        -${Number(selectedSlipOrder.totalDiscount || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                      </Typography>
-                    </Box>
-                  )}
-                  <Divider sx={{ my: 0.8 }} />
-                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#0f172a' }}>
-                      Total Maintenance Cost:
-                    </Typography>
-                    <Typography variant="subtitle1" sx={{ fontWeight: 800, color: '#15803d' }}>
-                      ${Number(selectedSlipOrder.totalInvoice || selectedSlipOrder.subTotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
-                    </Typography>
-                  </Box>
-                </Box>
-              </Box>
+                  </>
+                );
+              })()}
             </Box>
           )}
         </DialogContent>

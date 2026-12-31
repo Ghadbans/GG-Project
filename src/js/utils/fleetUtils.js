@@ -367,3 +367,177 @@ export function evaluateFleetCompliance(car) {
     requiredList
   };
 }
+
+/**
+ * Parses numeric values while normalizing accidental letter O/o typed in place of digit 0
+ * (e.g., "O.4" -> 0.4, "o.5" -> 0.5, "0,4" -> 0.4) so quantities are never silently zeroed out.
+ */
+export function parseCanonicalNumeric(raw, fallback = 0) {
+  if (raw === null || raw === undefined || raw === '') return fallback;
+  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : fallback;
+  const trimmed = String(raw).trim();
+  if (!trimmed) return fallback;
+  const normalized = /^[+-]?[0-9Oo]*[.,]?[0-9Oo]+$/.test(trimmed)
+    ? trimmed.replace(/[Oo]/g, '0').replace(/,/g, '.')
+    : trimmed;
+  const n = Number(normalized);
+  return Number.isFinite(n) ? n : fallback;
+}
+
+/**
+ * Live input sanitizer for numeric fields (itemQty, itemRate, itemDiscount, itemCost, itemBuy).
+ * Replaces accidental letter O/o with digit 0 and comma with decimal point so users can type cleanly.
+ */
+export function sanitizeNumericInput(raw) {
+  if (typeof raw !== 'string') return raw;
+  if (/^[+-]?[0-9Oo]*[.,]?[0-9Oo]*$/.test(raw.trim())) {
+    return raw.replace(/[Oo]/g, '0').replace(/,/g, '.');
+  }
+  return raw;
+}
+
+function round2(n) {
+  return Math.round((Number(n) || 0) * 100) / 100;
+}
+
+/**
+ * Canonical Maintenance Slip normalizer (Rule 255).
+ * - Maps canonical Maintenance Order item fields (`itemQty`, `unit`, `itemRate`, `itemDiscount`, `itemAmount`)
+ *   with fallbacks for legacy shapes (`quantity`, `rate`, `price`, `amount`).
+ * - Handles `EMPTY` custom-description rows properly (displays `itemDescription` instead of "EMPTY" and
+ *   filters out truly blank placeholder rows).
+ * - Normalizes accidental "O.4" typos in quantities so amounts compute cleanly.
+ * - Computes canonical Labor Fees & Discount ($ amount = grossLabor * (laborDiscount / 100) or `laborPercentage`,
+ *   NEVER raw `totalDiscount` which stores `labor * pct` before dividing by 100).
+ */
+export function normalizeMaintenanceSlipData(order) {
+  if (!order || typeof order !== 'object') {
+    return {
+      rows: [],
+      partsSubtotal: 0,
+      grossLabor: 0,
+      laborDiscountPct: 0,
+      laborDiscountAmount: 0,
+      netLabor: 0,
+      totalCost: 0,
+      hadAnyQtyTypo: false
+    };
+  }
+
+  const rawItems = Array.isArray(order.items) ? order.items : [];
+  const rows = [];
+  let hadAnyQtyTypo = false;
+
+  for (let i = 0; i < rawItems.length; i++) {
+    const item = rawItems[i];
+    if (!item || typeof item !== 'object') continue;
+
+    const rawNameObj = item.itemName;
+    const rawNameStr = typeof rawNameObj === 'object' && rawNameObj !== null
+      ? String(rawNameObj.itemName || rawNameObj.name || '').trim()
+      : String(rawNameObj || '').trim();
+    const descStr = String(item.itemDescription || item.description || item.newDescription || '').trim();
+    const isEmptyName = !rawNameStr || rawNameStr.toUpperCase() === 'EMPTY';
+
+    const rawQtyVal = item.itemQty !== undefined && item.itemQty !== null && item.itemQty !== ''
+      ? item.itemQty
+      : (item.quantity !== undefined && item.quantity !== null && item.quantity !== '' ? item.quantity : 0);
+    const qty = Math.max(0, parseCanonicalNumeric(rawQtyVal, 0));
+    const hadQtyTypo = typeof rawQtyVal === 'string' && /[Oo]/.test(rawQtyVal) && qty > 0;
+    if (hadQtyTypo) hadAnyQtyTypo = true;
+
+    const unit = String(
+      item.unit ||
+      item.itemUnit ||
+      (typeof rawNameObj === 'object' && rawNameObj !== null ? (rawNameObj.unit || '') : '')
+    ).trim().toUpperCase();
+
+    const rate = parseCanonicalNumeric(
+      item.itemRate !== undefined && item.itemRate !== '' ? item.itemRate : (item.rate !== undefined ? item.rate : item.price),
+      0
+    );
+    const discountPct = parseCanonicalNumeric(
+      item.itemDiscount !== undefined && item.itemDiscount !== '' ? item.itemDiscount : item.discountPct,
+      0
+    );
+
+    const grossLine = round2(qty * rate);
+    const netLineComputed = round2(grossLine - (grossLine * discountPct) / 100);
+    const storedAmt = parseCanonicalNumeric(
+      item.itemAmount !== undefined && item.itemAmount !== '' ? item.itemAmount : item.amount,
+      NaN
+    );
+
+    let amount;
+    if (hadQtyTypo && netLineComputed > 0 && (!Number.isFinite(storedAmt) || storedAmt === 0)) {
+      amount = netLineComputed;
+    } else if (Number.isFinite(storedAmt) && (storedAmt > 0 || netLineComputed === 0)) {
+      amount = round2(storedAmt);
+    } else {
+      amount = netLineComputed;
+    }
+
+    // Filter out truly blank EMPTY placeholder rows (no description, no rate, no amount)
+    if (isEmptyName && !descStr && rate === 0 && amount === 0) {
+      continue;
+    }
+
+    const displayName = !isEmptyName ? rawNameStr : (descStr || 'Service / Spare Part');
+    const displaySubtext = !isEmptyName && descStr && descStr.toUpperCase() !== rawNameStr.toUpperCase()
+      ? descStr
+      : '';
+
+    rows.push({
+      id: item.idRow || item._id || `row-${i}`,
+      name: displayName,
+      description: displaySubtext,
+      qty,
+      rawQty: String(rawQtyVal),
+      hadQtyTypo,
+      unit,
+      rate,
+      discountPct,
+      amount
+    });
+  }
+
+  const partsSubtotal = rows.length > 0
+    ? round2(rows.reduce((sum, r) => sum + r.amount, 0))
+    : round2(parseCanonicalNumeric(order.subTotal, 0));
+
+  const laborQty = parseCanonicalNumeric(order.laborQty, 0);
+  const adjustmentNumber = parseCanonicalNumeric(order.adjustmentNumber, 0);
+  const grossLaborRaw = parseCanonicalNumeric(order.totalLaborFees, 0);
+  const grossLabor = grossLaborRaw > 0 ? round2(grossLaborRaw) : round2(adjustmentNumber * laborQty);
+  const laborDiscountPct = parseCanonicalNumeric(order.laborDiscount, 0);
+  const storedLaborDiscountAmt = parseCanonicalNumeric(order.laborPercentage, NaN);
+
+  let laborDiscountAmount = 0;
+  if (grossLabor > 0 && laborDiscountPct > 0) {
+    laborDiscountAmount = round2(grossLabor * (laborDiscountPct / 100));
+  } else if (
+    Number.isFinite(storedLaborDiscountAmt) &&
+    storedLaborDiscountAmt > 0 &&
+    (grossLabor === 0 || storedLaborDiscountAmt <= grossLabor)
+  ) {
+    laborDiscountAmount = round2(storedLaborDiscountAmt);
+  }
+
+  const netLabor = round2(Math.max(0, grossLabor - laborDiscountAmount));
+  const storedTotal = parseCanonicalNumeric(order.totalInvoice, NaN);
+  const computedTotal = round2(partsSubtotal + netLabor);
+  const totalCost = hadAnyQtyTypo
+    ? computedTotal
+    : (Number.isFinite(storedTotal) && storedTotal > 0 ? round2(storedTotal) : computedTotal);
+
+  return {
+    rows,
+    partsSubtotal,
+    grossLabor,
+    laborDiscountPct,
+    laborDiscountAmount,
+    netLabor,
+    totalCost,
+    hadAnyQtyTypo
+  };
+}

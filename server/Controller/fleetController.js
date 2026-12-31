@@ -2,6 +2,10 @@ const Fleet = require('../model/fleetSchema');
 const maintenanceSchema = require('../model/maintenanceSchema');
 const { getAuthorizedBranchFilter } = require('../Middleware/auth');
 const { isValidObjectId } = require('../utils/objectIdUtils');
+const {
+    buildVehicleAutoLinkMatchQuery,
+    normalizeIdentifier
+} = require('../utils/fleetAutoLinkUtils');
 
 function buildAuthorizedFleetBranchFilter(req, rawBranchId) {
     const authFilter = getAuthorizedBranchFilter(req, rawBranchId);
@@ -472,47 +476,154 @@ exports.getFleetMaintenance = async (req, res) => {
     }
 };
 
-// Get unlinked maintenance orders that likely belong to this vehicle (smart plate detection)
+// Get unlinked maintenance orders that strictly belong to this vehicle (plate / valid chassis detection)
 exports.getFleetMaintenanceSuggestions = async (req, res) => {
     try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ success: false, message: "Invalid vehicle ID" });
+        }
         const fleet = await Fleet.findById(req.params.id);
         if (!fleet) {
             return res.status(404).json({ message: "Vehicle not found" });
         }
 
-        const rawPlate = (fleet.plateNumber || '').trim();
-        const cleanPlate = rawPlate.replace(/[^a-zA-Z0-9]/g, '');
-
-        if (!cleanPlate || cleanPlate.length < 3) {
-            return res.status(200).json({ success: true, suggestions: [] });
+        const matchQuery = buildVehicleAutoLinkMatchQuery(fleet);
+        if (!matchQuery) {
+            return res.status(200).json({ success: true, suggestions: [], matchPlate: normalizeIdentifier(fleet.plateNumber) });
         }
 
-        // Build flexible regex that matches plate with or without spaces/dashes (e.g. "5370AE05" matches "5370 AE 05" or "5370-AE-05")
-        const flexPattern = cleanPlate.split('').map(c => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('[\\s\\-_]*');
-        const plateRegex = new RegExp(flexPattern, 'i');
+        const suggestions = await maintenanceSchema.find(matchQuery)
+            .sort({ serviceDate: -1 })
+            .limit(50)
+            .lean();
 
-        // Search unlinked orders where plate is in itemDescriptionInfo, model, brand, or defectDescription
-        const suggestions = await maintenanceSchema.find({
-            $or: [
-                { fleetId: null },
-                { fleetId: { $exists: false } }
-            ],
-            $and: [
-                {
-                    $or: [
-                        { itemDescriptionInfo: { $regex: plateRegex } },
-                        { model: { $regex: plateRegex } },
-                        { brand: { $regex: plateRegex } },
-                        { defectDescription: { $regex: plateRegex } }
-                    ]
+        res.status(200).json({ success: true, suggestions, matchPlate: normalizeIdentifier(fleet.plateNumber) });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Auto-link all strictly matching unlinked maintenance orders to a single vehicle (Rule 255)
+exports.autoLinkMaintenanceForFleet = async (req, res) => {
+    try {
+        if (!isValidObjectId(req.params.id)) {
+            return res.status(400).json({ success: false, message: "Invalid vehicle ID" });
+        }
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const fleet = await Fleet.findOne(mergeWithBranchFilter({ _id: req.params.id }, branchFilter));
+        if (!fleet) {
+            return res.status(404).json({ success: false, message: "Vehicle not found" });
+        }
+
+        const matchQuery = buildVehicleAutoLinkMatchQuery(fleet);
+        if (!matchQuery) {
+            return res.status(200).json({
+                success: true,
+                linkedCount: 0,
+                linkedOrders: [],
+                message: `No valid Plate # or Chassis # configured on ${fleet.plateNumber || 'this vehicle'} for auto-linking.`
+            });
+        }
+
+        const matches = await maintenanceSchema.find(matchQuery)
+            .select('_id serviceName serviceDate')
+            .sort({ serviceDate: -1 })
+            .lean();
+
+        if (matches.length === 0) {
+            return res.status(200).json({
+                success: true,
+                linkedCount: 0,
+                linkedOrders: [],
+                message: `All matching maintenance orders for ${fleet.plateNumber} are already linked.`
+            });
+        }
+
+        const matchIds = matches.map((m) => m._id);
+        const vehicleLabel = `${fleet.carMake || ''} ${fleet.carModel || ''} (${fleet.plateNumber || ''})`.trim();
+
+        const updateResult = await maintenanceSchema.updateMany(
+            { _id: { $in: matchIds }, $or: [{ fleetId: null }, { fleetId: { $exists: false } }] },
+            {
+                $set: {
+                    fleetId: fleet._id,
+                    fleetPlateNumber: fleet.plateNumber,
+                    fleetVehicleName: vehicleLabel
                 }
-            ]
-        })
-        .sort({ serviceDate: -1 })
-        .limit(30)
-        .lean();
+            }
+        );
 
-        res.status(200).json({ success: true, suggestions, matchPlate: cleanPlate });
+        const linkedCount = updateResult.modifiedCount || 0;
+        res.status(200).json({
+            success: true,
+            linkedCount,
+            linkedOrders: matches.map((m) => m.serviceName),
+            message: linkedCount > 0
+                ? `Auto-linked ${linkedCount} matching maintenance order(s) to ${fleet.plateNumber}.`
+                : `All matching maintenance orders for ${fleet.plateNumber} are already linked.`
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Fleet-level auto-link scan across all authorized vehicles (Rule 255)
+exports.autoLinkAllFleetMaintenance = async (req, res) => {
+    try {
+        const branchFilter = buildAuthorizedFleetBranchFilter(req, req.query.branchId);
+        const fleets = await Fleet.find(branchFilter)
+            .select('_id carMake carModel plateNumber chassisNumber branchId')
+            .lean();
+
+        let totalLinkedCount = 0;
+        let vehiclesUpdated = 0;
+        const details = [];
+
+        for (const fleet of fleets) {
+            const matchQuery = buildVehicleAutoLinkMatchQuery(fleet);
+            if (!matchQuery) continue;
+
+            const matches = await maintenanceSchema.find(matchQuery)
+                .select('_id serviceName')
+                .lean();
+            if (matches.length === 0) continue;
+
+            const matchIds = matches.map((m) => m._id);
+            const vehicleLabel = `${fleet.carMake || ''} ${fleet.carModel || ''} (${fleet.plateNumber || ''})`.trim();
+
+            const updateResult = await maintenanceSchema.updateMany(
+                { _id: { $in: matchIds }, $or: [{ fleetId: null }, { fleetId: { $exists: false } }] },
+                {
+                    $set: {
+                        fleetId: fleet._id,
+                        fleetPlateNumber: fleet.plateNumber,
+                        fleetVehicleName: vehicleLabel
+                    }
+                }
+            );
+
+            const linked = updateResult.modifiedCount || 0;
+            if (linked > 0) {
+                totalLinkedCount += linked;
+                vehiclesUpdated += 1;
+                details.push({
+                    fleetId: fleet._id,
+                    plateNumber: fleet.plateNumber,
+                    linkedCount: linked,
+                    orders: matches.map((m) => m.serviceName)
+                });
+            }
+        }
+
+        res.status(200).json({
+            success: true,
+            totalLinkedCount,
+            vehiclesUpdated,
+            details,
+            message: totalLinkedCount > 0
+                ? `Auto-linked ${totalLinkedCount} maintenance order(s) across ${vehiclesUpdated} vehicle(s).`
+                : 'All matching maintenance orders across the fleet are already linked.'
+        });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
     }
@@ -558,6 +669,9 @@ exports.linkMaintenanceToFleet = async (req, res) => {
                     fleetId: fleet._id,
                     fleetPlateNumber: fleet.plateNumber,
                     fleetVehicleName: vehicleLabel
+                },
+                $pull: {
+                    fleetUnlinkedIds: fleet._id
                 }
             }
         );
@@ -577,7 +691,7 @@ exports.linkMaintenanceToFleet = async (req, res) => {
     }
 };
 
-// Unlink a maintenance order from a vehicle
+// Unlink a maintenance order from a vehicle (records explicit unlink so auto-link never re-attaches it)
 exports.unlinkMaintenanceFromFleet = async (req, res) => {
     try {
         const { id, maintenanceId } = req.params;
@@ -593,6 +707,9 @@ exports.unlinkMaintenanceFromFleet = async (req, res) => {
                     fleetId: null,
                     fleetPlateNumber: '',
                     fleetVehicleName: ''
+                },
+                $addToSet: {
+                    fleetUnlinkedIds: fleet._id
                 }
             },
             { new: true }
