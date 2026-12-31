@@ -6257,6 +6257,62 @@ async function runTests() {
     );
   }
 
+  // Group 2cw: Rule 252 — ConvertToInvoice 100% Discount Initialization & Multi-Page PDF/WhatsApp Asset Control Schedule
+  console.log('\n[Group 2cw: Rule 252 — ConvertToInvoice Discount Math & PDF/WhatsApp Asset Control Schedule]');
+  {
+    const maintConv252 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceConvertToInvoice.js'), 'utf8');
+    const waRoutes252 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceWhatsAppRoutes.js'), 'utf8');
+    const pdfGen252 = fs.readFileSync(path.join(__dirname, '../server/services/invoicePdfGenerator.js'), 'utf8');
+    const invView252 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js'), 'utf8');
+
+    assert(
+      maintConv252.includes('recalcDiscountedRow') &&
+        !maintConv252.includes('Number(laborTotalGeneral) || Number(totalLaborFees)'),
+      'MaintenanceConvertToInvoice calculates discounted labor/item amounts deterministically (100% discount yields 0.00)'
+    );
+    assert(
+      invView252.includes('includeAssetControl: Boolean(assetData && assetData.report)') &&
+        waRoutes252.includes('linkedMaint?.assetControlReport') &&
+        pdfGen252.includes('drawAssetControlSchedulePages'),
+      'Download PDF & Send by WhatsApp hydrate and render Asset Control Schedule + Cover Letter pages'
+    );
+
+    const { generateInvoicePdfBuffer } = require('../server/services/invoicePdfGenerator');
+    const sampleUnits = Array.from({ length: 28 }, (_, i) => ({
+      itemType: 'REFRIGERATOR',
+      brand: 'JUST',
+      modelNo: `M-${i + 1}`,
+      serialNo: `SN-${1000 + i}`,
+      dateOfVisit: '02-12-26',
+      location: 'KITCHEN',
+      repairHistory: 'N/A',
+      deepCleaning: true,
+      softCleaning: false,
+      correctiveMaintenance: i === 0,
+      reactiveMaintenance: false,
+      cleaningHistory: 'DEEP CLEANING'
+    }));
+    const pdfBuf = await generateInvoicePdfBuffer({
+      invoiceNumber: 2857,
+      invoiceName: 'INV-002857',
+      invoiceDate: new Date('2026-12-02'),
+      customerName: { Customer: 'LATTE LICIOUS' },
+      items: [{ itemDescription: 'DEEP CLEANING', itemQty: 28, itemRate: 35, itemDiscount: 28, itemAmount: 705.6 }],
+      subTotal: 705.6,
+      totalInvoice: 705.6,
+      balanceDue: 705.6,
+      includeLetter: true,
+      attachedLetter: 'Please find attached our preventive maintenance report.',
+      includeAssetControl: true,
+      assetControlReport: { preparedBy: 'LATTE LICIOUS', refNo: 'M-001414', subject: 'ASSETS REPORT', technicianName: 'DEZIO', units: sampleUnits }
+    });
+    const pageCountMatches = pdfBuf.toString('latin1').match(/\/Type\s*\/Page\b/g) || [];
+    assert(
+      Buffer.isBuffer(pdfBuf) && pdfBuf.length > 5000 && pageCountMatches.length >= 3,
+      `generateInvoicePdfBuffer appends Cover Letter + multi-page Asset Control Schedule (pages=${pageCountMatches.length}, bytes=${pdfBuf.length})`
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

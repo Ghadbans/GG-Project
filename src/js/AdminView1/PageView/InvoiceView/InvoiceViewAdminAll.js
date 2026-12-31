@@ -572,7 +572,18 @@ function InvoiceViewAdminAll() {
   const handleDownloadUnifiedPdf = async (row) => {
     handleCloseMenu();
     try {
-      const payload = { ...row, includeLetter: Boolean(printCoverLetter && row.attachedLetter) };
+      const assetData = printAssetControl ? resolveAssetControlForRow(row) : null;
+      const payload = {
+        ...row,
+        includeLetter: Boolean(printCoverLetter && row.attachedLetter),
+        includeAssetControl: Boolean(assetData && assetData.report),
+        assetControlReport: assetData ? assetData.report : null,
+        _assetControlDefaults: assetData ? {
+          defaultDate: assetData.defaultDate,
+          defaultRefNo: assetData.defaultRefNo,
+          defaultTechnician: assetData.defaultTechnician,
+        } : null,
+      };
       const res = await axios.post(`${ENDPOINT_URL}/invoice-whatsapp/download-invoice-pdf`, { invoice: payload }, { responseType: 'blob' });
       const blob = new Blob([res.data], { type: 'application/pdf' });
       const url = window.URL.createObjectURL(blob);

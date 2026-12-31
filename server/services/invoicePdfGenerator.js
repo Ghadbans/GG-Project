@@ -584,6 +584,223 @@ function drawCoverLetterPage(doc, { record, companyInfo, docType, docNum, docDat
 }
 
 /**
+ * Rule 252: Draws the full Asset Control Schedule (Header Matrix, 13-column Units Table with automatic
+ * page-break header repetition & summary row, optional Notes, and 3-column Signatures) onto dedicated A4 pages.
+ */
+function drawAssetControlSchedulePages(doc, { record, companyInfo, docNum, docDate, custName }) {
+  const report = record?.assetControlReport;
+  if (record?.includeAssetControl !== true || !report || typeof report !== 'object') return;
+  const units = Array.isArray(report.units) ? report.units : [];
+  if (units.length === 0) return;
+
+  const defaults = record?._assetControlDefaults || {};
+  const deepCount = units.filter((u) => u && u.deepCleaning).length;
+  const softCount = units.filter((u) => u && u.softCleaning).length;
+  const corrCount = units.filter((u) => u && u.correctiveMaintenance).length;
+  const reactCount = units.filter((u) => u && u.reactiveMaintenance).length;
+
+  const preparedBy = safeString(report.preparedBy, custName || '-');
+  const visitDateStr = formatDate(report.dateOfVisit || defaults.defaultDate) || docDate || '-';
+  const refNo = safeString(report.refNo, defaults.defaultRefNo || docNum || '-');
+  const subjectStr = safeString(report.subject, 'ASSETS REPORT');
+  const techName = safeString(report.technicianName, defaults.defaultTechnician || '-');
+  const bannerCompany = (companyInfo?.companyName && !/^global gate sarl$/i.test(companyInfo.companyName.trim()))
+    ? companyInfo.companyName.toUpperCase()
+    : 'GLOBAL GATE GENERAL SERVICES';
+
+  const startX = 28;
+  const tableW = 539;
+  const cols = [
+    { label: '#', w: 18, align: 'center' },
+    { label: 'ITEM TYPE', w: 54, align: 'left' },
+    { label: 'BRAND', w: 46, align: 'left' },
+    { label: 'MODEL NO', w: 46, align: 'left' },
+    { label: 'SERIAL NO', w: 48, align: 'left' },
+    { label: 'DATE OF\nVISIT', w: 42, align: 'center' },
+    { label: 'LOCATION', w: 42, align: 'left' },
+    { label: 'REPAIR\nHIST.', w: 34, align: 'left' },
+    { label: 'DEEP', w: 22, align: 'center' },
+    { label: 'SOFT', w: 22, align: 'center' },
+    { label: 'CORR.', w: 22, align: 'center' },
+    { label: 'REACT.', w: 24, align: 'center' },
+    { label: 'CLEANING NOTES', w: 119, align: 'left' },
+  ];
+
+  const drawUnitsHeader = (yPos) => {
+    const hdrH = 22;
+    doc.rect(startX, yPos, tableW, hdrH).fillAndStroke('#1e293b', '#0f172a');
+    let cx = startX;
+    doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(6);
+    for (const c of cols) {
+      doc.rect(cx, yPos, c.w, hdrH).stroke('#334155');
+      doc.text(c.label, cx + 1.5, yPos + (c.label.includes('\n') ? 4 : 7.5), { width: c.w - 3, align: 'center', lineGap: 1 });
+      cx += c.w;
+    }
+    return yPos + hdrH;
+  };
+
+  doc.addPage({ size: 'A4', margins: { top: 24, bottom: 24, left: 28, right: 28 } });
+  let y = drawCompanyHeader(doc, '', companyInfo);
+
+  // Blue Title Banner
+  doc.roundedRect(startX, y, tableW, 22, 3).fill('#1e3a8a');
+  doc.fillColor('#ffffff').font('Helvetica-Bold').fontSize(9.5)
+    .text(`${bannerCompany} - ASSET CONTROL SCHEDULE`, startX, y + 6, { width: tableW, align: 'center' });
+  y += 28;
+
+  // Header Matrix (3 rows)
+  const mRowH = 16;
+  const drawMatrixRow = (l1, v1, l2, v2, spanSecond = false) => {
+    const w1 = 105;
+    const w2 = spanSecond ? tableW - w1 : 165;
+    const w3 = 95;
+    const w4 = tableW - w1 - w2 - w3;
+    doc.rect(startX, y, w1, mRowH).fillAndStroke('#f1f5f9', '#000000');
+    doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(7).text(l1, startX + 4, y + 4.5, { width: w1 - 8 });
+    doc.rect(startX + w1, y, w2, mRowH).fillAndStroke('#ffffff', '#000000');
+    doc.fillColor('#1e293b').font('Helvetica').fontSize(7.2).text(String(v1 || '-').toUpperCase(), startX + w1 + 4, y + 4.5, { width: w2 - 8 });
+    if (!spanSecond) {
+      doc.rect(startX + w1 + w2, y, w3, mRowH).fillAndStroke('#f1f5f9', '#000000');
+      doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(7).text(l2, startX + w1 + w2 + 4, y + 4.5, { width: w3 - 8 });
+      doc.rect(startX + w1 + w2 + w3, y, w4, mRowH).fillAndStroke('#ffffff', '#000000');
+      doc.fillColor('#1e293b').font('Helvetica').fontSize(7.2).text(String(v2 || '-').toUpperCase(), startX + w1 + w2 + w3 + 4, y + 4.5, { width: w4 - 8 });
+    }
+    y += mRowH;
+  };
+  drawMatrixRow('PREPARED BY / CLIENT:', preparedBy, 'DATE OF VISIT:', visitDateStr);
+  drawMatrixRow('REF NO:', refNo, 'SUBJECT:', subjectStr);
+  drawMatrixRow('TECHNICIAN:', techName, '', '', true);
+  y += 8;
+
+  // Units Table
+  y = drawUnitsHeader(y);
+  const pageBottomLimit = 776;
+
+  units.forEach((unit, idx) => {
+    const vals = [
+      String(idx + 1),
+      safeString(unit?.itemType, '-').toUpperCase(),
+      safeString(unit?.brand, '-').toUpperCase(),
+      safeString(unit?.modelNo, '-').toUpperCase(),
+      safeString(unit?.serialNo, '-').toUpperCase(),
+      safeString(unit?.dateOfVisit || unit?.dateOfPurchase, '-'),
+      safeString(unit?.location, '-').toUpperCase(),
+      safeString(unit?.repairHistory, 'N/A').toUpperCase(),
+      unit?.deepCleaning ? 'YES' : '-',
+      unit?.softCleaning ? 'YES' : '-',
+      unit?.correctiveMaintenance ? 'YES' : '-',
+      unit?.reactiveMaintenance ? 'YES' : '-',
+      safeString(unit?.cleaningHistory, '-').toUpperCase(),
+    ];
+
+    doc.font('Helvetica').fontSize(6.2);
+    let maxH = 14;
+    vals.forEach((txt, ci) => {
+      const h = doc.heightOfString(txt, { width: cols[ci].w - 4 }) + 6;
+      if (h > maxH) maxH = h;
+    });
+    const rowH = Math.min(Math.max(maxH, 14), 60);
+
+    if (y + rowH > pageBottomLimit) {
+      drawCompanyFooter(doc, companyInfo);
+      doc.addPage({ size: 'A4', margins: { top: 24, bottom: 24, left: 28, right: 28 } });
+      y = 30;
+      y = drawUnitsHeader(y);
+    }
+
+    const rowBg = idx % 2 === 0 ? '#ffffff' : '#f8fafc';
+    doc.rect(startX, y, tableW, rowH).fillAndStroke(rowBg, '#000000');
+    let cx = startX;
+    vals.forEach((txt, ci) => {
+      doc.rect(cx, y, cols[ci].w, rowH).stroke('#000000');
+      let color = '#1e293b';
+      let fontName = ci === 0 ? 'Helvetica-Bold' : 'Helvetica';
+      if (ci === 8 && unit?.deepCleaning) { color = '#166534'; fontName = 'Helvetica-Bold'; }
+      else if (ci === 9 && unit?.softCleaning) { color = '#1e40af'; fontName = 'Helvetica-Bold'; }
+      else if (ci === 10 && unit?.correctiveMaintenance) { color = '#b45309'; fontName = 'Helvetica-Bold'; }
+      else if (ci === 11 && unit?.reactiveMaintenance) { color = '#b91c1c'; fontName = 'Helvetica-Bold'; }
+      else if (ci >= 8 && ci <= 11) { color = '#94a3b8'; }
+      doc.fillColor(color).font(fontName).fontSize(6.2)
+        .text(txt, cx + 2, y + 3, { width: cols[ci].w - 4, align: cols[ci].align });
+      cx += cols[ci].w;
+    });
+    y += rowH;
+  });
+
+  // Summary Row
+  const sumH = 20;
+  if (y + sumH > pageBottomLimit) {
+    drawCompanyFooter(doc, companyInfo);
+    doc.addPage({ size: 'A4', margins: { top: 24, bottom: 24, left: 28, right: 28 } });
+    y = 30;
+  }
+  const leftSpanW = cols.slice(0, 8).reduce((s, c) => s + c.w, 0);
+  doc.rect(startX, y, tableW, sumH).fillAndStroke('#f1f5f9', '#000000');
+  doc.rect(startX, y, leftSpanW, sumH).stroke('#000000');
+  doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(7)
+    .text(`TOTAL UNITS AUDITED: ${units.length}`, startX + 4, y + 6, { width: leftSpanW - 10, align: 'right' });
+
+  const sumCounts = [
+    { val: String(deepCount), color: '#166534', w: cols[8].w },
+    { val: String(softCount), color: '#1e40af', w: cols[9].w },
+    { val: String(corrCount), color: '#b45309', w: cols[10].w },
+    { val: String(reactCount), color: '#b91c1c', w: cols[11].w },
+  ];
+  let sx = startX + leftSpanW;
+  for (const sc of sumCounts) {
+    doc.rect(sx, y, sc.w, sumH).stroke('#000000');
+    doc.fillColor(sc.color).font('Helvetica-Bold').fontSize(7).text(sc.val, sx + 1, y + 6, { width: sc.w - 2, align: 'center' });
+    sx += sc.w;
+  }
+  doc.rect(sx, y, cols[12].w, sumH).stroke('#000000');
+  doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(6)
+    .text(`DEEP: ${deepCount} | SOFT: ${softCount} | CORR: ${corrCount} | REACT: ${reactCount}`, sx + 3, y + 4, { width: cols[12].w - 6 });
+  y += sumH + 10;
+
+  // Optional Notes
+  const notesText = safeString(report.notes, '');
+  if (notesText) {
+    doc.font('Helvetica').fontSize(7.2);
+    const notesH = Math.max(24, doc.heightOfString(notesText, { width: tableW - 12 }) + 12);
+    if (y + 16 + notesH > pageBottomLimit) {
+      drawCompanyFooter(doc, companyInfo);
+      doc.addPage({ size: 'A4', margins: { top: 24, bottom: 24, left: 28, right: 28 } });
+      y = 30;
+    }
+    doc.rect(startX, y, tableW, 15).fillAndStroke('#f1f5f9', '#000000');
+    doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(7).text('GENERAL NOTES & OBSERVATIONS', startX + 6, y + 4);
+    y += 15;
+    doc.rect(startX, y, tableW, notesH).fillAndStroke('#ffffff', '#000000');
+    doc.fillColor('#1e293b').font('Helvetica').fontSize(7.2).text(notesText, startX + 6, y + 5, { width: tableW - 12 });
+    y += notesH + 10;
+  }
+
+  // 3-Column Signatures
+  const sigBlockH = 56;
+  if (y + sigBlockH > pageBottomLimit) {
+    drawCompanyFooter(doc, companyInfo);
+    doc.addPage({ size: 'A4', margins: { top: 24, bottom: 24, left: 28, right: 28 } });
+    y = 40;
+  }
+  const colW3 = Math.floor(tableW / 3);
+  const sigCols = [
+    { title: 'PREPARED BY:', sub: safeString(report.preparedBy, 'GLOBAL GATE ADMIN').toUpperCase() },
+    { title: 'TECHNICIAN SIGNATURE:', sub: safeString(techName, 'LEAD TECHNICIAN').toUpperCase() },
+    { title: 'CLIENT REPRESENTATIVE & STAMP:', sub: safeString(custName, 'AUTHORIZED SIGNATORY').toUpperCase() },
+  ];
+  sigCols.forEach((sc, i) => {
+    const bx = startX + i * colW3;
+    doc.moveTo(bx + 12, y + 26).lineTo(bx + colW3 - 12, y + 26).strokeColor('#000000').lineWidth(0.8).stroke();
+    doc.fillColor('#0f172a').font('Helvetica-Bold').fontSize(7.2)
+      .text(sc.title, bx + 4, y + 30, { width: colW3 - 8, align: 'center' });
+    doc.fillColor('#334155').font('Helvetica').fontSize(7)
+      .text(sc.sub, bx + 4, y + 41, { width: colW3 - 8, align: 'center' });
+  });
+
+  drawCompanyFooter(doc, companyInfo);
+}
+
+/**
  * Draws uploaded image attachments (PNG/JPG) onto dedicated A4 pages inside the PDFKit document.
  */
 function drawImageAttachments(doc, attachments, docNum, companyInfo) {
@@ -915,6 +1132,15 @@ async function generateInvoiceOrQuotationPdfBuffer(record, docType = 'invoice') 
         custAddress,
         custCity,
         subject,
+      });
+
+      // ── 8b. OPTIONAL ASSET CONTROL SCHEDULE PAGES (Rule 252) ──
+      drawAssetControlSchedulePages(doc, {
+        record,
+        companyInfo,
+        docNum,
+        docDate,
+        custName,
       });
 
       // ── 9. UPLOADED IMAGE ATTACHMENTS (Receipts / Photos) ──

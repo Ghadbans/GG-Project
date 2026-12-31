@@ -133,12 +133,69 @@ async function hydrateDocumentsForWhatsApp(docs, docType = 'invoice') {
         if (!doc.adjustment && dbDoc.adjustment) doc.adjustment = dbDoc.adjustment;
         if (doc.includeLetter === undefined && dbDoc.includeLetter !== undefined) doc.includeLetter = Boolean(dbDoc.includeLetter);
         if (!doc.attachedLetter && dbDoc.attachedLetter) doc.attachedLetter = dbDoc.attachedLetter;
+        if (docType === 'invoice') {
+          if (!doc.ReferenceName && dbDoc.ReferenceName) doc.ReferenceName = dbDoc.ReferenceName;
+          if (!doc.Position && dbDoc.Position) doc.Position = dbDoc.Position;
+          if (doc.includeAssetControl === undefined && dbDoc.includeAssetControl !== undefined) {
+            doc.includeAssetControl = Boolean(dbDoc.includeAssetControl);
+          }
+          if ((!doc.assetControlReport || !Array.isArray(doc.assetControlReport.units) || doc.assetControlReport.units.length === 0) && dbDoc.assetControlReport) {
+            doc.assetControlReport = dbDoc.assetControlReport;
+          }
+        }
         if (dbDoc.customerName && typeof dbDoc.customerName === 'object') {
           doc.customerName = {
             ...dbDoc.customerName,
             ...(typeof doc.customerName === 'object' ? doc.customerName : {}),
           };
         }
+      }
+    }
+
+    // 1b. Rule 252: For Invoices without an embedded Asset Control Report (and not explicitly unchecked),
+    // safely hydrate from linked Maintenance Order so Download PDF & Send by WhatsApp include the schedule.
+    if (docType === 'invoice') {
+      try {
+        const maintenanceSchema = require('../model/maintenanceSchema');
+        const { toSafeObjectId } = require('../utils/objectIdUtils');
+        for (const doc of docs) {
+          if (!doc || doc.includeAssetControl === false) continue;
+          const hasEmbeddedUnits = Boolean(
+            doc.includeAssetControl &&
+            doc.assetControlReport &&
+            Array.isArray(doc.assetControlReport.units) &&
+            doc.assetControlReport.units.length > 0
+          );
+          if (hasEmbeddedUnits) continue;
+
+          const invIdStr = String(doc._id || doc.id || '').trim();
+          const refStr = String(doc.ReferenceName || '').trim();
+          const invNameStr = String(doc.invoiceName || '').trim();
+          const maintOr = [];
+          if (isValidObjectId(refStr)) maintOr.push({ _id: toSafeObjectId(refStr) });
+          if (isValidObjectId(invIdStr)) {
+            maintOr.push({ ReferenceName: invIdStr });
+            maintOr.push({ ReferenceName: toSafeObjectId(invIdStr) });
+          }
+          if (invNameStr) maintOr.push({ ReferenceName: invNameStr });
+          if (maintOr.length === 0) continue;
+
+          const linkedMaint = await maintenanceSchema
+            .findOne({ $or: maintOr, includeAssetControl: true })
+            .select('includeAssetControl assetControlReport serviceName serviceNumber visitDate serviceDate technicianAssign')
+            .lean();
+          if (linkedMaint?.assetControlReport && Array.isArray(linkedMaint.assetControlReport.units) && linkedMaint.assetControlReport.units.length > 0) {
+            doc.includeAssetControl = true;
+            doc.assetControlReport = linkedMaint.assetControlReport;
+            doc._assetControlDefaults = {
+              defaultDate: linkedMaint.visitDate || linkedMaint.serviceDate || doc.invoiceDate,
+              defaultRefNo: linkedMaint.serviceName || (linkedMaint.serviceNumber ? `M-${String(linkedMaint.serviceNumber).padStart(6, '0')}` : invNameStr),
+              defaultTechnician: linkedMaint.technicianAssign || '',
+            };
+          }
+        }
+      } catch (assetErr) {
+        console.warn('[InvoiceWhatsApp] Asset control hydration skipped:', assetErr.message);
       }
     }
 

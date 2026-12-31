@@ -523,22 +523,46 @@ function MaintenanceConvertToInvoice() {
       });
     }
 
+    // Rule 252: Always calculate line amount deterministically from qty, rate & discount % (never use `0 || fallback`, which broke 100% discounts)
+    const recalcDiscountedRow = (row) => {
+      if (!row || typeof row !== 'object') return row;
+      const isHeaderOnly = Boolean(
+        row.newDescription &&
+        String(row.newDescription).trim() !== '' &&
+        (!row.itemName || (typeof row.itemName === 'string' ? row.itemName.trim() === '' : !row.itemName._id && !row.itemName.itemName))
+      );
+      if (isHeaderOnly) return row;
+      const qty = Number(row.itemQty) || 0;
+      const rate = Number(row.itemRate) || 0;
+      const discPct = Math.max(0, Math.min(100, Number(row.itemDiscount) || 0));
+      const totalAmount = Math.round((qty * rate) * 100) / 100;
+      const discountVal = Math.round((totalAmount * discPct) * 100) / 100;
+      const percentage = Math.round((discountVal / 100) * 100) / 100;
+      const itemAmount = Math.max(0, Math.round((totalAmount - percentage) * 100) / 100);
+      return {
+        ...row,
+        itemQty: qty,
+        itemRate: rate,
+        itemDiscount: discPct,
+        totalAmount,
+        discount: discountVal,
+        percentage,
+        itemAmount,
+      };
+    };
+
     let laborRow = [];
     if (Number(laborTotal) > 0 || Number(laborTotalGeneral) > 0) {
-      laborRow.push({
+      laborRow.push(recalcDiscountedRow({
         idRow: v4(),
         itemName: { itemName: 'empty' },
         itemDescription: laborName || "Labor Fees",
         itemDiscount: Number(laborDiscount) || 0,
-        discount: Number(totalDiscount) || 0,
-        percentage: Number(laborPercentage) || 0,
         itemRate: Number(laborTotal) || 0,
-        totalAmount: Number(totalLaborFees) || Number(laborTotal) || 0,
-        itemAmount: Number(laborTotalGeneral) || Number(totalLaborFees) || Number(laborTotal) || 0,
         itemQty: Number(laborQTy) || 1,
         totalCost: 0,
         itemCost: 0,
-      });
+      }));
     }
 
     SetItems(prevItems => {
@@ -547,7 +571,7 @@ function MaintenanceConvertToInvoice() {
         const isLabor = item.itemDescription === (laborName || "Labor Fees");
         const isExpense = (categories || []).some(cat => cat.expensesCategory && cat.expensesCategory.toUpperCase() === item.itemDescription);
         return !isEmployee && !isLabor && !isExpense;
-      });
+      }).map(recalcDiscountedRow);
       return [...filtered, ...laborRow, ...expenseRows, ...employeeRows];
     });
   }, [expensesInfo, planingInfo, categories, laborTotal, laborName, laborDiscount, totalDiscount, laborPercentage, totalLaborFees, laborTotalGeneral, laborQTy]);

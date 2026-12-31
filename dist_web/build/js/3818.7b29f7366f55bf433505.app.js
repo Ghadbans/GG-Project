@@ -2128,8 +2128,16 @@ function InvoiceViewAdminAll() {
     var _ref19 = InvoiceViewAdminAll_asyncToGenerator(function* (row) {
       handleCloseMenu();
       try {
+        var assetData = printAssetControl ? resolveAssetControlForRow(row) : null;
         var payload = _objectSpread(_objectSpread({}, row), {}, {
-          includeLetter: Boolean(printCoverLetter && row.attachedLetter)
+          includeLetter: Boolean(printCoverLetter && row.attachedLetter),
+          includeAssetControl: Boolean(assetData && assetData.report),
+          assetControlReport: assetData ? assetData.report : null,
+          _assetControlDefaults: assetData ? {
+            defaultDate: assetData.defaultDate,
+            defaultRefNo: assetData.defaultRefNo,
+            defaultTechnician: assetData.defaultTechnician
+          } : null
         });
         var res = yield axios/* default */.A.post("".concat(apiConfig/* ENDPOINT_URL */.m, "/invoice-whatsapp/download-invoice-pdf"), {
           invoice: payload
