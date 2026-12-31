@@ -549,7 +549,7 @@ function MaintenanceViewAdmin() {
       headerName: 'Technician',
       width: 130,
       valueGetter: (params) => {
-        const raw = params.row?.technicianAssign || params.row?.technicianName || params.row?.technician || '';
+        const raw = params.row?.technicianAssign || '';
         return typeof raw === 'object' && raw !== null ? (raw.employeeName || raw.name || '') : String(raw);
       }
     },

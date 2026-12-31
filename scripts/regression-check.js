@@ -6191,7 +6191,7 @@ async function runTests() {
 
     assert(
       maintRoutes249.includes('delete updatePayload._id;') &&
-        maintRoutes249.includes('incomingReport.technicianName = resolvedTech') &&
+        maintRoutes249.includes('baseReport.technicianName = resolvedTech') &&
         maintUpdate249.includes("invalidateCache('/maintenance')"),
       'PUT /update-maintenance/:id strips immutable fields, syncs technicianAssign + assetControlReport.technicianName, and invalidates maintenance cache'
     );
@@ -6201,6 +6201,30 @@ async function runTests() {
         detailPanel249.includes('isPayrollFC') &&
         dailyView249.includes('rowFC={getPaymentRowValues(item).grossFC}'),
       'DailyRowDetailPanel detects true FC vs USD currency across Payroll, POS, Payment Received, Expenses, and Item Purchase'
+    );
+  }
+
+  // Group 2cu: Rule 250 — Unconditional Canonical Technician Sync & Strict Technician Search
+  console.log('\n[Group 2cu: Rule 250 — Unconditional Canonical Technician Sync & Strict Technician Search]');
+  {
+    const maintRoutes250 = fs.readFileSync(path.join(__dirname, '../server/routes/maintenanceRoutes.js'), 'utf8');
+    const maintView250 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/MaintenanceViewAdmin.js'), 'utf8');
+    const maintUpdate250 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceUpdateView.js'), 'utf8');
+
+    assert(
+      maintRoutes250.includes('unsetFields.technician =') &&
+        maintRoutes250.includes('unsetFields.technicianName =') &&
+        maintRoutes250.includes('$unset: unsetFields') &&
+        maintRoutes250.includes('baseReport.technicianName = resolvedTech') &&
+        maintUpdate250.includes('technician: _omitTech') &&
+        maintUpdate250.includes('technicianName: _omitTechName'),
+      'PUT /update-maintenance/:id unconditionally overwrites assetControlReport.technicianName and $unsets legacy technician/technicianName fields'
+    );
+    assert(
+      maintRoutes250.includes('techMatchExists') &&
+        maintView250.includes("const raw = params.row?.technicianAssign || '';") &&
+        !maintView250.includes('params.row?.technicianName'),
+      'Maintenance table TECHNICIAN column and technician-name search use strictly canonical technicianAssign'
     );
   }
 

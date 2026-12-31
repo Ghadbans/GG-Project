@@ -673,7 +673,8 @@ function MaintenanceUpdateView() {
   }
   // Data already fetched in the combined useEffect above.
   const handleClearTech = () => {
-    setTechnicianAssign('')
+    setTechnicianAssign('');
+    setAssetControlReport((prev) => (prev && typeof prev === 'object' ? { ...prev, technicianName: '' } : prev));
   }
   const isEmployedTechnician = (row) => isActiveTechnician(row, technicianAssign);
 
@@ -683,14 +684,7 @@ function MaintenanceUpdateView() {
     const selectedOptions = employee.find((option) => option === newValue)
     const nextTech = selectedOptions?.employeeName || (typeof newValue === 'string' ? newValue : '');
     setTechnicianAssign(nextTech);
-    setAssetControlReport((prev) => {
-      if (!prev || typeof prev !== 'object') return prev;
-      const cur = String(prev.technicianName || '').trim();
-      if (!cur || cur.toLowerCase() === String(technicianAssign || '').trim().toLowerCase()) {
-        return { ...prev, technicianName: nextTech };
-      }
-      return prev;
-    });
+    setAssetControlReport((prev) => (prev && typeof prev === 'object' ? { ...prev, technicianName: nextTech } : prev));
   }
   const handleDragEnd = (result) => {
     if (!result.destination) {
@@ -943,12 +937,26 @@ function MaintenanceUpdateView() {
       const currentRes = await axios.get(`${ENDPOINT_URL}/get-maintenance/${id}`);
       const currentMaintenance = currentRes.data.data;
 
-      // Merge local changes with server state (Rule 249: strip immutable fields and sync technicianAssign)
-      const { _id: _omitId, __v: _omitV, tenantId: _omitTenant, createdAt: _omitCreated, updatedAt: _omitUpdated, ...safeCurrent } = currentMaintenance || {};
+      // Merge local changes with server state (Rule 249 & Rule 250: strip immutable + legacy technician fields and unconditionally sync technicianAssign)
+      const {
+        _id: _omitId,
+        __v: _omitV,
+        tenantId: _omitTenant,
+        createdAt: _omitCreated,
+        updatedAt: _omitUpdated,
+        technician: _omitTech,
+        technicianName: _omitTechName,
+        ...safeCurrent
+      } = currentMaintenance || {};
+      const cleanTech = String(technicianAssign || '').trim();
       const updatedData = {
         ...safeCurrent,
         ...data,
-        technicianAssign: String(technicianAssign || '').trim(),
+        technicianAssign: cleanTech,
+        assetControlReport: {
+          ...(assetControlReport && typeof assetControlReport === 'object' ? assetControlReport : {}),
+          technicianName: cleanTech
+        },
         updateS: false
       };
 

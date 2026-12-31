@@ -5101,7 +5101,7 @@ var _excluded = ["className"],
   _excluded2 = ["className"],
   _excluded3 = ["className"],
   _excluded4 = ["data", "contentType"],
-  _excluded5 = ["_id", "__v", "tenantId", "createdAt", "updatedAt"],
+  _excluded5 = ["_id", "__v", "tenantId", "createdAt", "updatedAt", "technician", "technicianName"],
   _excluded6 = ["children"];
 function _slicedToArray(r, e) { return _arrayWithHoles(r) || _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
@@ -5965,6 +5965,9 @@ function MaintenanceUpdateView() {
   // Data already fetched in the combined useEffect above.
   var handleClearTech = () => {
     setTechnicianAssign('');
+    setAssetControlReport(prev => prev && typeof prev === 'object' ? _objectSpread(_objectSpread({}, prev), {}, {
+      technicianName: ''
+    }) : prev);
   };
   var isEmployedTechnician = row => (0,_utils_employeeStatusUtils__WEBPACK_IMPORTED_MODULE_54__.isActiveTechnician)(row, technicianAssign);
   var filterEmployee = (employee || []).filter(isEmployedTechnician);
@@ -5972,16 +5975,9 @@ function MaintenanceUpdateView() {
     var selectedOptions = employee.find(option => option === newValue);
     var nextTech = (selectedOptions === null || selectedOptions === void 0 ? void 0 : selectedOptions.employeeName) || (typeof newValue === 'string' ? newValue : '');
     setTechnicianAssign(nextTech);
-    setAssetControlReport(prev => {
-      if (!prev || typeof prev !== 'object') return prev;
-      var cur = String(prev.technicianName || '').trim();
-      if (!cur || cur.toLowerCase() === String(technicianAssign || '').trim().toLowerCase()) {
-        return _objectSpread(_objectSpread({}, prev), {}, {
-          technicianName: nextTech
-        });
-      }
-      return prev;
-    });
+    setAssetControlReport(prev => prev && typeof prev === 'object' ? _objectSpread(_objectSpread({}, prev), {}, {
+      technicianName: nextTech
+    }) : prev);
   };
   var handleDragEnd = result => {
     if (!result.destination) {
@@ -6284,16 +6280,22 @@ function MaintenanceUpdateView() {
         var currentRes = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.get("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/get-maintenance/").concat(id));
         var currentMaintenance = currentRes.data.data;
 
-        // Merge local changes with server state (Rule 249: strip immutable fields and sync technicianAssign)
+        // Merge local changes with server state (Rule 249 & Rule 250: strip immutable + legacy technician fields and unconditionally sync technicianAssign)
         var _ref16 = currentMaintenance || {},
           _omitId = _ref16._id,
           _omitV = _ref16.__v,
           _omitTenant = _ref16.tenantId,
           _omitCreated = _ref16.createdAt,
           _omitUpdated = _ref16.updatedAt,
+          _omitTech = _ref16.technician,
+          _omitTechName = _ref16.technicianName,
           safeCurrent = _objectWithoutProperties(_ref16, _excluded5);
+        var cleanTech = String(technicianAssign || '').trim();
         var updatedData = _objectSpread(_objectSpread(_objectSpread({}, safeCurrent), data), {}, {
-          technicianAssign: String(technicianAssign || '').trim(),
+          technicianAssign: cleanTech,
+          assetControlReport: _objectSpread(_objectSpread({}, assetControlReport && typeof assetControlReport === 'object' ? assetControlReport : {}), {}, {
+            technicianName: cleanTech
+          }),
           updateS: false
         });
         var res = yield axios__WEBPACK_IMPORTED_MODULE_45__/* ["default"] */ .A.put("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_53__/* .ENDPOINT_URL */ .m, "/update-maintenance/").concat(id), updatedData);

@@ -233,21 +233,14 @@ Route.route("/maintenance-Information").get(async (req, res) => {
       const numClean = search.trim().replace(/^([Mm][Oo]?|[Ss][Ee][Rr])[-_\s]*/, '');
       const searchNum = (!isNaN(Number(numClean)) && numClean !== '') ? Number(numClean) : (!isNaN(Number(search)) ? Number(search) : null);
 
-      const searchConditions = [
-        ...(searchNum !== null ? [{ serviceNumber: searchNum }] : []),
-        { serviceName: regex },
-        { technicianAssign: regex },
-        { itemDescriptionInfo: regex },
-        { status: regex },
-        { brand: regex },
-        { model: regex },
-        { serialNo: regex },
-        { note: regex },
-        { actionTaken: regex },
-        { defectDescription: regex },
-        { 'items.itemName': regex },
-        { 'items.itemBrand': regex },
-        { 'items.itemDescription': regex },
+      // Rule 250: When search matches a canonical technicianAssign in this branch, scope technician search
+      // to canonical technicianAssign (plus service/customer identity) so hidden note/actionTaken mentions
+      // of another technician never cause one order to appear under two different technicians.
+      const techMatchExists = searchNum === null
+        ? Boolean(await maintenanceSchema.exists({ ...baseBranchQuery, technicianAssign: regex }))
+        : false;
+
+      const customerSearchConditions = [
         { customerName: regex },
         { 'customerName.Customer': regex },
         { 'customerName.customerName': regex },
@@ -268,6 +261,30 @@ Route.route("/maintenance-Information").get(async (req, res) => {
         { customer: regex },
         { Customer: regex }
       ];
+
+      const searchConditions = techMatchExists
+        ? [
+            { serviceName: regex },
+            { technicianAssign: regex },
+            ...customerSearchConditions
+          ]
+        : [
+            ...(searchNum !== null ? [{ serviceNumber: searchNum }] : []),
+            { serviceName: regex },
+            { technicianAssign: regex },
+            { itemDescriptionInfo: regex },
+            { status: regex },
+            { brand: regex },
+            { model: regex },
+            { serialNo: regex },
+            { note: regex },
+            { actionTaken: regex },
+            { defectDescription: regex },
+            { 'items.itemName': regex },
+            { 'items.itemBrand': regex },
+            { 'items.itemDescription': regex },
+            ...customerSearchConditions
+          ];
 
       if (query.$or) {
         query.$and = [
@@ -661,17 +678,18 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
       updatePayload.attachedLetter = typeof updatePayload.attachedLetter === 'string' ? updatePayload.attachedLetter.trim() : '';
     }
 
-    // Rule 249: Normalize and sync ALL technician fields (technicianAssign, technicianName, technician, assetControlReport.technicianName)
+    // Rule 249 & Rule 250: Unconditionally overwrite assetControlReport.technicianName and $unset legacy
+    // technician / technicianName fields whenever technicianAssign is updated so only ONE canonical technician exists.
     const hasTechField =
       'technicianAssign' in updatePayload ||
       'technicianName' in updatePayload ||
       'technician' in updatePayload;
+    const unsetFields = {};
     if (hasTechField) {
       const existingMaint = await maintenanceSchema
         .findById(req.params.id)
         .select('technicianAssign assetControlReport')
         .lean();
-      const prevTech = String(existingMaint?.technicianAssign || '').trim();
       const rawTech =
         updatePayload.technicianAssign !== undefined
           ? updatePayload.technicianAssign
@@ -680,27 +698,29 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
         ? String(rawTech.employeeName || rawTech.name || '').trim()
         : String(rawTech || '').trim();
       updatePayload.technicianAssign = resolvedTech;
-      // Keep embedded assetControlReport.technicianName in sync when it was empty or matched the previous technician
-      const incomingReport =
+
+      const baseReport =
         updatePayload.assetControlReport && typeof updatePayload.assetControlReport === 'object'
           ? { ...updatePayload.assetControlReport }
           : (existingMaint?.assetControlReport && typeof existingMaint.assetControlReport === 'object'
               ? { ...existingMaint.assetControlReport }
-              : null);
-      if (incomingReport) {
-        const repTech = String(incomingReport.technicianName || '').trim();
-        if (!repTech || (prevTech && repTech.toLowerCase() === prevTech.toLowerCase())) {
-          incomingReport.technicianName = resolvedTech;
-          updatePayload.assetControlReport = incomingReport;
-        }
-      }
+              : {});
+      baseReport.technicianName = resolvedTech;
+      updatePayload.assetControlReport = baseReport;
+
       delete updatePayload.technician;
       delete updatePayload.technicianName;
+      unsetFields.technician = '';
+      unsetFields.technicianName = '';
     }
+
+    const updateOps = Object.keys(unsetFields).length > 0
+      ? { $set: updatePayload, $unset: unsetFields }
+      : { $set: updatePayload };
 
     const result = await maintenanceSchema.findByIdAndUpdate(
       req.params.id,
-      { $set: updatePayload },
+      updateOps,
       { new: true }
     );
     res.json({
