@@ -206,6 +206,14 @@ const invoiceSchema = new Schema(
     includeLetter: {
       type: Boolean,
       default: false
+    },
+    includeAssetControl: {
+      type: Boolean,
+      default: false
+    },
+    assetControlReport: {
+      type: Object,
+      default: null
     }
   },
   {

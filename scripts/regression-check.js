@@ -6228,6 +6228,35 @@ async function runTests() {
     );
   }
 
+  // Group 2cv: Rule 251 — Carry Over, Display & Print Asset Control Schedule on Maintenance-Converted Invoices
+  console.log('\n[Group 2cv: Rule 251 — Maintenance Asset Control Schedule on Invoices]');
+  {
+    const invSchema251 = fs.readFileSync(path.join(__dirname, '../server/model/invoiceSchema.js'), 'utf8');
+    const invRoutes251 = fs.readFileSync(path.join(__dirname, '../server/routes/invoiceRoutes.js'), 'utf8');
+    const routes251 = fs.readFileSync(path.join(__dirname, '../server/routes/Routes.js'), 'utf8');
+    const maintConv251 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceConvertToInvoice.js'), 'utf8');
+    const assetPrint251 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/AssetControlReportPrintBlock.js'), 'utf8');
+    const invView251 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/InvoiceView/InvoiceViewAdminAll.js'), 'utf8');
+
+    assert(
+      invSchema251.includes('includeAssetControl') &&
+        invSchema251.includes('assetControlReport') &&
+        invRoutes251.includes('finalIncludeAssetControl') &&
+        invRoutes251.includes('finalAssetControlReport') &&
+        maintConv251.includes('setAssetControlReport') &&
+        maintConv251.includes('Attach Asset Control Schedule'),
+      'Maintenance -> Invoice conversion carries includeAssetControl & assetControlReport in schema, backend, and MaintenanceConvertToInvoice.js'
+    );
+    assert(
+      assetPrint251.includes('GLOBAL GATE GENERAL SERVICES - ASSET CONTROL SCHEDULE') &&
+        invView251.includes('AssetControlReportPrintBlock') &&
+        invView251.includes('resolveAssetControlForRow') &&
+        invView251.includes('Attach / Print Asset Control Schedule') &&
+        routes251.includes('if (validInvRef)'),
+      'InvoiceViewAdminAll displays & prints Asset Control Schedule directly or via linked Maintenance Order fallback'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

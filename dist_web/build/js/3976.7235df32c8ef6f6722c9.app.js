@@ -3194,6 +3194,14 @@ function MaintenanceConvertToInvoice() {
     _useState74 = _slicedToArray(_useState73, 2),
     attachedLetter = _useState74[0],
     setAttachedLetter = _useState74[1];
+  var _useState75 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState76 = _slicedToArray(_useState75, 2),
+    includeAssetControl = _useState76[0],
+    setIncludeAssetControl = _useState76[1];
+  var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState78 = _slicedToArray(_useState77, 2),
+    assetControlReport = _useState78[0],
+    setAssetControlReport = _useState78[1];
   var invoiceName = "INV-" + String(invoiceNumber).padStart(6, '0');
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
@@ -3207,6 +3215,8 @@ function MaintenanceConvertToInvoice() {
           setInvoiceDate(res.data.data.serviceDate);
           setIncludeLetter(Boolean(res.data.data.includeLetter));
           setAttachedLetter(res.data.data.attachedLetter || '');
+          setIncludeAssetControl(Boolean(res.data.data.includeAssetControl));
+          setAssetControlReport(res.data.data.assetControlReport || null);
           var maintItems = (res.data.data.items || []).map(item => {
             if (Boolean(item.newDescription && String(item.newDescription).trim() !== '' && (!item.itemName || (typeof item.itemName === 'string' ? item.itemName.trim() === '' : !item.itemName._id && !item.itemName.itemName)))) return item;
             var rateVal = parseFloat(item.itemRate);
@@ -3442,18 +3452,18 @@ function MaintenanceConvertToInvoice() {
     return option._id === ((_row$itemName = row.itemName) === null || _row$itemName === void 0 ? void 0 : _row$itemName._id) && option.typeItem === "Goods";
   }));
   {/** Modal Item Show */}
-  var _useState75 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState76 = _slicedToArray(_useState75, 2),
-    selectedRowId = _useState76[0],
-    setSelectedRowId = _useState76[1];
-  var _useState77 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState78 = _slicedToArray(_useState77, 2),
-    showModal = _useState78[0],
-    setShowModal = _useState78[1];
   var _useState79 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
     _useState80 = _slicedToArray(_useState79, 2),
-    targetRowId = _useState80[0],
-    setTargetRowId = _useState80[1];
+    selectedRowId = _useState80[0],
+    setSelectedRowId = _useState80[1];
+  var _useState81 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState82 = _slicedToArray(_useState81, 2),
+    showModal = _useState82[0],
+    setShowModal = _useState82[1];
+  var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState84 = _slicedToArray(_useState83, 2),
+    targetRowId = _useState84[0],
+    setTargetRowId = _useState84[1];
   var handleDelete = idRow => {
     setSelectedRowId(idRow);
     setShowModal(true);
@@ -3613,10 +3623,10 @@ function MaintenanceConvertToInvoice() {
     }();
     fetchCustomer();
   }, [customer]);
-  var _useState81 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState82 = _slicedToArray(_useState81, 2),
-    open1 = _useState82[0],
-    setOpen1 = _useState82[1];
+  var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState86 = _slicedToArray(_useState85, 2),
+    open1 = _useState86[0],
+    setOpen1 = _useState86[1];
   var handleOpenBack = e => {
     e.preventDefault();
     setOpen1(true);
@@ -3664,14 +3674,14 @@ function MaintenanceConvertToInvoice() {
       newItemOut: 0
     }) : row));
   };
-  var _useState83 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState84 = _slicedToArray(_useState83, 2),
-    openItemUpdate = _useState84[0],
-    setOpenItemUpdate = _useState84[1];
-  var _useState85 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
-    _useState86 = _slicedToArray(_useState85, 2),
-    idItem = _useState86[0],
-    setIdItem = _useState86[1];
+  var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState88 = _slicedToArray(_useState87, 2),
+    openItemUpdate = _useState88[0],
+    setOpenItemUpdate = _useState88[1];
+  var _useState89 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null),
+    _useState90 = _slicedToArray(_useState89, 2),
+    idItem = _useState90[0],
+    setIdItem = _useState90[1];
   var handleOpenItemUpdate = /*#__PURE__*/function () {
     var _ref13 = _asyncToGenerator(function* (id) {
       setOpenItemUpdate(true);
@@ -3703,10 +3713,10 @@ function MaintenanceConvertToInvoice() {
       return _ref14.apply(this, arguments);
     };
   }();
-  var _useState87 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState88 = _slicedToArray(_useState87, 2),
-    openAutocomplete2 = _useState88[0],
-    setOpenAutocomplete2 = _useState88[1];
+  var _useState91 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState92 = _slicedToArray(_useState91, 2),
+    openAutocomplete2 = _useState92[0],
+    setOpenAutocomplete2 = _useState92[1];
   var handleOpenOpenAutocomplete2 = e => {
     e.stopPropagation();
     setOpenAutocomplete2(true);
@@ -3718,22 +3728,22 @@ function MaintenanceConvertToInvoice() {
     setItemInformation([...ItemInformation, newItem]);
   };
   {/** Item InFO End */}
-  var _useState89 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState90 = _slicedToArray(_useState89, 2),
-    loading = _useState90[0],
-    setLoading = _useState90[1];
-  var _useState91 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
-    _useState92 = _slicedToArray(_useState91, 2),
-    loadingOpenModal = _useState92[0],
-    setLoadingOpenModal = _useState92[1];
   var _useState93 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState94 = _slicedToArray(_useState93, 2),
-    loadingOpenModalUpdate = _useState94[0],
-    setLoadingOpenModalUpdate = _useState94[1];
+    loading = _useState94[0],
+    setLoading = _useState94[1];
   var _useState95 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
     _useState96 = _slicedToArray(_useState95, 2),
-    ErrorOpenModal = _useState96[0],
-    setErrorOpenModal = _useState96[1];
+    loadingOpenModal = _useState96[0],
+    setLoadingOpenModal = _useState96[1];
+  var _useState97 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState98 = _slicedToArray(_useState97, 2),
+    loadingOpenModalUpdate = _useState98[0],
+    setLoadingOpenModalUpdate = _useState98[1];
+  var _useState99 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false),
+    _useState100 = _slicedToArray(_useState99, 2),
+    ErrorOpenModal = _useState100[0],
+    setErrorOpenModal = _useState100[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setOpen1(false);
@@ -3840,10 +3850,10 @@ function MaintenanceConvertToInvoice() {
     };
   }();
   {/** Converted Boolean End */}
-  var _useState97 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState98 = _slicedToArray(_useState97, 2),
-    idInvoice = _useState98[0],
-    setIdInvoice = _useState98[1];
+  var _useState101 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState102 = _slicedToArray(_useState101, 2),
+    idInvoice = _useState102[0],
+    setIdInvoice = _useState102[1];
   var handleCreateNotification = /*#__PURE__*/function () {
     var _ref16 = _asyncToGenerator(function* (ReferenceInfo, ReferenceInfoNumber) {
       var data = {
@@ -3862,10 +3872,10 @@ function MaintenanceConvertToInvoice() {
       return _ref16.apply(this, arguments);
     };
   }();
-  var _useState99 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
-    _useState100 = _slicedToArray(_useState99, 2),
-    saving = _useState100[0],
-    setSaving = _useState100[1];
+  var _useState103 = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(''),
+    _useState104 = _slicedToArray(_useState103, 2),
+    saving = _useState104[0],
+    setSaving = _useState104[1];
   var handleSubmit = /*#__PURE__*/function () {
     var _ref17 = _asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -3899,7 +3909,9 @@ function MaintenanceConvertToInvoice() {
         tax,
         terms,
         includeLetter: Boolean(includeLetter),
-        attachedLetter: attachedLetter || ''
+        attachedLetter: attachedLetter || '',
+        includeAssetControl: Boolean(includeAssetControl && assetControlReport),
+        assetControlReport: includeAssetControl && assetControlReport ? assetControlReport : null
       };
       try {
         var res = yield axios__WEBPACK_IMPORTED_MODULE_34__/* ["default"] */ .A.post("".concat(_apiConfig__WEBPACK_IMPORTED_MODULE_35__/* .ENDPOINT_URL */ .m, "/create-invoice"), data);
@@ -4840,7 +4852,35 @@ function MaintenanceConvertToInvoice() {
     attachedLetter: attachedLetter,
     setAttachedLetter: setAttachedLetter,
     documentLabel: "Invoice"
-  }), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
+  }), assetControlReport && Array.isArray(assetControlReport.units) && assetControlReport.units.length > 0 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
+    item: true,
+    xs: 12
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_5__/* ["default"] */ .A, {
+    sx: {
+      p: 1.5,
+      bgcolor: '#f8fafc',
+      border: '1px solid #cbd5e1',
+      borderRadius: '6px'
+    }
+  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_17__/* ["default"] */ .A, {
+    control: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_18__/* ["default"] */ .A, {
+      checked: includeAssetControl,
+      onChange: e => setIncludeAssetControl(e.target.checked),
+      sx: {
+        color: '#1e3a8a',
+        '&.Mui-checked': {
+          color: '#1e3a8a'
+        }
+      }
+    }),
+    label: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_7__/* ["default"] */ .A, {
+      sx: {
+        fontSize: '0.88rem',
+        fontWeight: 700,
+        color: '#1e3a8a'
+      }
+    }, "Attach Asset Control Schedule (", assetControlReport.units.length, " unit", assetControlReport.units.length === 1 ? '' : 's', " audited) to Invoice")
+  }))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .Ay, {
     item: true,
     xs: 12
   }, saving !== 'true' ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("button", {

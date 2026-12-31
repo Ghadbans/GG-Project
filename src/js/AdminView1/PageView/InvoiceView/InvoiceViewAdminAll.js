@@ -2,6 +2,7 @@ import useLayoutConfig from '../../../hooks/useLayoutConfig';
 import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import PrintHeader from '../../../component/PrintHeader';
 import { CoverLetterPrintBlock } from '../../../component/CoverLetterSection';
+import { AssetControlReportPrintBlock } from '../MaintenanceView/AssetControlReportPrintBlock';
 import PrintFooter from '../../../component/PrintFooter';
 import PrintBankDetails from '../../../component/PrintBankDetails';
 import React, { useEffect, useState, useRef, useMemo } from 'react'
@@ -468,6 +469,7 @@ function InvoiceViewAdminAll() {
   const [purchase, setPurchase] = useState([]);
   const [service, setService] = useState([]);
   const [service2, setService2] = useState([]);
+  const [linkedMaintenances, setLinkedMaintenances] = useState([]);
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -487,6 +489,7 @@ function InvoiceViewAdminAll() {
           }));
         setPurchase(mapCost(refData.purchases));
         const allMaint = Array.isArray(refData.maintenances) ? refData.maintenances : [];
+        setLinkedMaintenances(allMaint);
         const filteredMaintenance = allMaint.filter((row) => referenceName && row.ReferenceName === referenceName);
         const filteredMaintenance2 = allMaint.filter((row) => row.ReferenceName === id);
         setService2(mapCost(filteredMaintenance2));
@@ -523,6 +526,34 @@ function InvoiceViewAdminAll() {
   });
 
   const [printCoverLetter, setPrintCoverLetter] = useState(false);
+  const [printAssetControl, setPrintAssetControl] = useState(true);
+
+  // Rule 251: Resolve Asset Control Schedule directly from Invoice OR fallback to linked Maintenance Order (for already-converted invoices)
+  const resolveAssetControlForRow = (row) => {
+    if (!row) return null;
+    if (row.includeAssetControl && row.assetControlReport && Array.isArray(row.assetControlReport.units) && row.assetControlReport.units.length > 0) {
+      const linkedMaint = (linkedMaintenances || []).find((m) => String(m._id) === String(row.ReferenceName || '')) || (linkedMaintenances || [])[0] || null;
+      return {
+        report: row.assetControlReport,
+        defaultDate: linkedMaint?.visitDate || linkedMaint?.serviceDate || row.invoiceDate,
+        defaultRefNo: linkedMaint?.serviceName || (linkedMaint?.serviceNumber ? `M-${String(linkedMaint.serviceNumber).padStart(6, '0')}` : (row.invoiceName || '')),
+        defaultTechnician: linkedMaint?.technicianAssign || '',
+      };
+    }
+    const maintWithAsset = (linkedMaintenances || []).find(
+      (m) => m && m.includeAssetControl && m.assetControlReport && Array.isArray(m.assetControlReport.units) && m.assetControlReport.units.length > 0
+    );
+    if (maintWithAsset) {
+      return {
+        report: maintWithAsset.assetControlReport,
+        defaultDate: maintWithAsset.visitDate || maintWithAsset.serviceDate || row.invoiceDate,
+        defaultRefNo: maintWithAsset.serviceName || (maintWithAsset.serviceNumber ? `M-${String(maintWithAsset.serviceNumber).padStart(6, '0')}` : (row.invoiceName || '')),
+        defaultTechnician: maintWithAsset.technicianAssign || '',
+      };
+    }
+    return null;
+  };
+
   useEffect(() => {
     const activeRow = (invoice || []).find((r) => r._id === id);
     if (activeRow) {
@@ -530,6 +561,7 @@ function InvoiceViewAdminAll() {
     } else {
       setPrintCoverLetter(false);
     }
+    setPrintAssetControl(true);
   }, [id, invoice]);
 
   const [printDialogOpen, setPrintDialogOpen] = useState(false);
@@ -1348,6 +1380,20 @@ function InvoiceViewAdminAll() {
                                         label={<Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#30368a', whiteSpace: 'nowrap' }}>Attach / Print Optional Cover Letter</Typography>}
                                       />
                                     )}
+                                    {resolveAssetControlForRow(row) && (
+                                      <FormControlLabel
+                                        sx={{ mr: 1, bgcolor: '#eff6ff', border: '1px solid #93c5fd', borderRadius: '6px', px: 1, py: '1px' }}
+                                        control={
+                                          <Checkbox
+                                            size="small"
+                                            checked={printAssetControl}
+                                            onChange={(e) => setPrintAssetControl(e.target.checked)}
+                                            sx={{ color: '#1e3a8a', '&.Mui-checked': { color: '#1e3a8a' }, p: '3px' }}
+                                          />
+                                        }
+                                        label={<Typography sx={{ fontSize: '0.78rem', fontWeight: 600, color: '#1e3a8a', whiteSpace: 'nowrap' }}>Attach / Print Asset Control Schedule</Typography>}
+                                      />
+                                    )}
                                     <Button
                                       aria-controls={open ? 'demo-customized-menu' : undefined}
                                       aria-haspopup="true"
@@ -1981,6 +2027,21 @@ function InvoiceViewAdminAll() {
                                             attachedLetter={row.attachedLetter}
                                           />
                                         )}
+                                        {(() => {
+                                          const assetData = printAssetControl ? resolveAssetControlForRow(row) : null;
+                                          if (!assetData) return null;
+                                          return (
+                                            <AssetControlReportPrintBlock
+                                              asTableBody
+                                              report={assetData.report}
+                                              branchId={row?.branchId || ''}
+                                              customerName={row.customerName}
+                                              defaultDate={assetData.defaultDate}
+                                              defaultRefNo={assetData.defaultRefNo}
+                                              defaultTechnician={assetData.defaultTechnician}
+                                            />
+                                          );
+                                        })()}
                                         <tfoot>
                                           <tr>
                                             <td>
@@ -2244,6 +2305,21 @@ function InvoiceViewAdminAll() {
                                           attachedLetter={row.attachedLetter}
                                         />
                                       )}
+                                      {(() => {
+                                        const assetData = printAssetControl ? resolveAssetControlForRow(row) : null;
+                                        if (!assetData) return null;
+                                        return (
+                                          <AssetControlReportPrintBlock
+                                            previewMode
+                                            report={assetData.report}
+                                            branchId={row?.branchId || ''}
+                                            customerName={row.customerName}
+                                            defaultDate={assetData.defaultDate}
+                                            defaultRefNo={assetData.defaultRefNo}
+                                            defaultTechnician={assetData.defaultTechnician}
+                                          />
+                                        );
+                                      })()}
                                     </div>
                                   </TabPanel>
                                   <TabPanel value="2" sx={{ height: 'calc(100vh - 230px)', overflow: 'hidden', overflowY: 'auto' }}>

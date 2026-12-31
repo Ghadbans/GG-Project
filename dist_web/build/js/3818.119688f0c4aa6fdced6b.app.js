@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[7757],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[3818],{
 
 /***/ 40530
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -211,7 +211,7 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 47757
+/***/ 33818
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -231,12 +231,448 @@ var imageSrcUtils = __webpack_require__(58240);
 var PrintHeader = __webpack_require__(77438);
 // EXTERNAL MODULE: ./src/js/component/CoverLetterSection.js
 var CoverLetterSection = __webpack_require__(94500);
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
+var dayjs_min = __webpack_require__(74353);
+var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
+;// ./src/js/AdminView1/PageView/MaintenanceView/AssetControlReportPrintBlock.js
+
+
+
+
+/**
+ * Reusable printable & screen-preview Asset Control Schedule block.
+ * Matches the Maintenance Information Asset Control Report layout cleanly
+ * and supports both `asTableBody` (inside `<table className="invoicedetails">`)
+ * and standalone `<div>` rendering (`previewMode` / standard view).
+ */
+function AssetControlReportPrintBlock(_ref) {
+  var report = _ref.report,
+    _ref$branchId = _ref.branchId,
+    branchId = _ref$branchId === void 0 ? '' : _ref$branchId,
+    _ref$customerName = _ref.customerName,
+    customerName = _ref$customerName === void 0 ? '' : _ref$customerName,
+    _ref$defaultDate = _ref.defaultDate,
+    defaultDate = _ref$defaultDate === void 0 ? null : _ref$defaultDate,
+    _ref$defaultRefNo = _ref.defaultRefNo,
+    defaultRefNo = _ref$defaultRefNo === void 0 ? '' : _ref$defaultRefNo,
+    _ref$defaultTechnicia = _ref.defaultTechnician,
+    defaultTechnician = _ref$defaultTechnicia === void 0 ? '' : _ref$defaultTechnicia,
+    _ref$asTableBody = _ref.asTableBody,
+    asTableBody = _ref$asTableBody === void 0 ? false : _ref$asTableBody,
+    _ref$previewMode = _ref.previewMode,
+    previewMode = _ref$previewMode === void 0 ? false : _ref$previewMode;
+  if (!report || typeof report !== 'object') return null;
+  var units = Array.isArray(report.units) ? report.units : [];
+  if (units.length === 0) return null;
+  var deepCount = units.filter(u => u && u.deepCleaning).length;
+  var softCount = units.filter(u => u && u.softCleaning).length;
+  var corrCount = units.filter(u => u && u.correctiveMaintenance).length;
+  var reactCount = units.filter(u => u && u.reactiveMaintenance).length;
+  var resolvedCustomer = typeof customerName === 'object' && customerName !== null ? customerName.customerName || customerName.Customer || customerName.name || '' : String(customerName || '');
+  var visitDateVal = report.dateOfVisit || defaultDate;
+  var formattedVisitDate = visitDateVal && dayjs_min_default()(visitDateVal).isValid() ? dayjs_min_default()(visitDateVal).format('DD/MM/YYYY') : '-';
+  var content = /*#__PURE__*/react.createElement("div", {
+    style: {
+      pageBreakBefore: previewMode ? 'auto' : 'always',
+      breakBefore: previewMode ? 'auto' : 'page',
+      marginTop: '30px',
+      paddingTop: '20px',
+      borderTop: '2px dashed #94a3b8'
+    }
+  }, /*#__PURE__*/react.createElement(PrintHeader/* default */.A, {
+    branchId: branchId || ''
+  }), /*#__PURE__*/react.createElement("div", {
+    style: {
+      backgroundColor: '#1e3a8a',
+      color: 'white',
+      padding: '10px 14px',
+      textAlign: 'center',
+      fontWeight: 'bold',
+      fontSize: '15px',
+      letterSpacing: '0.8px',
+      borderRadius: '4px',
+      margin: '15px 0'
+    }
+  }, "GLOBAL GATE GENERAL SERVICES - ASSET CONTROL SCHEDULE"), /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      marginBottom: '15px',
+      fontSize: '12px'
+    }
+  }, /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      backgroundColor: '#f1f5f9',
+      fontWeight: 'bold',
+      padding: '5px 8px',
+      width: '20%'
+    }
+  }, "PREPARED BY / CLIENT:"), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 8px',
+      width: '30%'
+    }
+  }, report.preparedBy || resolvedCustomer || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      backgroundColor: '#f1f5f9',
+      fontWeight: 'bold',
+      padding: '5px 8px',
+      width: '20%'
+    }
+  }, "DATE OF VISIT:"), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 8px',
+      width: '30%'
+    }
+  }, formattedVisitDate)), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      backgroundColor: '#f1f5f9',
+      fontWeight: 'bold',
+      padding: '5px 8px'
+    }
+  }, "REF NO:"), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 8px'
+    }
+  }, report.refNo || defaultRefNo || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      backgroundColor: '#f1f5f9',
+      fontWeight: 'bold',
+      padding: '5px 8px'
+    }
+  }, "SUBJECT:"), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 8px'
+    }
+  }, report.subject || 'Assets Report')), /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      backgroundColor: '#f1f5f9',
+      fontWeight: 'bold',
+      padding: '5px 8px'
+    }
+  }, "TECHNICIAN:"), /*#__PURE__*/react.createElement("td", {
+    colSpan: 3,
+    style: {
+      border: '1px solid black',
+      padding: '5px 8px'
+    }
+  }, report.technicianName || defaultTechnician || '-')))), /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      marginBottom: '15px',
+      fontSize: '10px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", {
+    style: {
+      backgroundColor: '#1e293b',
+      color: 'white',
+      textAlign: 'center'
+    }
+  }, /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 2px',
+      width: '25px'
+    }
+  }, "#"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '90px'
+    }
+  }, "ITEM TYPE"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '80px'
+    }
+  }, "BRAND"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '80px'
+    }
+  }, "MODEL NO"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '80px'
+    }
+  }, "SERIAL NO"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '80px'
+    }
+  }, "DATE OF VISIT"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '75px'
+    }
+  }, "LOCATION"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px',
+      width: '75px'
+    }
+  }, "REPAIR HIST."), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 2px',
+      width: '40px'
+    }
+  }, "DEEP"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 2px',
+      width: '40px'
+    }
+  }, "SOFT"), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 2px',
+      width: '40px'
+    }
+  }, "CORR."), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 2px',
+      width: '40px'
+    }
+  }, "REACT."), /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      padding: '5px 4px'
+    }
+  }, "CLEANING NOTES"))), /*#__PURE__*/react.createElement("tbody", null, units.map((unit, idx) => /*#__PURE__*/react.createElement("tr", {
+    key: unit.idRow || idx,
+    style: {
+      backgroundColor: idx % 2 === 0 ? 'white' : '#f8fafc'
+    }
+  }, /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '4px 2px',
+      fontWeight: 'bold'
+    }
+  }, idx + 1), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px',
+      fontWeight: '500'
+    }
+  }, unit.itemType || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px'
+    }
+  }, unit.brand || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px'
+    }
+  }, unit.modelNo || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px',
+      fontFamily: 'monospace'
+    }
+  }, unit.serialNo || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '4px'
+    }
+  }, unit.dateOfVisit || unit.dateOfPurchase || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px'
+    }
+  }, unit.location || '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px'
+    }
+  }, unit.repairHistory || 'N/A'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '4px',
+      color: unit.deepCleaning ? '#166534' : '#94a3b8',
+      fontWeight: 'bold'
+    }
+  }, unit.deepCleaning ? '✓' : '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '4px',
+      color: unit.softCleaning ? '#1e40af' : '#94a3b8',
+      fontWeight: 'bold'
+    }
+  }, unit.softCleaning ? '✓' : '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '4px',
+      color: unit.correctiveMaintenance ? '#b45309' : '#94a3b8',
+      fontWeight: 'bold'
+    }
+  }, unit.correctiveMaintenance ? '✓' : '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '4px',
+      color: unit.reactiveMaintenance ? '#b91c1c' : '#94a3b8',
+      fontWeight: 'bold'
+    }
+  }, unit.reactiveMaintenance ? '✓' : '-'), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '4px',
+      fontSize: '9.5px'
+    }
+  }, unit.cleaningHistory || '-'))), /*#__PURE__*/react.createElement("tr", {
+    style: {
+      backgroundColor: '#f1f5f9',
+      fontWeight: 'bold',
+      borderTop: '2px solid black'
+    }
+  }, /*#__PURE__*/react.createElement("td", {
+    colSpan: 8,
+    style: {
+      border: '1px solid black',
+      padding: '6px 8px',
+      textAlign: 'right'
+    }
+  }, "TOTAL UNITS AUDITED: ", units.length), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '6px 2px',
+      color: '#166534'
+    }
+  }, deepCount), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '6px 2px',
+      color: '#1e40af'
+    }
+  }, softCount), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '6px 2px',
+      color: '#b45309'
+    }
+  }, corrCount), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'center',
+      padding: '6px 2px',
+      color: '#b91c1c'
+    }
+  }, reactCount), /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '6px 8px',
+      fontSize: '9.5px'
+    }
+  }, "Deep: ", deepCount, " | Soft: ", softCount, " | Corr: ", corrCount, " | React: ", reactCount)))), report.notes && /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      marginBottom: '20px',
+      fontSize: '11px'
+    }
+  }, /*#__PURE__*/react.createElement("thead", null, /*#__PURE__*/react.createElement("tr", {
+    style: {
+      backgroundColor: '#f1f5f9'
+    }
+  }, /*#__PURE__*/react.createElement("th", {
+    style: {
+      border: '1px solid black',
+      textAlign: 'left',
+      padding: '5px 8px'
+    }
+  }, "GENERAL NOTES & OBSERVATIONS"))), /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    style: {
+      border: '1px solid black',
+      padding: '8px',
+      minHeight: '40px',
+      whiteSpace: 'pre-wrap'
+    }
+  }, report.notes)))), /*#__PURE__*/react.createElement("table", {
+    style: {
+      width: '100%',
+      borderCollapse: 'collapse',
+      marginTop: '30px',
+      fontSize: '11px'
+    }
+  }, /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", {
+    style: {
+      width: '33%',
+      textAlign: 'center',
+      padding: '10px',
+      verticalAlign: 'top'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      borderBottom: '1px solid black',
+      height: '40px',
+      marginBottom: '5px'
+    }
+  }), /*#__PURE__*/react.createElement("strong", null, "PREPARED BY:"), /*#__PURE__*/react.createElement("div", null, report.preparedBy || 'Global Gate Admin')), /*#__PURE__*/react.createElement("td", {
+    style: {
+      width: '33%',
+      textAlign: 'center',
+      padding: '10px',
+      verticalAlign: 'top'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      borderBottom: '1px solid black',
+      height: '40px',
+      marginBottom: '5px'
+    }
+  }), /*#__PURE__*/react.createElement("strong", null, "TECHNICIAN SIGNATURE:"), /*#__PURE__*/react.createElement("div", null, report.technicianName || defaultTechnician || 'Lead Technician')), /*#__PURE__*/react.createElement("td", {
+    style: {
+      width: '33%',
+      textAlign: 'center',
+      padding: '10px',
+      verticalAlign: 'top'
+    }
+  }, /*#__PURE__*/react.createElement("div", {
+    style: {
+      borderBottom: '1px solid black',
+      height: '40px',
+      marginBottom: '5px'
+    }
+  }), /*#__PURE__*/react.createElement("strong", null, "CLIENT REPRESENTATIVE & STAMP:"), /*#__PURE__*/react.createElement("div", null, resolvedCustomer || 'Authorized Signatory'))))));
+  if (asTableBody) {
+    return /*#__PURE__*/react.createElement("tbody", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, content)));
+  }
+  return content;
+}
+/* harmony default export */ const MaintenanceView_AssetControlReportPrintBlock = ((/* unused pure expression or super */ null && (AssetControlReportPrintBlock)));
 // EXTERNAL MODULE: ./src/js/component/PrintFooter.js
 var PrintFooter = __webpack_require__(61296);
 // EXTERNAL MODULE: ./src/js/component/PrintBankDetails.js
 var PrintBankDetails = __webpack_require__(15211);
-// EXTERNAL MODULE: ./node_modules/react/index.js
-var react = __webpack_require__(96540);
 // EXTERNAL MODULE: ./src/js/component/SidebarDash.js + 1 modules
 var SidebarDash = __webpack_require__(13045);
 // EXTERNAL MODULE: ./src/js/AdminView1/view.css
@@ -835,9 +1271,6 @@ var Container = __webpack_require__(97834);
 var icons_material_Menu = __webpack_require__(62274);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/ChevronLeft.js
 var ChevronLeft = __webpack_require__(8451);
-// EXTERNAL MODULE: ./node_modules/dayjs/dayjs.min.js
-var dayjs_min = __webpack_require__(74353);
-var dayjs_min_default = /*#__PURE__*/__webpack_require__.n(dayjs_min);
 // EXTERNAL MODULE: ./src/js/component/NetworkLogoutIcon.js
 var NetworkLogoutIcon = __webpack_require__(40301);
 // EXTERNAL MODULE: ./node_modules/react-to-print/lib/index.js
@@ -925,6 +1358,7 @@ function InvoiceViewAdminAll_extends() { return InvoiceViewAdminAll_extends = Ob
 function InvoiceViewAdminAll_objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = InvoiceViewAdminAll_objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var n = Object.getOwnPropertySymbols(e); for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
 function InvoiceViewAdminAll_objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (-1 !== e.indexOf(n)) continue; t[n] = r[n]; } return t; }
 ;
+
 
 
 
@@ -1561,6 +1995,10 @@ function InvoiceViewAdminAll() {
     _useState52 = InvoiceViewAdminAll_slicedToArray(_useState51, 2),
     service2 = _useState52[0],
     setService2 = _useState52[1];
+  var _useState53 = (0,react.useState)([]),
+    _useState54 = InvoiceViewAdminAll_slicedToArray(_useState53, 2),
+    linkedMaintenances = _useState54[0],
+    setLinkedMaintenances = _useState54[1];
   (0,react.useEffect)(() => {
     var fetchData = /*#__PURE__*/function () {
       var _ref18 = InvoiceViewAdminAll_asyncToGenerator(function* () {
@@ -1579,6 +2017,7 @@ function InvoiceViewAdminAll() {
           }));
           setPurchase(mapCost(refData.purchases));
           var allMaint = Array.isArray(refData.maintenances) ? refData.maintenances : [];
+          setLinkedMaintenances(allMaint);
           var filteredMaintenance = allMaint.filter(row => referenceName && row.ReferenceName === referenceName);
           var filteredMaintenance2 = allMaint.filter(row => row.ReferenceName === id);
           setService2(mapCost(filteredMaintenance2));
@@ -1604,14 +2043,14 @@ function InvoiceViewAdminAll() {
   var handleCloseMenu = () => {
     setAnchorEl(null);
   };
-  var _useState53 = (0,react.useState)('en'),
-    _useState54 = InvoiceViewAdminAll_slicedToArray(_useState53, 2),
-    printLang = _useState54[0],
-    setPrintLang = _useState54[1];
-  var _useState55 = (0,react.useState)({}),
+  var _useState55 = (0,react.useState)('en'),
     _useState56 = InvoiceViewAdminAll_slicedToArray(_useState55, 2),
-    frTranslations = _useState56[0],
-    setFrTranslations = _useState56[1];
+    printLang = _useState56[0],
+    setPrintLang = _useState56[1];
+  var _useState57 = (0,react.useState)({}),
+    _useState58 = InvoiceViewAdminAll_slicedToArray(_useState57, 2),
+    frTranslations = _useState58[0],
+    setFrTranslations = _useState58[1];
   var L = frenchPrintHelper/* PRINT_LABELS */.w8[printLang] || frenchPrintHelper/* PRINT_LABELS */.w8.en;
   var tFr = txt => {
     if (!txt || printLang !== 'fr') return txt || '';
@@ -1628,10 +2067,38 @@ function InvoiceViewAdminAll() {
     },
     pageStyle: buildPrintPageStyle()
   });
-  var _useState57 = (0,react.useState)(false),
-    _useState58 = InvoiceViewAdminAll_slicedToArray(_useState57, 2),
-    printCoverLetter = _useState58[0],
-    setPrintCoverLetter = _useState58[1];
+  var _useState59 = (0,react.useState)(false),
+    _useState60 = InvoiceViewAdminAll_slicedToArray(_useState59, 2),
+    printCoverLetter = _useState60[0],
+    setPrintCoverLetter = _useState60[1];
+  var _useState61 = (0,react.useState)(true),
+    _useState62 = InvoiceViewAdminAll_slicedToArray(_useState61, 2),
+    printAssetControl = _useState62[0],
+    setPrintAssetControl = _useState62[1];
+
+  // Rule 251: Resolve Asset Control Schedule directly from Invoice OR fallback to linked Maintenance Order (for already-converted invoices)
+  var resolveAssetControlForRow = row => {
+    if (!row) return null;
+    if (row.includeAssetControl && row.assetControlReport && Array.isArray(row.assetControlReport.units) && row.assetControlReport.units.length > 0) {
+      var linkedMaint = (linkedMaintenances || []).find(m => String(m._id) === String(row.ReferenceName || '')) || (linkedMaintenances || [])[0] || null;
+      return {
+        report: row.assetControlReport,
+        defaultDate: (linkedMaint === null || linkedMaint === void 0 ? void 0 : linkedMaint.visitDate) || (linkedMaint === null || linkedMaint === void 0 ? void 0 : linkedMaint.serviceDate) || row.invoiceDate,
+        defaultRefNo: (linkedMaint === null || linkedMaint === void 0 ? void 0 : linkedMaint.serviceName) || (linkedMaint !== null && linkedMaint !== void 0 && linkedMaint.serviceNumber ? "M-".concat(String(linkedMaint.serviceNumber).padStart(6, '0')) : row.invoiceName || ''),
+        defaultTechnician: (linkedMaint === null || linkedMaint === void 0 ? void 0 : linkedMaint.technicianAssign) || ''
+      };
+    }
+    var maintWithAsset = (linkedMaintenances || []).find(m => m && m.includeAssetControl && m.assetControlReport && Array.isArray(m.assetControlReport.units) && m.assetControlReport.units.length > 0);
+    if (maintWithAsset) {
+      return {
+        report: maintWithAsset.assetControlReport,
+        defaultDate: maintWithAsset.visitDate || maintWithAsset.serviceDate || row.invoiceDate,
+        defaultRefNo: maintWithAsset.serviceName || (maintWithAsset.serviceNumber ? "M-".concat(String(maintWithAsset.serviceNumber).padStart(6, '0')) : row.invoiceName || ''),
+        defaultTechnician: maintWithAsset.technicianAssign || ''
+      };
+    }
+    return null;
+  };
   (0,react.useEffect)(() => {
     var activeRow = (invoice || []).find(r => r._id === id);
     if (activeRow) {
@@ -1639,23 +2106,24 @@ function InvoiceViewAdminAll() {
     } else {
       setPrintCoverLetter(false);
     }
+    setPrintAssetControl(true);
   }, [id, invoice]);
-  var _useState59 = (0,react.useState)(false),
-    _useState60 = InvoiceViewAdminAll_slicedToArray(_useState59, 2),
-    printDialogOpen = _useState60[0],
-    setPrintDialogOpen = _useState60[1];
-  var _useState61 = (0,react.useState)('en'),
-    _useState62 = InvoiceViewAdminAll_slicedToArray(_useState61, 2),
-    pendingPrintLang = _useState62[0],
-    setPendingPrintLang = _useState62[1];
   var _useState63 = (0,react.useState)(false),
     _useState64 = InvoiceViewAdminAll_slicedToArray(_useState63, 2),
-    wantSignStamp = _useState64[0],
-    setWantSignStamp = _useState64[1];
-  var _useState65 = (0,react.useState)(false),
+    printDialogOpen = _useState64[0],
+    setPrintDialogOpen = _useState64[1];
+  var _useState65 = (0,react.useState)('en'),
     _useState66 = InvoiceViewAdminAll_slicedToArray(_useState65, 2),
-    printSignedStamped = _useState66[0],
-    setPrintSignedStamped = _useState66[1];
+    pendingPrintLang = _useState66[0],
+    setPendingPrintLang = _useState66[1];
+  var _useState67 = (0,react.useState)(false),
+    _useState68 = InvoiceViewAdminAll_slicedToArray(_useState67, 2),
+    wantSignStamp = _useState68[0],
+    setWantSignStamp = _useState68[1];
+  var _useState69 = (0,react.useState)(false),
+    _useState70 = InvoiceViewAdminAll_slicedToArray(_useState69, 2),
+    printSignedStamped = _useState70[0],
+    setPrintSignedStamped = _useState70[1];
   var handleDownloadUnifiedPdf = /*#__PURE__*/function () {
     var _ref19 = InvoiceViewAdminAll_asyncToGenerator(function* (row) {
       handleCloseMenu();
@@ -1735,34 +2203,34 @@ function InvoiceViewAdminAll() {
       return _ref21.apply(this, arguments);
     };
   }();
-  var _useState67 = (0,react.useState)(1),
-    _useState68 = InvoiceViewAdminAll_slicedToArray(_useState67, 2),
-    show1 = _useState68[0],
-    setShow1 = _useState68[1];
+  var _useState71 = (0,react.useState)(1),
+    _useState72 = InvoiceViewAdminAll_slicedToArray(_useState71, 2),
+    show1 = _useState72[0],
+    setShow1 = _useState72[1];
   var handleShow1 = e => {
     setShow1(e);
     setAnchorEl(null);
   };
-  var _useState69 = (0,react.useState)(""),
-    _useState70 = InvoiceViewAdminAll_slicedToArray(_useState69, 2),
-    reason = _useState70[0],
-    setReason = _useState70[1];
-  var _useState71 = (0,react.useState)([]),
-    _useState72 = InvoiceViewAdminAll_slicedToArray(_useState71, 2),
-    Comments1 = _useState72[0],
-    setComments = _useState72[1];
-  var _useState73 = (0,react.useState)([]),
+  var _useState73 = (0,react.useState)(""),
     _useState74 = InvoiceViewAdminAll_slicedToArray(_useState73, 2),
-    notification = _useState74[0],
-    setNotification = _useState74[1];
+    reason = _useState74[0],
+    setReason = _useState74[1];
   var _useState75 = (0,react.useState)([]),
     _useState76 = InvoiceViewAdminAll_slicedToArray(_useState75, 2),
-    relatedPaymentInfo = _useState76[0],
-    setRelatedPaymentInfo = _useState76[1];
+    Comments1 = _useState76[0],
+    setComments = _useState76[1];
   var _useState77 = (0,react.useState)([]),
     _useState78 = InvoiceViewAdminAll_slicedToArray(_useState77, 2),
-    totalAmountPaidInvoice = _useState78[0],
-    setTotalAmountPaidInvoice = _useState78[1];
+    notification = _useState78[0],
+    setNotification = _useState78[1];
+  var _useState79 = (0,react.useState)([]),
+    _useState80 = InvoiceViewAdminAll_slicedToArray(_useState79, 2),
+    relatedPaymentInfo = _useState80[0],
+    setRelatedPaymentInfo = _useState80[1];
+  var _useState81 = (0,react.useState)([]),
+    _useState82 = InvoiceViewAdminAll_slicedToArray(_useState81, 2),
+    totalAmountPaidInvoice = _useState82[0],
+    setTotalAmountPaidInvoice = _useState82[1];
   (0,react.useEffect)(() => {
     var fetchComment = /*#__PURE__*/function () {
       var _ref22 = InvoiceViewAdminAll_asyncToGenerator(function* () {
@@ -1887,17 +2355,17 @@ function InvoiceViewAdminAll() {
     reason
   };
   {/** Payment Modal Start */}
-  var _useState79 = (0,react.useState)(() => {
+  var _useState83 = (0,react.useState)(() => {
       var date = new Date();
       return date;
     }),
-    _useState80 = InvoiceViewAdminAll_slicedToArray(_useState79, 2),
-    paymentDate = _useState80[0],
-    setPaymentDate = _useState80[1];
-  var _useState81 = (0,react.useState)(0),
-    _useState82 = InvoiceViewAdminAll_slicedToArray(_useState81, 2),
-    paymentNumber = _useState82[0],
-    setPaymentNumber = _useState82[1];
+    _useState84 = InvoiceViewAdminAll_slicedToArray(_useState83, 2),
+    paymentDate = _useState84[0],
+    setPaymentDate = _useState84[1];
+  var _useState85 = (0,react.useState)(0),
+    _useState86 = InvoiceViewAdminAll_slicedToArray(_useState85, 2),
+    paymentNumber = _useState86[0],
+    setPaymentNumber = _useState86[1];
   (0,react.useEffect)(() => {
     var fetchlastNumber = /*#__PURE__*/function () {
       var _ref24 = InvoiceViewAdminAll_asyncToGenerator(function* () {
@@ -1915,14 +2383,14 @@ function InvoiceViewAdminAll() {
     }();
     fetchlastNumber();
   }, []);
-  var _useState83 = (0,react.useState)(''),
-    _useState84 = InvoiceViewAdminAll_slicedToArray(_useState83, 2),
-    description = _useState84[0],
-    setDescription = _useState84[1];
-  var _useState85 = (0,react.useState)([]),
-    _useState86 = InvoiceViewAdminAll_slicedToArray(_useState85, 2),
-    referenceNumber = _useState86[0],
-    setReferenceNumber = _useState86[1];
+  var _useState87 = (0,react.useState)(''),
+    _useState88 = InvoiceViewAdminAll_slicedToArray(_useState87, 2),
+    description = _useState88[0],
+    setDescription = _useState88[1];
+  var _useState89 = (0,react.useState)([]),
+    _useState90 = InvoiceViewAdminAll_slicedToArray(_useState89, 2),
+    referenceNumber = _useState90[0],
+    setReferenceNumber = _useState90[1];
   var dateComment1 = dayjs_min_default()(Date.now()).format('DD/MM/YYYY');
   var Create = {
     person: user.data.userName + ' CREATED ',
@@ -1964,10 +2432,10 @@ function InvoiceViewAdminAll() {
   var PaymentReceivedUSD = invoiceInfo.length > 0 ? invoiceInfo.reduce((sum, row) => sum + parseFloat(row.amountPaidUSD), 0) : 0;
   var remainingInvoice = balanceDueInfo - PaymentInfo;
   var remaining = Math.max(0, Math.round((parseFloat(oldCredit) - PaymentInfo) * 100) / 100);
-  var _useState87 = (0,react.useState)(false),
-    _useState88 = InvoiceViewAdminAll_slicedToArray(_useState87, 2),
-    openPayment = _useState88[0],
-    setOpenPayment = _useState88[1];
+  var _useState91 = (0,react.useState)(false),
+    _useState92 = InvoiceViewAdminAll_slicedToArray(_useState91, 2),
+    openPayment = _useState92[0],
+    setOpenPayment = _useState92[1];
   var handleOpenPayment = () => {
     setOpenPayment(true);
   };
@@ -1978,22 +2446,22 @@ function InvoiceViewAdminAll() {
   };
   {/** Payment End */}
   {/** Loading Start */}
-  var _useState89 = (0,react.useState)(false),
-    _useState90 = InvoiceViewAdminAll_slicedToArray(_useState89, 2),
-    loading = _useState90[0],
-    setLoading = _useState90[1];
-  var _useState91 = (0,react.useState)(false),
-    _useState92 = InvoiceViewAdminAll_slicedToArray(_useState91, 2),
-    loadingOpenModal = _useState92[0],
-    setLoadingOpenModal = _useState92[1];
   var _useState93 = (0,react.useState)(false),
     _useState94 = InvoiceViewAdminAll_slicedToArray(_useState93, 2),
-    loadingOpenPayment = _useState94[0],
-    setLoadingOpenPayment = _useState94[1];
+    loading = _useState94[0],
+    setLoading = _useState94[1];
   var _useState95 = (0,react.useState)(false),
     _useState96 = InvoiceViewAdminAll_slicedToArray(_useState95, 2),
-    ErrorOpenModal = _useState96[0],
-    setErrorOpenModal = _useState96[1];
+    loadingOpenModal = _useState96[0],
+    setLoadingOpenModal = _useState96[1];
+  var _useState97 = (0,react.useState)(false),
+    _useState98 = InvoiceViewAdminAll_slicedToArray(_useState97, 2),
+    loadingOpenPayment = _useState98[0],
+    setLoadingOpenPayment = _useState98[1];
+  var _useState99 = (0,react.useState)(false),
+    _useState100 = InvoiceViewAdminAll_slicedToArray(_useState99, 2),
+    ErrorOpenModal = _useState100[0],
+    setErrorOpenModal = _useState100[1];
   var handleOpen = () => {
     setLoadingOpenModal(true);
     setLoading(true);
@@ -2082,10 +2550,10 @@ function InvoiceViewAdminAll() {
       return _ref26.apply(this, arguments);
     };
   }();
-  var _useState97 = (0,react.useState)(''),
-    _useState98 = InvoiceViewAdminAll_slicedToArray(_useState97, 2),
-    update = _useState98[0],
-    setUpdate = _useState98[1];
+  var _useState101 = (0,react.useState)(''),
+    _useState102 = InvoiceViewAdminAll_slicedToArray(_useState101, 2),
+    update = _useState102[0],
+    setUpdate = _useState102[1];
   var handleSubmitUpdateStatus = /*#__PURE__*/function () {
     var _ref28 = InvoiceViewAdminAll_asyncToGenerator(function* (e) {
       e.preventDefault();
@@ -2179,10 +2647,10 @@ function InvoiceViewAdminAll() {
       return _ref30.apply(this, arguments);
     };
   }();
-  var _useState99 = (0,react.useState)(1),
-    _useState100 = InvoiceViewAdminAll_slicedToArray(_useState99, 2),
-    showRef = _useState100[0],
-    setShowRef = _useState100[1];
+  var _useState103 = (0,react.useState)(1),
+    _useState104 = InvoiceViewAdminAll_slicedToArray(_useState103, 2),
+    showRef = _useState104[0],
+    setShowRef = _useState104[1];
   var handleShowRef = e => {
     setShowRef(e);
     setAnchorEl(null);
@@ -2670,6 +3138,35 @@ function InvoiceViewAdminAll() {
           whiteSpace: 'nowrap'
         }
       }, "Attach / Print Optional Cover Letter")
+    }), resolveAssetControlForRow(row) && /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
+      sx: {
+        mr: 1,
+        bgcolor: '#eff6ff',
+        border: '1px solid #93c5fd',
+        borderRadius: '6px',
+        px: 1,
+        py: '1px'
+      },
+      control: /*#__PURE__*/react.createElement(Checkbox/* default */.A, {
+        size: "small",
+        checked: printAssetControl,
+        onChange: e => setPrintAssetControl(e.target.checked),
+        sx: {
+          color: '#1e3a8a',
+          '&.Mui-checked': {
+            color: '#1e3a8a'
+          },
+          p: '3px'
+        }
+      }),
+      label: /*#__PURE__*/react.createElement(Typography/* default */.A, {
+        sx: {
+          fontSize: '0.78rem',
+          fontWeight: 600,
+          color: '#1e3a8a',
+          whiteSpace: 'nowrap'
+        }
+      }, "Attach / Print Asset Control Schedule")
     }), /*#__PURE__*/react.createElement(Button/* default */.A, {
       "aria-controls": open ? 'demo-customized-menu' : undefined,
       "aria-haspopup": "true",
@@ -3660,7 +4157,19 @@ function InvoiceViewAdminAll() {
       customerName: row.customerName,
       subjectLine: "Invoice ".concat(row.invoiceName || 'INV-' + String(row.invoiceNumber || 0).padStart(6, '0')).concat(row.invoiceSubject ? ' - ' + String(row.invoiceSubject).toUpperCase() : ''),
       attachedLetter: row.attachedLetter
-    }), /*#__PURE__*/react.createElement("tfoot", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("div", {
+    }), (() => {
+      var assetData = printAssetControl ? resolveAssetControlForRow(row) : null;
+      if (!assetData) return null;
+      return /*#__PURE__*/react.createElement(AssetControlReportPrintBlock, {
+        asTableBody: true,
+        report: assetData.report,
+        branchId: (row === null || row === void 0 ? void 0 : row.branchId) || '',
+        customerName: row.customerName,
+        defaultDate: assetData.defaultDate,
+        defaultRefNo: assetData.defaultRefNo,
+        defaultTechnician: assetData.defaultTechnician
+      });
+    })(), /*#__PURE__*/react.createElement("tfoot", null, /*#__PURE__*/react.createElement("tr", null, /*#__PURE__*/react.createElement("td", null, /*#__PURE__*/react.createElement("div", {
       style: {
         position: 'relative',
         marginTop: '6px'
@@ -4192,7 +4701,19 @@ function InvoiceViewAdminAll() {
       customerName: row.customerName,
       subjectLine: "Invoice ".concat(row.invoiceName || 'INV-' + String(row.invoiceNumber || 0).padStart(6, '0')).concat(row.invoiceSubject ? ' - ' + String(row.invoiceSubject).toUpperCase() : ''),
       attachedLetter: row.attachedLetter
-    }))), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
+    }), (() => {
+      var assetData = printAssetControl ? resolveAssetControlForRow(row) : null;
+      if (!assetData) return null;
+      return /*#__PURE__*/react.createElement(AssetControlReportPrintBlock, {
+        previewMode: true,
+        report: assetData.report,
+        branchId: (row === null || row === void 0 ? void 0 : row.branchId) || '',
+        customerName: row.customerName,
+        defaultDate: assetData.defaultDate,
+        defaultRefNo: assetData.defaultRefNo,
+        defaultTechnician: assetData.defaultTechnician
+      });
+    })())), /*#__PURE__*/react.createElement(TabPanel/* default */.A, {
       value: "2",
       sx: {
         height: 'calc(100vh - 230px)',

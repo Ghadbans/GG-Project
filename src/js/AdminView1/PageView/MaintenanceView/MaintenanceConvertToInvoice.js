@@ -220,6 +220,8 @@ function MaintenanceConvertToInvoice() {
   const [planingInfo, setPlaningInfo] = useState([]);
   const [includeLetter, setIncludeLetter] = useState(false);
   const [attachedLetter, setAttachedLetter] = useState('');
+  const [includeAssetControl, setIncludeAssetControl] = useState(false);
+  const [assetControlReport, setAssetControlReport] = useState(null);
 
   const invoiceName = "INV-" + String(invoiceNumber).padStart(6, '0')
   useEffect(() => {
@@ -232,6 +234,8 @@ function MaintenanceConvertToInvoice() {
         setInvoiceDate(res.data.data.serviceDate);
         setIncludeLetter(Boolean(res.data.data.includeLetter));
         setAttachedLetter(res.data.data.attachedLetter || '');
+        setIncludeAssetControl(Boolean(res.data.data.includeAssetControl));
+        setAssetControlReport(res.data.data.assetControlReport || null);
         const maintItems = (res.data.data.items || []).map(item => {
           if (Boolean(item.newDescription && String(item.newDescription).trim() !== '' && (!item.itemName || (typeof item.itemName === 'string' ? item.itemName.trim() === '' : !item.itemName._id && !item.itemName.itemName)))) return item;
           const rateVal = parseFloat(item.itemRate);
@@ -833,7 +837,9 @@ function MaintenanceConvertToInvoice() {
       totalW, actionTaken,
       note, shipping, adjustment, adjustmentNumber, totalInvoice, CheckTvA, tax, terms,
       includeLetter: Boolean(includeLetter),
-      attachedLetter: attachedLetter || ''
+      attachedLetter: attachedLetter || '',
+      includeAssetControl: Boolean(includeAssetControl && assetControlReport),
+      assetControlReport: includeAssetControl && assetControlReport ? assetControlReport : null
     }
     try {
       const res = await axios.post(`${ENDPOINT_URL}/create-invoice`, data);
@@ -1613,6 +1619,26 @@ function MaintenanceConvertToInvoice() {
                     setAttachedLetter={setAttachedLetter}
                     documentLabel="Invoice"
                   />
+                  {assetControlReport && Array.isArray(assetControlReport.units) && assetControlReport.units.length > 0 && (
+                    <Grid item xs={12}>
+                      <Box sx={{ p: 1.5, bgcolor: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '6px' }}>
+                        <FormControlLabel
+                          control={
+                            <Checkbox
+                              checked={includeAssetControl}
+                              onChange={(e) => setIncludeAssetControl(e.target.checked)}
+                              sx={{ color: '#1e3a8a', '&.Mui-checked': { color: '#1e3a8a' } }}
+                            />
+                          }
+                          label={
+                            <Typography sx={{ fontSize: '0.88rem', fontWeight: 700, color: '#1e3a8a' }}>
+                              Attach Asset Control Schedule ({assetControlReport.units.length} unit{assetControlReport.units.length === 1 ? '' : 's'} audited) to Invoice
+                            </Typography>
+                          }
+                        />
+                      </Box>
+                    </Grid>
+                  )}
                   <Grid item xs={12}>
                     {
                       saving !== 'true' ? <button type='submit' className='btnCustomer6' style={{ width: '100%' }}>Save</button> : <p className='btnCustomer6' style={{ width: '100%', textAlign: 'center' }}>Saving...</p>

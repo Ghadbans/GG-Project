@@ -669,7 +669,7 @@ Route.route("/create-invoice").post(async (req, res, next) => {
     totalW,actionTaken,
     invoiceName,Position,
     note,Create,shipping,adjustment,adjustmentNumber,totalInvoice,CheckTvA,tax,terms,Ref,
-    includeLetter, attachedLetter
+    includeLetter, attachedLetter, includeAssetControl, assetControlReport
   } = req.body
   let finalStatus = (status && String(status).trim()) ? status : 'Sent';
   let finalSubject = (invoiceSubject && String(invoiceSubject).trim()) ? invoiceSubject : '';
@@ -757,6 +757,22 @@ Route.route("/create-invoice").post(async (req, res, next) => {
         } catch (_) {}
       }
 
+      // Rule 251: Carry over Asset Control Report from Maintenance -> Invoice (explicit payload or auto-fetched from source Maintenance Order)
+      let finalIncludeAssetControl = Boolean(includeAssetControl);
+      let finalAssetControlReport = (assetControlReport && typeof assetControlReport === 'object') ? assetControlReport : null;
+      if (Position === 'Maintenance' && isValidObjectId(ReferenceName) && !finalAssetControlReport && includeAssetControl === undefined) {
+        try {
+          const srcMaintForAsset = await maintenanceSchema
+            .findById(ReferenceName)
+            .select('includeAssetControl assetControlReport')
+            .lean();
+          if (srcMaintForAsset?.includeAssetControl && srcMaintForAsset?.assetControlReport) {
+            finalIncludeAssetControl = true;
+            finalAssetControlReport = srcMaintForAsset.assetControlReport;
+          }
+        } catch (_) {}
+      }
+
       try {
         createdInv = await invoiceSchema.create({
           customerName,
@@ -780,6 +796,8 @@ Route.route("/create-invoice").post(async (req, res, next) => {
           totalInvoice: safeTotalInvoice, CheckTvA: Boolean(CheckTvA), tax: Number(tax || 0), terms, Ref,
           includeLetter: Boolean(includeLetter),
           attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : '',
+          includeAssetControl: finalIncludeAssetControl,
+          assetControlReport: finalIncludeAssetControl ? finalAssetControlReport : null,
           branchId
         });
         break;
@@ -856,6 +874,9 @@ Route.route("/update-invoice/:id").put(async (req, res, next) => {
     }
     if ('attachedLetter' in updatePayload) {
       updatePayload.attachedLetter = typeof updatePayload.attachedLetter === 'string' ? updatePayload.attachedLetter.trim() : '';
+    }
+    if ('includeAssetControl' in updatePayload) {
+      updatePayload.includeAssetControl = Boolean(updatePayload.includeAssetControl);
     }
     if ('tax' in updatePayload) {
       updatePayload.tax = Number(updatePayload.tax || 0);

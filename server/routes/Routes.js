@@ -3885,6 +3885,9 @@ Route.route("/references/:entityType/:id").get(async (req, res, next) => {
       if (currentInv.invoiceName && String(currentInv.invoiceName).trim()) {
         maintOr.push({ ReferenceName: String(currentInv.invoiceName).trim() });
       }
+      if (validInvRef) {
+        maintOr.push({ _id: toSafeObjectId(validInvRef) });
+      }
 
       const [estimates, purchases, maintenances] = await Promise.all([
         estimationSchema.find({ $or: estOr }).select('estimateNumber estimateName estimateDate estimateSubject status customerName total subTotal ReferenceName').lean(),
