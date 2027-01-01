@@ -8671,3 +8671,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
   - Updated `ZaynHQView.js` to detect Electron (`isElectron`) and render `<webview partition="persist:zayn-hq" allowpopups="true">` natively (with direct `webviewRef.current.reload()` and one-click `window.electron.openExternal` on **Open in Browser**), while retaining the `<iframe>` (`allow="microphone; autoplay"`) for Web Portal users and zero `window.open()` calls.
 - **Zayn Agent Companion (`whatsapp-gemini-bot/callServer.js`):** Updated `buildSessionCookieOptions` so `zayn_session` uses `SameSite=None; Secure; HttpOnly` on HTTPS (`SameSite=Lax` on plain local HTTP) for both `setSessionCookie` and `POST /call/logout`, keeping standalone `/office` and `/call` mobile PWA routes untouched.
 - **Regression Coverage:** Added `[Group 2dh: Rule 263]` in `scripts/regression-check.js` and Check 56 in `whatsapp-gemini-bot/scripts/predeploy_gate.js`.
+
+---
+
+### Rule 264 — Dynamic Opening-Balance Cutoff for `UNLINKED_IP_PAYMENT` Reconciliation Exceptions (`v3.7.163`)
+- **Problem:** Historical `IP-` bank/mobile payments dated on or before the bank accounts' Opening Balance cutoff were already folded into Opening Balances, so flagging them as `UNLINKED_IP_PAYMENT` created false alarms and risked staff double-counting Opening Balances.
+- **Backend (`server/routes/agentPhase2Routes.js`):**
+  - Added `resolveOpeningBalanceCutoffIso(bankAccounts)` dynamically finding the earliest `openingBalanceDate` across active `bankAccountSchema` records (falling back to `2026-12-11` only if no active account defines one; zero hardcoded account names).
+  - Updated `GET /endpoint/reconciliation/exceptions` to query active `bankAccountSchema` records and `itemPurchaseDate` alongside `payments`.
+  - Updated `computeReconciliationExceptionsPure()` to exclude `UNLINKED_IP_PAYMENT` rows dated `<= openingBalanceCutoffDate`, returning read-only `openingBalanceCutoffDate` and `ignoredLegacyCount` while continuing to flag every post-cutoff unlinked bank/mobile `IP-` payment.
+  - Left `server/utils/bankBalanceUtils.js` completely untouched.
+- **Frontend (`src/js/AdminView1/PageView/SettingsView/ReconciliationExceptionsPanel.js`):** Displays a read-only `Legacy Pre-Cutoff Skipped: N` chip (with tooltip showing `openingBalanceCutoffDate`) whenever `ignoredLegacyCount > 0`.
+- **Regression Coverage:** Added `[Group 2di: Rule 264]` in `scripts/regression-check.js`.

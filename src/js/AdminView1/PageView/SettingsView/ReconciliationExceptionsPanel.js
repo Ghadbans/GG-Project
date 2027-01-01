@@ -192,6 +192,23 @@ function ReconciliationExceptionsPanel({ accounts = [], onOpenAccountStatement =
                 }}
               />
             ))}
+            {Number(data?.ignoredLegacyCount || 0) > 0 && (
+              <Tooltip
+                title={`Legacy IP- payments dated on or before the opening balance cutoff (${data?.openingBalanceCutoffDate || '2026-12-11'}) are skipped to prevent double-counting Opening Balances.`}
+              >
+                <Chip
+                  size="small"
+                  label={`Legacy Pre-Cutoff Skipped: ${data.ignoredLegacyCount}`}
+                  sx={{
+                    fontWeight: 600,
+                    fontSize: '11px',
+                    bgcolor: '#f8fafc',
+                    color: '#475569',
+                    border: '1px solid #cbd5e1',
+                  }}
+                />
+              </Tooltip>
+            )}
           </Box>
 
           {errorMsg && (

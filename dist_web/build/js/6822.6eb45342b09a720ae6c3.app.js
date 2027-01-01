@@ -2431,7 +2431,19 @@ function ReconciliationExceptionsPanel(_ref) {
         color: countByCat[catKey] > 0 ? meta.color : '#64748b'
       }
     });
-  })), errorMsg && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }), Number((data === null || data === void 0 ? void 0 : data.ignoredLegacyCount) || 0) > 0 && /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Legacy IP- payments dated on or before the opening balance cutoff (".concat((data === null || data === void 0 ? void 0 : data.openingBalanceCutoffDate) || '2026-12-11', ") are skipped to prevent double-counting Opening Balances.")
+  }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "Legacy Pre-Cutoff Skipped: ".concat(data.ignoredLegacyCount),
+    sx: {
+      fontWeight: 600,
+      fontSize: '11px',
+      bgcolor: '#f8fafc',
+      color: '#475569',
+      border: '1px solid #cbd5e1'
+    }
+  }))), errorMsg && /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "body2",
     sx: {
       color: '#dc2626',

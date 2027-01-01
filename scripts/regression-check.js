@@ -7261,6 +7261,60 @@ async function runTests() {
     );
   }
 
+  // Group 2di: Rule 264 — Reconciliation Exceptions Ignore Legacy Pre-Cutoff UNLINKED_IP_PAYMENT Rows
+  console.log('\n[Group 2di: Rule 264 — Dynamic Opening-Balance Cutoff for UNLINKED_IP_PAYMENT Exceptions]');
+  {
+    const phase2_264 = require('../server/routes/agentPhase2Routes');
+    // Earliest active openingBalanceDate wins (inactive accounts ignored; fallback to 2026-12-11 when missing)
+    const dynCutoff = phase2_264.resolveOpeningBalanceCutoffIso([
+      { openingBalanceDate: '2026-12-15', isActive: true },
+      { openingBalanceDate: '2026-12-11', isActive: true },
+      { openingBalanceDate: '2026-01-01', isActive: false },
+    ]);
+    const fallbackCutoff = phase2_264.resolveOpeningBalanceCutoffIso([{ openingBalanceDate: null, isActive: true }]);
+    assert(
+      dynCutoff === '2026-12-11' && fallbackCutoff === '2026-12-11',
+      `resolveOpeningBalanceCutoffIso picks earliest active openingBalanceDate (${dynCutoff}) and falls back to 2026-12-11 (${fallbackCutoff})`
+    );
+
+    const recon264 = phase2_264.computeReconciliationExceptionsPure({
+      bankAccounts: [
+        { openingBalanceDate: '2026-12-15', isActive: true },
+        { openingBalanceDate: '2026-12-11', isActive: true },
+      ],
+      itemPurchases: [
+        {
+          itemPurchaseNumber: 1001,
+          itemPurchaseDate: '2026-11-20',
+          payments: [{ mode: 'Bank Transfer', amount: 250, date: '2026-11-20', bankAccountId: '', bankAccountName: '' }],
+        },
+        {
+          itemPurchaseNumber: 1002,
+          itemPurchaseDate: '2026-12-11',
+          payments: [{ mode: 'Mobile Money', amount: 180, date: '2026-12-11', bankAccountId: '', bankAccountName: '' }],
+        },
+        {
+          itemPurchaseNumber: 1003,
+          itemPurchaseDate: '2026-12-12',
+          payments: [{ mode: 'Bank Transfer', amount: 420, date: '2026-12-12', bankAccountId: '', bankAccountName: '' }],
+        },
+      ],
+    });
+    assert(
+      recon264.openingBalanceCutoffDate === '2026-12-11' &&
+        recon264.ignoredLegacyCount === 2 &&
+        recon264.exceptionCount === 1 &&
+        recon264.exceptions[0].ref === 'IP-01003',
+      `Legacy pre-cutoff IP payments (<=2026-12-11) skipped (ignoredLegacyCount=${recon264.ignoredLegacyCount}); post-cutoff IP-01003 flagged`
+    );
+
+    const panelSrc264 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/ReconciliationExceptionsPanel.js'), 'utf8');
+    assert(
+      panelSrc264.includes('ignoredLegacyCount') && panelSrc264.includes('openingBalanceCutoffDate'),
+      'ReconciliationExceptionsPanel.js surfaces read-only ignoredLegacyCount and openingBalanceCutoffDate'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

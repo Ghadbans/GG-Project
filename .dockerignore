@@ -17,8 +17,8 @@ server/public/downloads/*
 !server/public/downloads/GlobalGate.apk
 !server/public/downloads/GlobalGateSetup.exe
 !server/public/downloads/Global Gate Setup.exe
-!server/public/downloads/GlobalGate-v3.7.162.apk
-!server/public/downloads/Global Gate Setup 3.7.162.exe
-!server/public/downloads/Global Gate Setup 3.7.162.exe.blockmap
+!server/public/downloads/GlobalGate-v3.7.163.apk
+!server/public/downloads/Global Gate Setup 3.7.163.exe
+!server/public/downloads/Global Gate Setup 3.7.163.exe.blockmap
 !server/public/downloads/latest.yml
 !server/public/downloads/version.json

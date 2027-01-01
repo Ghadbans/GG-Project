@@ -12,6 +12,7 @@ const paymentSchema = require('../model/paymentSchema');
 const expenseSchema = require('../model/ExpenseSchema');
 const itemPurchaseSchema = require('../model/itemPurchaseSchema');
 const posSchema = require('../model/posSchema');
+const bankAccountSchema = require('../model/bankAccountSchema');
 const SupplierQuote = require('../model/supplierQuoteSchema');
 const InvoiceCollectionLog = require('../model/invoiceCollectionLogSchema');
 const { toSafeObjectId } = require('../utils/objectIdUtils');
@@ -317,14 +318,36 @@ function computeActionableArAgingPure({
   };
 }
 
+const DEFAULT_OPENING_BALANCE_CUTOFF_ISO = '2026-12-11';
+
+// Rule 264: Dynamically resolve earliest active openingBalanceDate across all bank accounts
+// (falling back to 2026-12-11 only when no active account defines one; never hardcoded to an account name).
+function resolveOpeningBalanceCutoffIso(bankAccounts = []) {
+  const validDates = [];
+  for (const acc of (Array.isArray(bankAccounts) ? bankAccounts : [])) {
+    if (!acc || acc.isActive === false) continue;
+    const iso = toIsoDay(acc.openingBalanceDate);
+    if (iso) validDates.push(iso);
+  }
+  if (validDates.length === 0) return DEFAULT_OPENING_BALANCE_CUTOFF_ISO;
+  validDates.sort();
+  return validDates[0];
+}
+
 function computeReconciliationExceptionsPure({
   bankBalances = [],
+  bankAccounts = [],
+  cutoffDateIso = null,
   expenses = [],
   itemPurchases = [],
   invoices = [],
   posOrders = [],
 } = {}) {
   const exceptions = [];
+  const effectiveCutoffIso = toIsoDay(cutoffDateIso) || resolveOpeningBalanceCutoffIso(
+    Array.isArray(bankAccounts) && bankAccounts.length > 0 ? bankAccounts : bankBalances
+  );
+  let ignoredLegacyCount = 0;
 
   // 1. Negative bank balances
   for (const b of (Array.isArray(bankBalances) ? bankBalances : [])) {
@@ -353,16 +376,25 @@ function computeReconciliationExceptionsPure({
   }
 
   // 3. Unlinked IP payments (bank transfer payment without bankAccountId/Name)
+  // Rule 264: Ignore legacy pre-cutoff IP payments dated on or before the active openingBalanceDate cutoff
+  // so historical records already folded into Opening Balances never trigger false alarms.
   for (const ip of (Array.isArray(itemPurchases) ? itemPurchases : [])) {
     if (!ip || !Array.isArray(ip.payments)) continue;
+    const ipFallbackDateIso = toIsoDay(ip.itemPurchaseDate);
     for (const pmt of ip.payments) {
       if (!pmt) continue;
       const mode = String(pmt.mode || '').toLowerCase();
       if ((mode.includes('bank') || mode.includes('mobile') || mode.includes('transfer')) && !pmt.bankAccountId && !pmt.bankAccountName) {
+        const pmtDateIso = toIsoDay(pmt.date || pmt.paymentDate) || ipFallbackDateIso;
+        if (pmtDateIso && effectiveCutoffIso && pmtDateIso <= effectiveCutoffIso) {
+          ignoredLegacyCount += 1;
+          continue;
+        }
         exceptions.push({
           category: 'UNLINKED_IP_PAYMENT',
           severity: 'MEDIUM',
           ref: ip.itemPurchaseNumber ? `IP-${String(ip.itemPurchaseNumber).padStart(5, '0')}` : String(ip._id || ''),
+          date: pmtDateIso || null,
           message: `Bank/Mobile purchase payment of $${round2(pmt.amount)} is not linked to a bank account.`,
         });
       }
@@ -395,6 +427,8 @@ function computeReconciliationExceptionsPure({
     exceptions,
     posOrderCount: Array.isArray(posOrders) ? posOrders.length : 0,
     posTotalUSD,
+    openingBalanceCutoffDate: effectiveCutoffIso,
+    ignoredLegacyCount,
   };
 }
 
@@ -866,15 +900,16 @@ router.get('/reconciliation/exceptions', requireAgentScope('agentReadFinance'), 
 
     const branchId = req.query.branchId || 'HQ';
     const bFilter = buildBranchFilter(branchId);
-    const [bankBalances, expenses, itemPurchases, invoices, posOrders] = await Promise.all([
+    const [bankBalances, bankAccounts, expenses, itemPurchases, invoices, posOrders] = await Promise.all([
       computeBranchBankBalances({ branchId, activeOnly: false }),
+      bankAccountSchema.find({ ...bFilter, isActive: { $ne: false } }).select('openingBalanceDate isActive').lean(),
       expenseSchema.find({ ...bFilter, isAutoBankFee: true }).select('expenseNumber isAutoBankFee sourceRef').lean(),
-      itemPurchaseSchema.find(bFilter).select('itemPurchaseNumber payments').lean(),
+      itemPurchaseSchema.find(bFilter).select('itemPurchaseNumber itemPurchaseDate payments').lean(),
       invoiceSchema.find({ ...bFilter, CheckTvA: true }).select('invoiceName status totalInvoice tax CheckTvA').lean(),
       posSchema.find(bFilter).select('status totalUSD totalInvoice').lean(),
     ]);
 
-    const data = computeReconciliationExceptionsPure({ bankBalances, expenses, itemPurchases, invoices, posOrders });
+    const data = computeReconciliationExceptionsPure({ bankBalances, bankAccounts, expenses, itemPurchases, invoices, posOrders });
     return res.json({ status: 200, data });
   } catch (err) {
     return next(err);
@@ -928,4 +963,5 @@ module.exports.evaluatePriceVariancePure = evaluatePriceVariancePure;
 module.exports.computeReorderCandidatesPure = computeReorderCandidatesPure;
 module.exports.computeActionableArAgingPure = computeActionableArAgingPure;
 module.exports.computeReconciliationExceptionsPure = computeReconciliationExceptionsPure;
+module.exports.resolveOpeningBalanceCutoffIso = resolveOpeningBalanceCutoffIso;
 module.exports.reconcileBankStatementImportPure = reconcileBankStatementImportPure;
