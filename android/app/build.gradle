@@ -40,8 +40,8 @@ android {
         applicationId "com.globalgate.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 30861
-        versionName "3.7.161"
+        versionCode 30862
+        versionName "3.7.162"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

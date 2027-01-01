@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Box,
   Typography,
@@ -83,6 +83,33 @@ function ZaynHQView() {
   const user = useSelector(selectCurrentUser);
   const [sideBar, setSideBar] = useState(true);
   const [iframeKey, setIframeKey] = useState(0);
+  const webviewRef = useRef(null);
+
+  const isElectron = Boolean(
+    typeof window !== 'undefined' &&
+      (window.electron?.isElectron ||
+        window.electron?.openExternal ||
+        window.electron?.updater ||
+        window.electronAPI ||
+        (typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent || '')))
+  );
+
+  const handleReloadOffice = () => {
+    if (isElectron && webviewRef.current && typeof webviewRef.current.reload === 'function') {
+      try {
+        webviewRef.current.reload();
+        return;
+      } catch (_) {}
+    }
+    setIframeKey((k) => k + 1);
+  };
+
+  const handleOpenExternalBrowser = (e) => {
+    if (isElectron && window.electron?.openExternal) {
+      e.preventDefault();
+      window.electron.openExternal(ZAYN_OFFICE_URL).catch(() => {});
+    }
+  };
 
   useEffect(() => {
     const storedUserId = localStorage.getItem('user');
@@ -136,7 +163,7 @@ function ZaynHQView() {
             sx={{ bgcolor: 'rgba(255,255,255,0.16)', color: '#e0f2fe', fontWeight: 700, mr: 1.5, display: { xs: 'none', sm: 'inline-flex' } }}
           />
           <Tooltip title="Reload Zayn HQ">
-            <IconButton color="inherit" size="small" onClick={() => setIframeKey((k) => k + 1)} sx={{ mr: 1 }}>
+            <IconButton color="inherit" size="small" onClick={handleReloadOffice} sx={{ mr: 1 }}>
               <RefreshIcon fontSize="small" />
             </IconButton>
           </Tooltip>
@@ -145,6 +172,7 @@ function ZaynHQView() {
             href={ZAYN_OFFICE_URL}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={handleOpenExternalBrowser}
             variant="outlined"
             size="small"
             endIcon={<OpenInNewIcon fontSize="small" />}
@@ -204,20 +232,37 @@ function ZaynHQView() {
           </Box>
         ) : (
           <Box sx={{ flex: 1, width: '100%', height: 'calc(100vh - 64px)', position: 'relative' }}>
-            <iframe
-              key={iframeKey}
-              src={ZAYN_OFFICE_URL}
-              title="Zayn HQ — 3D Virtual AI Office"
-              allow="microphone; autoplay"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
-              style={{
-                width: '100%',
-                height: '100%',
-                border: 'none',
-                display: 'block',
-                backgroundColor: '#0f172a',
-              }}
-            />
+            {isElectron ? (
+              <webview
+                ref={webviewRef}
+                key={iframeKey}
+                src={ZAYN_OFFICE_URL}
+                partition="persist:zayn-hq"
+                allowpopups="true"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  border: 'none',
+                  display: 'flex',
+                  backgroundColor: '#0f172a',
+                }}
+              />
+            ) : (
+              <iframe
+                key={iframeKey}
+                src={ZAYN_OFFICE_URL}
+                title="Zayn HQ — 3D Virtual AI Office"
+                allow="microphone; autoplay"
+                sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-downloads"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  border: 'none',
+                  display: 'block',
+                  backgroundColor: '#0f172a',
+                }}
+              />
+            )}
           </Box>
         )}
       </Box>

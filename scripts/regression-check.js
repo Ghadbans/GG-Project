@@ -7232,6 +7232,35 @@ async function runTests() {
     );
   }
 
+  // Group 2dh: Rule 263 — Embedded Zayn HQ Electron <webview> (persist:zayn-hq), Mic Permissions & System Browser Launch
+  console.log('\n[Group 2dh: Rule 263 — Embedded Zayn HQ Electron <webview> & Persistent Session Partition]');
+  {
+    const mainJsSrc263 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+    const preloadJsSrc263 = fs.readFileSync(path.join(__dirname, '../preload.js'), 'utf8');
+    const zaynHqSrc263 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ZaynHQView.js'), 'utf8');
+    assert(
+      mainJsSrc263.includes('webviewTag: true') &&
+        mainJsSrc263.includes("persist:zayn-hq") &&
+        mainJsSrc263.includes('setPermissionRequestHandler') &&
+        mainJsSrc263.includes("ipcMain.handle('open-external-url'") &&
+        mainJsSrc263.includes('shell.openExternal'),
+      'main.js enables webviewTag, configures persist:zayn-hq media/mic permission handlers for Zayn HQ origin, and exposes HTTPS-only open-external-url'
+    );
+    assert(
+      preloadJsSrc263.includes('isElectron: true') &&
+        preloadJsSrc263.includes("ipcRenderer.invoke('open-external-url'"),
+      'preload.js exposes isElectron and openExternal via contextBridge'
+    );
+    assert(
+      zaynHqSrc263.includes('<webview') &&
+        zaynHqSrc263.includes('partition="persist:zayn-hq"') &&
+        zaynHqSrc263.includes('window.electron.openExternal') &&
+        zaynHqSrc263.includes('allow="microphone; autoplay"') &&
+        !zaynHqSrc263.includes('window.open('),
+      'ZaynHQView.js renders <webview partition="persist:zayn-hq"> inside Electron, keeps iframe fallback for Web, and uses openExternal (zero window.open)'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

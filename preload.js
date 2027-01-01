@@ -1,6 +1,8 @@
 const { ipcRenderer, contextBridge } = require('electron');
 
 const electronAPI = {
+  isElectron: true,
+  openExternal: (url) => ipcRenderer.invoke('open-external-url', url),
   sendNotification: (message) => ipcRenderer.send('notify', message),
   restoreFocus: () => ipcRenderer.send('restore-focus'),
   syncAuthSession: (payload) => ipcRenderer.send('auth-session-sync', payload),

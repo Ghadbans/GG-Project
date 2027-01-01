@@ -135,7 +135,7 @@ var Drawer = (0,_mui_material__WEBPACK_IMPORTED_MODULE_11__/* ["default"] */ .Ay
   };
 });
 function ZaynHQView() {
-  var _user$data2, _user$data3, _user$data4, _user$data5, _user$data6, _user$data7;
+  var _window$electron, _window$electron2, _window$electron3, _user$data2, _user$data3, _user$data4, _user$data5, _user$data6, _user$data7;
   var dispatch = (0,react_redux__WEBPACK_IMPORTED_MODULE_21__/* .useDispatch */ .wA)();
   var navigate = (0,react_router_dom__WEBPACK_IMPORTED_MODULE_22__/* .useNavigate */ .Zp)();
   var user = (0,react_redux__WEBPACK_IMPORTED_MODULE_21__/* .useSelector */ .d4)(_features_auth_authSlice__WEBPACK_IMPORTED_MODULE_24__/* .selectCurrentUser */ .xu);
@@ -147,6 +147,24 @@ function ZaynHQView() {
     _useState4 = _slicedToArray(_useState3, 2),
     iframeKey = _useState4[0],
     setIframeKey = _useState4[1];
+  var webviewRef = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)(null);
+  var isElectron = Boolean(typeof window !== 'undefined' && (((_window$electron = window.electron) === null || _window$electron === void 0 ? void 0 : _window$electron.isElectron) || ((_window$electron2 = window.electron) === null || _window$electron2 === void 0 ? void 0 : _window$electron2.openExternal) || ((_window$electron3 = window.electron) === null || _window$electron3 === void 0 ? void 0 : _window$electron3.updater) || window.electronAPI || typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent || '')));
+  var handleReloadOffice = () => {
+    if (isElectron && webviewRef.current && typeof webviewRef.current.reload === 'function') {
+      try {
+        webviewRef.current.reload();
+        return;
+      } catch (_) {}
+    }
+    setIframeKey(k => k + 1);
+  };
+  var handleOpenExternalBrowser = e => {
+    var _window$electron4;
+    if (isElectron && (_window$electron4 = window.electron) !== null && _window$electron4 !== void 0 && _window$electron4.openExternal) {
+      e.preventDefault();
+      window.electron.openExternal(ZAYN_OFFICE_URL).catch(() => {});
+    }
+  };
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     var _user$data;
     var storedUserId = localStorage.getItem('user');
@@ -230,7 +248,7 @@ function ZaynHQView() {
   }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_4__/* ["default"] */ .A, {
     color: "inherit",
     size: "small",
-    onClick: () => setIframeKey(k => k + 1),
+    onClick: handleReloadOffice,
     sx: {
       mr: 1
     }
@@ -241,6 +259,7 @@ function ZaynHQView() {
     href: ZAYN_OFFICE_URL,
     target: "_blank",
     rel: "noopener noreferrer",
+    onClick: handleOpenExternalBrowser,
     variant: "outlined",
     size: "small",
     endIcon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_OpenInNew__WEBPACK_IMPORTED_MODULE_16__/* ["default"] */ .A, {
@@ -331,7 +350,20 @@ function ZaynHQView() {
       height: 'calc(100vh - 64px)',
       position: 'relative'
     }
-  }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("iframe", {
+  }, isElectron ? /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("webview", {
+    ref: webviewRef,
+    key: iframeKey,
+    src: ZAYN_OFFICE_URL,
+    partition: "persist:zayn-hq",
+    allowpopups: "true",
+    style: {
+      width: '100%',
+      height: '100%',
+      border: 'none',
+      display: 'flex',
+      backgroundColor: '#0f172a'
+    }
+  }) : /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("iframe", {
     key: iframeKey,
     src: ZAYN_OFFICE_URL,
     title: "Zayn HQ \u2014 3D Virtual AI Office",

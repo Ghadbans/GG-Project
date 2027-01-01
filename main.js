@@ -305,7 +305,8 @@ function createWindow() {
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
       webSecurity: true,
-      spellcheck: true
+      spellcheck: true,
+      webviewTag: true
     },
     icon: 'Icon.png'
   })
@@ -395,7 +396,8 @@ function createNewWindow(targetUrl) {
       contextIsolation: true,
       preload: path.join(__dirname, 'preload.js'),
       webSecurity: true,
-      spellcheck: true
+      spellcheck: true,
+      webviewTag: true
     },
     icon: 'Icon.png'
   })
@@ -446,12 +448,54 @@ function ensureWhatsAppDaemonRunning() {
   req.on('timeout', () => { req.destroy(); });
 }
 
+const ZAYN_HQ_ORIGIN = 'https://zayn-agent-production.up.railway.app';
+const ZAYN_HQ_PARTITION = 'persist:zayn-hq';
+
+// Rule 263: Dedicated persistent session partition for embedded Zayn HQ <webview>
+// so zayn_session cookies, /office/ws live avatars, PIN unlock, and microphone calls work natively inside Electron.
+function setupZaynHqSession() {
+  try {
+    const zaynSession = session.fromPartition(ZAYN_HQ_PARTITION);
+    const allowedPermissions = new Set([
+      'media',
+      'audioCapture',
+      'microphone',
+      'notifications',
+      'fullscreen',
+      'pointerLock',
+      'clipboard-sanitized-write',
+    ]);
+    zaynSession.setPermissionRequestHandler((webContents, permission, callback, details) => {
+      const origin = String(details?.requestingUrl || webContents?.getURL() || '');
+      if (origin.startsWith(ZAYN_HQ_ORIGIN) && allowedPermissions.has(permission)) {
+        return callback(true);
+      }
+      return callback(false);
+    });
+    zaynSession.setPermissionCheckHandler((_webContents, permission, requestingOrigin) => {
+      const origin = String(requestingOrigin || '');
+      return origin.startsWith(ZAYN_HQ_ORIGIN) && allowedPermissions.has(permission);
+    });
+  } catch (err) {
+    console.warn('[ZaynHQ] Failed to configure persist:zayn-hq session:', err.message);
+  }
+}
+
+ipcMain.handle('open-external-url', async (_event, targetUrl) => {
+  if (typeof targetUrl !== 'string' || !/^https:\/\//i.test(targetUrl.trim())) {
+    return { ok: false, error: 'Only HTTPS URLs are allowed' };
+  }
+  await shell.openExternal(targetUrl.trim());
+  return { ok: true };
+});
+
 app.on('ready', async () => {
   // Rule 236: Clear Chromium HTTP disk cache on boot (preserves cookies/localStorage/sessionStorage)
   // so stale 301 redirects from past SSL/DNS changes can never trap API requests in ERR_TOO_MANY_REDIRECTS.
   try {
     await session.defaultSession.clearCache();
   } catch (_) {}
+  setupZaynHqSession();
   ensureWhatsAppDaemonRunning();
   createWindow();
 })
