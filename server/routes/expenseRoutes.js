@@ -415,6 +415,27 @@ Route.route("/create-expense").post(async (req, res, next) => {
       }
     }
 
+    if (result && result._id && !result.isAutoBankFee) {
+      const { dispatchErpWebhook, isEmployeePayrollAdvanceExpense } = require('../utils/webhookDispatcher');
+      const isEmpPayrollAdvance = isEmployeePayrollAdvanceExpense(result);
+      dispatchErpWebhook('expense.created', {
+        id: String(result._id),
+        expenseNumber: result.expenseNumber,
+        expenseDate: result.expenseDate,
+        accountName: result.accountName || '',
+        expenseCategory: typeof result.expenseCategory === 'string'
+          ? result.expenseCategory
+          : (result.expenseCategory?.expensesCategory || result.expenseCategory?.name || ''),
+        amount: Number(result.amount || 0),
+        total: Number(result.total || 0),
+        paidFromAccountName: result.paidFromAccountName || '',
+        description: result.description || result.reason || '',
+        isEmpPayrollAdvance,
+        branchId: result.branchId || branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      }, { tenantId: req.tenantId, branchId: result.branchId || branchId || 'HQ' });
+    }
+
     res.json({
       data: result,
       message: "Data successfully added.",
@@ -597,6 +618,7 @@ Route.route("/create-expensesCategory").post(async (req, res, next) => {
       });
     }
     const result = await dailyExpensesCategorySchema.create({ ...req.body, expensesCategory: cleanName });
+
     res.json({
       data: result,
       message: "Data successfully added.",

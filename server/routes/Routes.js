@@ -964,6 +964,26 @@ Route.route("/create-payment").post(async (req, res, next) => {
     }
     await logPaymentAuditSnapshot({ action: 'Created', req, after: createdResult, creditMap });
 
+    if (createdResult && createdResult._id) {
+      const { dispatchErpWebhook } = require('../utils/webhookDispatcher');
+      dispatchErpWebhook('payment.received', {
+        id: String(createdResult._id),
+        paymentNumber: createdResult.paymentNumber,
+        modes: createdResult.modes,
+        transactionType: createdResult.transactionType || 'Payment',
+        amount: Number(createdResult.amount || 0),
+        PaymentReceivedUSD: Number(createdResult.PaymentReceivedUSD || 0),
+        PaymentReceivedFC: Number(createdResult.PaymentReceivedFC || 0),
+        bankAccountName: createdResult.bankAccountName || '',
+        customerName: typeof createdResult.customerName === 'string'
+          ? createdResult.customerName
+          : (createdResult.customerName?.Customer || createdResult.customerName?.customerName || ''),
+        paymentDate: createdResult.paymentDate,
+        branchId: createdResult.branchId || branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      }, { tenantId: req.tenantId, branchId: createdResult.branchId || branchId || 'HQ' });
+    }
+
     return res.json({
       data: createdResult,
       message: "Data successfully added.",
@@ -1522,6 +1542,9 @@ Route.route("/remove-companyProfile").delete(async (req, res, next) => {
 
 async function resolveUserPosTerminalScope(req) {
   if (!req.user || isMasterOrCEO(req.user)) {
+    return { canViewAll: true, terminal: null };
+  }
+  if (req.user.isAgentServiceAccount && req.user.posViewAllTerminals === true) {
     return { canViewAll: true, terminal: null };
   }
   const uid = String(req.user._id || '');

@@ -2,6 +2,7 @@ const jwt = require('jsonwebtoken');
 const mongoose = require('mongoose');
 const User = require("../model/employeeUserSchema");
 const { DEFAULT_TENANT_ID, normalizeTenantId } = require("../utils/tenantContext");
+const { tryAuthenticateAgentService } = require("./agentServiceAuth");
 
 // 60-second TTL cache for verified user records to avoid N+1 User.findById queries on dashboard loads
 const USER_CACHE_TTL_MS = 60 * 1000;
@@ -24,6 +25,25 @@ function invalidateUserAuthCache(userId) {
 }
 
 const authenticate = async (req, res, next) => {
+  // Rule 259: Dedicated non-human Agent Service Account auth (X-Agent-Token or Bearer agt_...)
+  // Human JWT tokens & legacy /auth/login flow remain 100% untouched.
+  try {
+    const agentRes = await tryAuthenticateAgentService(req);
+    if (agentRes && agentRes.handled) {
+      if (!agentRes.ok) {
+        return res.status(agentRes.status || 401).json({
+          status: agentRes.status || 401,
+          code: agentRes.code || 'INVALID_AGENT_TOKEN',
+          message: agentRes.message || 'Unauthorized',
+        });
+      }
+      return next();
+    }
+  } catch (agentErr) {
+    console.error('[AgentAuth] Verification error:', agentErr.message);
+    return res.status(401).json({ message: 'Agent authentication error' });
+  }
+
   const authHeader = req.headers.authorization;
   let token = null;
 

@@ -208,6 +208,20 @@ Route.route("/create-projects").post(async (req, res, next) => {
       }
     }
     if (!result && lastErr) throw lastErr;
+    if (result && result._id) {
+      const { dispatchErpWebhook } = require('../utils/webhookDispatcher');
+      dispatchErpWebhook('project.created', {
+        id: String(result._id),
+        projectNumber: result.projectNumber,
+        projectName: result.projectName,
+        status: result.status,
+        customerName: typeof result.customerName === 'string'
+          ? result.customerName
+          : (result.customerName?.Customer || result.customerName?.customerName || ''),
+        branchId: result.branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      }, { tenantId: req.tenantId, branchId: result.branchId || 'HQ' });
+    }
     res.json({ data: result, message: "Data successfully added.", status: 200 });
    } catch (err) {
      return next(err);

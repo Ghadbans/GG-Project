@@ -860,6 +860,23 @@ Route.route("/create-invoice").post(async (req, res, next) => {
         if (synced) finalDoc = synced;
       } catch (_) {}
     }
+    if (finalDoc && finalDoc._id) {
+      const { dispatchErpWebhook } = require('../utils/webhookDispatcher');
+      dispatchErpWebhook('invoice.created', {
+        id: String(finalDoc._id),
+        invoiceNumber: finalDoc.invoiceNumber,
+        invoiceName: finalDoc.invoiceName,
+        status: finalDoc.status,
+        totalInvoice: Number(finalDoc.totalInvoice || 0),
+        balanceDue: Number(finalDoc.balanceDue || 0),
+        customerName: typeof finalDoc.customerName === 'string'
+          ? finalDoc.customerName
+          : (finalDoc.customerName?.Customer || finalDoc.customerName?.customerName || ''),
+        invoiceDate: finalDoc.invoiceDate,
+        branchId: finalDoc.branchId || branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      }, { tenantId: req.tenantId, branchId: finalDoc.branchId || branchId || 'HQ' });
+    }
     res.json({ data: finalDoc, message: "Data successfully added.", status: 200 });
    } catch (error) {
     next(error);

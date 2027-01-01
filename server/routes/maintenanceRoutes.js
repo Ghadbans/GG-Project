@@ -543,6 +543,24 @@ Route.route("/create-maintenance").post(async (req, res, next) => {
       includeLetter: Boolean(includeLetter),
       attachedLetter: typeof attachedLetter === 'string' ? attachedLetter.trim() : ''
     });
+    if (result && result._id && String(result.technicianAssign || '').trim()) {
+      const { dispatchErpWebhook } = require('../utils/webhookDispatcher');
+      dispatchErpWebhook('maintenance.assigned', {
+        id: String(result._id),
+        serviceNumber: result.serviceNumber,
+        serviceName: result.serviceName,
+        status: result.status,
+        technicianAssign: result.technicianAssign,
+        visitDate: result.visitDate || result.serviceDate,
+        customerName: typeof result.customerName === 'string'
+          ? result.customerName
+          : (result.customerName?.Customer || result.customerName?.customerName || ''),
+        itemDescriptionInfo: result.itemDescriptionInfo || '',
+        defectDescription: result.defectDescription || '',
+        branchId: result.branchId || branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      }, { tenantId: req.tenantId, branchId: result.branchId || branchId || 'HQ' });
+    }
     res.json({ data: result, message: "Data successfully added.", status: 200 });
   } catch (error) {
     next(error);
@@ -818,6 +836,35 @@ Route.route("/update-maintenance/:id").put(async (req, res, next) => {
       updateOps,
       { new: true }
     );
+    if (result && result._id) {
+      const { dispatchErpWebhook } = require('../utils/webhookDispatcher');
+      const statusLower = String(result.status || '').trim().toLowerCase();
+      const baseMaintPayload = {
+        id: String(result._id),
+        serviceNumber: result.serviceNumber,
+        serviceName: result.serviceName,
+        status: result.status,
+        technicianAssign: result.technicianAssign || '',
+        visitDate: result.visitDate || result.serviceDate,
+        customerName: typeof result.customerName === 'string'
+          ? result.customerName
+          : (result.customerName?.Customer || result.customerName?.customerName || ''),
+        itemDescriptionInfo: result.itemDescriptionInfo || '',
+        branchId: result.branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      };
+      if (statusLower === 'close' || statusLower === 'closed') {
+        dispatchErpWebhook('maintenance.closed', baseMaintPayload, {
+          tenantId: req.tenantId,
+          branchId: baseMaintPayload.branchId,
+        });
+      } else if (hasTechField && String(result.technicianAssign || '').trim()) {
+        dispatchErpWebhook('maintenance.assigned', baseMaintPayload, {
+          tenantId: req.tenantId,
+          branchId: baseMaintPayload.branchId,
+        });
+      }
+    }
     res.json({
       data: result,
       msg: "Data successfully updated.",

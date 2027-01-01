@@ -6876,6 +6876,167 @@ async function runTests() {
     );
   }
 
+  // Group 2dd: Rule 259 — 2027 Phase 1 Agent Service Accounts, Scopes, Idempotency-Key & Signed Outbound Webhooks
+  console.log('\n[Group 2dd: Rule 259 — Agent Service Accounts, Scopes, Idempotency-Key & Signed Outbound Webhooks]');
+  {
+    const agentAuth = require('../server/Middleware/agentServiceAuth');
+    const webhookDisp = require('../server/utils/webhookDispatcher');
+    agentAuth.clearIdempotencyCacheForTests();
+
+    const mockEnv = {
+      AGENT_TOKEN_ZURICH_FINANCE: 'agt_zurich_test_secret_2027',
+      AGENT_TOKEN_NAIROBI_MARKETING: 'agt_nairobi_test_secret_2027',
+      AGENT_TOKEN_SHANGHAI_SUPPLY: 'agt_shanghai_test_secret_2027',
+    };
+
+    // (a) zurich-finance authenticates via SHA-256 timingSafeEqual and ALWAYS has posViewAllTerminals: true
+    const reqZurich = { headers: { authorization: 'Bearer agt_zurich_test_secret_2027' }, query: {}, body: {} };
+    const authZurich = await agentAuth.tryAuthenticateAgentService(reqZurich, mockEnv);
+    assert(
+      authZurich.handled && authZurich.ok && reqZurich.actorAgentId === 'zurich-finance' &&
+        reqZurich.user.agentScopes.agentReadFinance === true && reqZurich.user.posViewAllTerminals === true,
+      'zurich-finance authenticates with agentReadFinance: true and mandatory posViewAllTerminals: true'
+    );
+
+    // (b) nairobi-marketing has agentManageMarketing: true, can read catalog, blocked from finance & external auto-publish
+    const reqNairobi = { headers: { 'x-agent-token': 'agt_nairobi_test_secret_2027' }, query: {}, body: {} };
+    const authNairobi = await agentAuth.tryAuthenticateAgentService(reqNairobi, mockEnv);
+    const nairobiReadItems = agentAuth.checkAgentRouteAuthorization(reqNairobi.user, 'GET', '/endpoint/item-shop');
+    const nairobiReadBank = agentAuth.checkAgentRouteAuthorization(reqNairobi.user, 'GET', '/endpoint/bank-accounts');
+    const nairobiAutoPub = agentAuth.checkAgentRouteAuthorization(reqNairobi.user, 'POST', '/api/marketing/publish', {});
+    assert(
+      authNairobi.ok && reqNairobi.user.agentScopes.agentManageMarketing === true &&
+        nairobiReadItems.allowed === true &&
+        nairobiReadBank.allowed === false && nairobiReadBank.code === 'AGENT_SCOPE_FORBIDDEN' &&
+        nairobiAutoPub.allowed === false && nairobiAutoPub.code === 'AGENT_MARKETING_PUBLISH_REQUIRES_CEO',
+      'nairobi-marketing enforces agentManageMarketing scope (reads catalog, blocks finance & external publish without CEO)'
+    );
+
+    // (c) shanghai-supply agentDraftPO allows Draft POs and blocks Approved/Paid status mutations
+    const reqShanghai = { headers: { 'x-agent-token': 'agt_shanghai_test_secret_2027' }, query: {}, body: {} };
+    await agentAuth.tryAuthenticateAgentService(reqShanghai, mockEnv);
+    const shanghaiDraft = agentAuth.checkAgentRouteAuthorization(reqShanghai.user, 'POST', '/endpoint/create-purchase', { status: 'Draft' });
+    const shanghaiPaid = agentAuth.checkAgentRouteAuthorization(reqShanghai.user, 'PUT', '/endpoint/update-purchaseOrder/123', { status: 'Paid' });
+    assert(
+      shanghaiDraft.allowed === true && shanghaiPaid.allowed === false && shanghaiPaid.code === 'AGENT_PO_DRAFT_ONLY',
+      'shanghai-supply agentDraftPO allows Draft and hard-blocks Approved/Paid mutations'
+    );
+
+    // (d) Strict global-gate-sarl primary-tenant lock on agent tokens
+    const reqWrongTenant = {
+      headers: { 'x-agent-token': 'agt_zurich_test_secret_2027', 'x-tenant-id': 'external-client-tenant' },
+      query: {},
+      body: {},
+    };
+    const authWrongTenant = await agentAuth.tryAuthenticateAgentService(reqWrongTenant, mockEnv);
+    assert(
+      authWrongTenant.handled && authWrongTenant.ok === false && authWrongTenant.status === 403 && authWrongTenant.code === 'AGENT_PRIMARY_TENANT_ONLY',
+      'Agent service accounts reject non-global-gate-sarl tenants with HTTP 403 AGENT_PRIMARY_TENANT_ONLY'
+    );
+
+    // (e) Idempotency-Key mandatory on agent writes + 24h replay prevents duplicate execution + immutable actorAgentId
+    const makeMockRes = () => {
+      const r = { statusCode: 200, headers: {}, body: null };
+      r.status = (c) => { r.statusCode = c; return r; };
+      r.setHeader = (k, v) => { r.headers[String(k).toLowerCase()] = v; };
+      r.json = (p) => { r.body = p; return r; };
+      return r;
+    };
+    const reqMissingKey = { method: 'POST', originalUrl: '/endpoint/create-purchase', headers: {}, body: { status: 'Draft' }, user: reqShanghai.user };
+    const resMissingKey = makeMockRes();
+    let missingNextCalled = false;
+    await agentAuth.enforceAgentWriteGuardrails(reqMissingKey, resMissingKey, () => { missingNextCalled = true; });
+    assert(
+      !missingNextCalled && resMissingKey.statusCode === 400 && resMissingKey.body?.code === 'IDEMPOTENCY_KEY_REQUIRED',
+      'Agent POST without Idempotency-Key is rejected with 400 IDEMPOTENCY_KEY_REQUIRED'
+    );
+
+    let writeExecCount = 0;
+    const reqWrite1 = {
+      method: 'POST',
+      originalUrl: '/endpoint/create-purchase',
+      headers: { 'idempotency-key': 'idem-po-test-001' },
+      body: { status: 'Draft', Create: { person: 'Shanghai' } },
+      user: reqShanghai.user,
+    };
+    const resWrite1 = makeMockRes();
+    await agentAuth.enforceAgentWriteGuardrails(reqWrite1, resWrite1, () => {
+      writeExecCount++;
+      resWrite1.status(200).json({ ok: true, id: 'PUR-TEST-1', actorAgentId: reqWrite1.body.actorAgentId });
+    });
+    const reqWrite2 = {
+      method: 'POST',
+      originalUrl: '/endpoint/create-purchase',
+      headers: { 'idempotency-key': 'idem-po-test-001' },
+      body: { status: 'Draft' },
+      user: reqShanghai.user,
+    };
+    const resWrite2 = makeMockRes();
+    await agentAuth.enforceAgentWriteGuardrails(reqWrite2, resWrite2, () => {
+      writeExecCount++;
+      resWrite2.status(200).json({ ok: true, id: 'PUR-TEST-DUP' });
+    });
+    assert(
+      writeExecCount === 1 &&
+        reqWrite1.body.actorAgentId === 'shanghai-supply' &&
+        resWrite2.headers['x-idempotency-replayed'] === 'true' &&
+        resWrite2.body?.id === 'PUR-TEST-1',
+      'Idempotency-Key replays cached response on retry (1 execution) and injects immutable actorAgentId'
+    );
+
+    // (f) Signed outbound ERP webhook dispatcher: HMAC-SHA256, primary-tenant lock, exponential retry, payroll advance tag
+    const hookSecret = 'gg-erp-webhook-test-secret';
+    const builtHook = webhookDisp.buildSignedWebhookRequest({
+      event: 'expense.created',
+      data: { expenseNumber: 901, isEmpPayrollAdvance: true },
+      tenantId: 'global-gate-sarl',
+      branchId: 'HQ',
+      secret: hookSecret,
+    });
+    const validSigCheck = webhookDisp.verifyWebhookSignature({
+      secret: hookSecret,
+      timestamp: builtHook.timestamp,
+      rawBody: builtHook.rawBody,
+      signature: builtHook.headers['X-GG-Signature'],
+    });
+    const tamperedSigCheck = webhookDisp.verifyWebhookSignature({
+      secret: hookSecret,
+      timestamp: builtHook.timestamp,
+      rawBody: builtHook.rawBody + ' ',
+      signature: builtHook.headers['X-GG-Signature'],
+    });
+    const nonPrimaryHook = webhookDisp.buildSignedWebhookRequest({
+      event: 'invoice.created',
+      data: { id: 'inv1' },
+      tenantId: 'other-saas-tenant',
+      secret: hookSecret,
+    });
+    let fetchCalls = 0;
+    const retryRes = await webhookDisp.deliverSignedWebhook({
+      event: 'invoice.created',
+      data: { id: 'inv_retry_1' },
+      tenantId: 'global-gate-sarl',
+      webhookUrl: 'https://zayn.example.test/api/erp-webhooks',
+      webhookSecret: hookSecret,
+      fetchFn: async () => {
+        fetchCalls++;
+        if (fetchCalls === 1) return { ok: false, status: 503 };
+        return { ok: true, status: 200 };
+      },
+    });
+    assert(
+      !builtHook.skipped && builtHook.headers['X-GG-Tenant'] === 'global-gate-sarl' &&
+        validSigCheck === true && tamperedSigCheck === false &&
+        nonPrimaryHook.skipped === true && nonPrimaryHook.reason === 'NON_PRIMARY_TENANT' &&
+        retryRes.ok === true && retryRes.attempts === 2 &&
+        webhookDisp.isEmployeePayrollAdvanceExpense({ accountName: 'Employee', reason: 'Salary advance' }) === true &&
+        webhookDisp.isEmployeePayrollAdvanceExpense({ accountName: 'Office', reason: 'Stationery' }) === false,
+      'Signed ERP webhook dispatcher verifies HMAC-SHA256, enforces global-gate-sarl lock, retries on 503, and tags payroll advances'
+    );
+
+    agentAuth.clearIdempotencyCacheForTests();
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

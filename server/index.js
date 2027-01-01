@@ -165,6 +165,7 @@ const jwt = require("jsonwebtoken");
 const security = require("./Middleware/security");
 const limiters = require("./Middleware/rateLimiter");
 const { authenticate, getJwtSecret } = require("./Middleware/auth");
+const { enforceAgentWriteGuardrails } = require("./Middleware/agentServiceAuth");
 const { tenantGuard } = require("./Middleware/tenantGuard");
 const { moduleLicenseGuard } = require("./Middleware/moduleLicenseGuard");
 
@@ -281,6 +282,8 @@ app.use(['/endpoint', '/api'], (req, res, next) => {
   });
 });
 
+app.use(['/endpoint', '/api'], enforceAgentWriteGuardrails);
+
 const { auditTrailMiddleware } = require('./utils/historyUtils');
 app.use(['/endpoint', '/api'], auditTrailMiddleware);
 
@@ -376,14 +379,14 @@ app.use('/api', billingWebhookRoutes);
 const publicSaasRoutes = require('./routes/publicSaasRoutes');
 app.use('/api', publicSaasRoutes);
 
-app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.157', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
+app.get('/', (req, res) => res.json({ name: 'Global Gate API', version: '3.7.158', minSupportedVersion: '3.7.0', status: 'online', uptime: process.uptime(), cloudWhatsApp: true }));
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send("User-agent: *\nDisallow: /\n");
 });
 app.get('/favicon.ico', (req, res) => res.status(204).end());
-app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.157]'));
-app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.157', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
+app.get('/test', (req, res) => res.send('Backend is LIVE and UPDATED! [v3.7.158]'));
+app.get('/status', (req, res) => res.json({ status: 'ok', version: '3.7.158', minSupportedVersion: '3.7.0', attachments: true, cloudWhatsApp: true, uptime: process.uptime() })); // health check
 
 // SECURITY GUARD FOR INTERNAL INIT & DEBUG ROUTES
 // Key comes ONLY from env (ADMIN_SETUP_KEY, else SECRET_KEY). No hardcoded fallback; timing-safe compare.

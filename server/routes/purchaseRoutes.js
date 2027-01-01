@@ -418,6 +418,20 @@ Route.route("/update-purchase/:id").put(async (req, res, next) => {
     const result = await purchaseSchema.findByIdAndUpdate(req.params.id, {
       $set: updatePayload,
     }, { new: true });
+    if (result && result._id && /^(approved|make|invoiced|completed)$/i.test(String(updatePayload.status || ''))) {
+      const { dispatchErpWebhook } = require('../utils/webhookDispatcher');
+      dispatchErpWebhook('purchase.approved', {
+        id: String(result._id),
+        purchaseNumber: result.purchaseNumber,
+        purchaseName: result.purchaseName,
+        status: result.status,
+        projectName: typeof result.projectName === 'string'
+          ? result.projectName
+          : (result.projectName?.projectName || result.projectName?.name || ''),
+        branchId: result.branchId || 'HQ',
+        actorAgentId: req.actorAgentId || null,
+      }, { tenantId: req.tenantId, branchId: result.branchId || 'HQ' });
+    }
     res.json({
       data: result,
       msg: "Data successfully updated.",
