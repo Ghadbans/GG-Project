@@ -11,7 +11,7 @@ const rateSchema = require('../model/rateSchema');
 const { toSafeObjectId } = require('../utils/objectIdUtils');
 const { isMasterOrCEO, isAdminOrCEO } = require('../Middleware/auth');
 const { inferCashAccountType, parseCleanNumber, round2 } = require('../utils/cashUtils');
-const { computeBranchBankBalances } = require('../utils/bankBalanceUtils');
+const { computeBranchBankBalances, computeBankAccountStatement } = require('../utils/bankBalanceUtils');
 const {
   calculateBankFee,
   syncLinkedBankFeeExpense,
@@ -172,6 +172,37 @@ router.get('/bank-accounts/balances', async (req, res, next) => {
       activeOnly,
     });
     res.json({ data, status: 200, message: 'Bank account balances computed successfully.' });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /endpoint/bank-accounts/:id/statement?branchId=HQ&fromDate=YYYY-MM-DD&toDate=YYYY-MM-DD&direction=ALL|IN|OUT&search=...
+router.get('/bank-accounts/:id/statement', async (req, res, next) => {
+  try {
+    const safeId = toSafeObjectId(req.params.id);
+    if (!safeId) {
+      return res.status(400).json({ status: 400, message: 'Invalid bank account ID.' });
+    }
+
+    const statement = await computeBankAccountStatement({
+      accountId: safeId,
+      branchId: req.query.branchId || 'HQ',
+      fromDate: req.query.fromDate || null,
+      toDate: req.query.toDate || null,
+      direction: req.query.direction || 'ALL',
+      search: req.query.search || '',
+    });
+
+    if (!statement) {
+      return res.status(404).json({ status: 404, message: 'Bank account not found.' });
+    }
+
+    res.json({
+      data: statement,
+      status: 200,
+      message: `Statement computed for ${statement.account.name}.`,
+    });
   } catch (err) {
     next(err);
   }

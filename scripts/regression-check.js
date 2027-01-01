@@ -6620,6 +6620,262 @@ async function runTests() {
     );
   }
 
+  // Group 2dc: Rule 258 — Per-Account Bank & Mobile Money Statement / Running-Balance Ledger
+  console.log('\n[Group 2dc: Rule 258 — Per-Account Bank & Mobile Money Statement / Running-Balance Ledger]');
+  {
+    const {
+      computeBankAccountLedgersPure,
+      computeBankAccountStatementPure,
+    } = require('../server/utils/bankBalanceUtils');
+
+    const sofiAcct = {
+      _id: '507f1f77bcf86cd799439011',
+      name: 'SOFI B',
+      accountType: 'Bank',
+      supportedCurrencies: 'BOTH',
+      openingBalanceUSD: 1000,
+      openingBalanceFC: 50000,
+      openingBalanceDate: '2026-12-11',
+      isActive: true,
+    };
+    const tmbAcct = {
+      _id: '507f1f77bcf86cd799439012',
+      name: 'TMB B',
+      accountType: 'Bank',
+      supportedCurrencies: 'USD',
+      openingBalanceUSD: 200,
+      openingBalanceFC: 0,
+      openingBalanceDate: '2026-12-11',
+      isActive: true,
+    };
+
+    const fixtures = {
+      allAccounts: [sofiAcct, tmbAcct],
+      transfers: [
+        // Pre-opening-date transfer (must be excluded to avoid double-counting)
+        {
+          _id: 'tr0',
+          transferNumber: 'DEP-0001',
+          date: '2026-12-10',
+          fundingSource: 'EXTERNAL',
+          toAccountId: sofiAcct._id,
+          toAccountName: 'SOFI B',
+          amountUSD: 999,
+          amountFC: 0,
+          feeUSD: 0,
+          feeFC: 0,
+          description: 'Pre-cutoff ignored',
+        },
+        // External deposit with $10 fee -> net +$490
+        {
+          _id: 'tr1',
+          transferNumber: 'DEP-0002',
+          date: '2026-12-12',
+          fundingSource: 'CASH_BOX',
+          toAccountId: sofiAcct._id,
+          toAccountName: 'SOFI B',
+          amountUSD: 500,
+          amountFC: 10000,
+          feeUSD: 10,
+          feeFC: 0,
+          description: 'Cash box top-up',
+        },
+        // Bank-to-bank transfer SOFI -> TMB ($100 + $2 fee charged to SOFI)
+        {
+          _id: 'tr2',
+          transferNumber: 'DEP-0003',
+          date: '2026-12-20',
+          fundingSource: 'EXTERNAL',
+          fromAccountId: sofiAcct._id,
+          fromAccountName: 'SOFI B',
+          toAccountId: tmbAcct._id,
+          toAccountName: 'TMB B',
+          amountUSD: 100,
+          amountFC: 0,
+          feeUSD: 2,
+          feeFC: 0,
+          description: 'Inter-bank transfer',
+        },
+      ],
+      payments: [
+        // Customer Payment into SOFI ($300, $5 deposit fee -> net +$295)
+        {
+          _id: 'p1',
+          paymentNumber: 42,
+          paymentDate: '2026-12-15',
+          customerName: { Customer: 'ACME SARL' },
+          modes: 'Bank Transfer',
+          status: 'Cleared',
+          transactionType: 'Payment',
+          PaymentReceivedUSD: 300,
+          PaymentReceivedFC: 0,
+          bankAccountId: sofiAcct._id,
+          bankAccountName: 'SOFI B',
+          bankFeeUSD: 5,
+          bankFeeFC: 0,
+        },
+        // Voided payment (must be ignored)
+        {
+          _id: 'p2',
+          paymentNumber: 43,
+          paymentDate: '2026-12-16',
+          customerName: 'VOID CO',
+          modes: 'Bank Transfer',
+          status: 'Voided',
+          transactionType: 'Payment',
+          PaymentReceivedUSD: 500,
+          PaymentReceivedFC: 0,
+          bankAccountId: sofiAcct._id,
+        },
+        // Customer Refund ($40 + $1 fee -> -$41)
+        {
+          _id: 'p3',
+          paymentNumber: 44,
+          paymentDate: '2027-01-05',
+          customerName: { customerName: 'BETA CORP' },
+          modes: 'Bank Transfer',
+          status: 'Cleared',
+          transactionType: 'Refund',
+          PaymentReceivedUSD: 40,
+          PaymentReceivedFC: 0,
+          bankAccountName: 'sofi b',
+          bankFeeUSD: 1,
+          bankFeeFC: 0,
+        },
+      ],
+      expenses: [
+        // Daily Expense ($80 + $1.28 fee -> -$81.28)
+        {
+          _id: 'e1',
+          expenseNumber: 120,
+          expenseDate: '2026-12-18',
+          expenseCategory: { expensesCategory: 'FUEL' },
+          description: 'Generator diesel',
+          amount: 0,
+          total: 80,
+          paidFromAccountId: sofiAcct._id,
+          paidFromAccountName: 'SOFI B',
+          bankFeeUSD: 1.28,
+          bankFeeFC: 0,
+        },
+        // Mirror auto bank fee with sourceRef (must be skipped to avoid double-counting)
+        {
+          _id: 'e2',
+          expenseNumber: 121,
+          expenseDate: '2026-12-18',
+          isAutoBankFee: true,
+          sourceRef: { type: 'expense', id: 'e1' },
+          amount: 0,
+          total: 1.28,
+          paidFromAccountId: sofiAcct._id,
+        },
+      ],
+      itemPurchases: [
+        {
+          _id: 'ip1',
+          itemPurchaseNumber: 905,
+          itemPurchaseDate: '2027-01-10',
+          manufacturer: 'GLOBAL PARTS',
+          payments: [
+            {
+              _id: 'ipp1',
+              date: '2027-01-10',
+              amount: 150,
+              amountFC: 5000,
+              bankAccountId: sofiAcct._id,
+              bankFeeUSD: 2.4,
+              bankFeeFC: 0,
+              note: 'Wire settlement',
+            },
+          ],
+        },
+      ],
+      payrolls: [
+        {
+          _id: 'pr1',
+          payNumber: 77,
+          payDate: '2027-01-15',
+          month: '2027-01-01',
+          status: 'Paid',
+          employeeName: { employeeName: 'JEAN LUC' },
+          amountPayUSD: 200,
+          amountPayFC: 0,
+          paidFromAccountName: 'SOFI B',
+          bankFeeUSD: 3.2,
+          bankFeeFC: 0,
+        },
+      ],
+    };
+
+    const canonical = computeBankAccountLedgersPure({
+      accounts: fixtures.allAccounts,
+      payments: fixtures.payments,
+      expenses: fixtures.expenses,
+      itemPurchases: fixtures.itemPurchases,
+      payrolls: fixtures.payrolls,
+      transfers: fixtures.transfers,
+    }).find((a) => a._id === sofiAcct._id);
+
+    const stmtAll = computeBankAccountStatementPure({ account: sofiAcct, ...fixtures });
+    assert(
+      stmtAll && stmtAll.summary.isReconciled && stmtAll.summary.varianceUSD === 0 && stmtAll.summary.varianceFC === 0,
+      `SOFI B Closing Running Balance ($${stmtAll?.summary?.closingBalanceUSD}) matches LIVE AVAILABLE BALANCE ($${canonical?.liveBalanceUSD}) with $0.00 / FC 0.00 variance`
+    );
+    assert(
+      stmtAll.entries[0]?.ref === 'OPENING' && stmtAll.entries[0]?.runningBalanceUSD === 1000 && stmtAll.summary.totalMovements === 7,
+      `Statement starts with Opening Balance anchor ($1000) and includes exact 7 post-cutoff movements (got ${stmtAll.summary.totalMovements})`
+    );
+
+    // Date range filter preserves Brought Forward and exact running balance
+    const stmtJan2027 = computeBankAccountStatementPure({
+      account: sofiAcct,
+      ...fixtures,
+      fromDate: '2027-01-01',
+      toDate: '2027-01-31',
+    });
+    assert(
+      stmtJan2027.entries[0]?.ref === 'B/F' &&
+        stmtJan2027.entries[stmtJan2027.entries.length - 1]?.runningBalanceUSD === canonical.liveBalanceUSD,
+      `Date range 2027-01-01..2027-01-31 prepends Brought Forward row and ends at exact canonical balance ($${canonical.liveBalanceUSD})`
+    );
+
+    // Direction filter (IN / OUT) & queryFilterUtils Date SEARCH (2027 / 15/01/2027)
+    const stmtIn = computeBankAccountStatementPure({ account: sofiAcct, ...fixtures, direction: 'IN' });
+    const stmtOut = computeBankAccountStatementPure({ account: sofiAcct, ...fixtures, direction: 'OUT' });
+    const stmtSearch2027 = computeBankAccountStatementPure({ account: sofiAcct, ...fixtures, search: '2027' });
+    const stmtSearchDMY = computeBankAccountStatementPure({ account: sofiAcct, ...fixtures, search: '15/01/2027' });
+    assert(
+      stmtIn.entries.every((r) => r.direction === 'IN') && stmtIn.entries.length === 2,
+      `Direction IN returns strictly IN rows (got ${stmtIn.entries.length})`
+    );
+    assert(
+      stmtOut.entries.every((r) => r.direction === 'OUT') && stmtOut.entries.length === 5,
+      `Direction OUT returns strictly OUT rows (got ${stmtOut.entries.length})`
+    );
+    assert(
+      stmtSearch2027.entries.length === 3 && stmtSearchDMY.entries.length === 1 && stmtSearchDMY.entries[0].ref === 'PR-0077',
+      `SEARCH date tokens via queryFilterUtils match 2027 (3 rows) and 15/01/2027 (PR-0077)`
+    );
+
+    // Static source checks: BankAccountsManager & BankAccountStatementDrawer use printAttachmentViaIframe (no window.open) & ExcelJS
+    const drawerSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BankAccountStatementDrawer.js'),
+      'utf8'
+    );
+    const mgrSrc = fs.readFileSync(
+      path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js'),
+      'utf8'
+    );
+    assert(
+      drawerSrc.includes('printAttachmentViaIframe') && !drawerSrc.includes('window.open(') && drawerSrc.includes('ExcelJS'),
+      'BankAccountStatementDrawer uses null-safe printAttachmentViaIframe (zero window.open) and ExcelJS export'
+    );
+    assert(
+      mgrSrc.includes('BankAccountStatementDrawer') && mgrSrc.includes('View Statement / Ledger'),
+      'BankAccountsManager wires View Statement / Ledger button and BankAccountStatementDrawer'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

@@ -1,5 +1,5 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[4369],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1694],{
 
 /***/ 85916
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -32,6 +32,25 @@
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"
 }), 'ExpandMore'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 48075
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"
+}), 'FileDownload'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -77,7 +96,7 @@
 
 /***/ },
 
-/***/ 84369
+/***/ 61694
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -303,14 +322,8 @@ var exceljs_min = __webpack_require__(24974);
 var exceljs_min_default = /*#__PURE__*/__webpack_require__.n(exceljs_min);
 // EXTERNAL MODULE: ./node_modules/file-saver/dist/FileSaver.min.js
 var FileSaver_min = __webpack_require__(4213);
-;// ./node_modules/@mui/icons-material/esm/FileDownload.js
-"use client";
-
-
-
-/* harmony default export */ const FileDownload = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"
-}), 'FileDownload'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/FileDownload.js
+var FileDownload = __webpack_require__(48075);
 // EXTERNAL MODULE: ./src/js/utils/canonicalFinanceUtils.js
 var canonicalFinanceUtils = __webpack_require__(51783);
 ;// ./src/js/AdminView1/PageView/DashboardInfo/SalesByCustomerReport.js
@@ -750,7 +763,7 @@ function SalesByCustomerReport(_ref) {
     }
   })), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
-    startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
     onClick: exportToExcel,
     sx: {
       ml: 'auto',
@@ -1327,7 +1340,7 @@ function POSAnalyticsReport(_ref) {
     }
   })), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
-    startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
     onClick: exportToExcel,
     sx: {
       backgroundColor: '#30368a'
@@ -1737,7 +1750,7 @@ function InventoryMovementReport(_ref) {
     }
   })), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
-    startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
     onClick: exportToExcel,
     sx: {
       ml: 'auto',
@@ -1907,7 +1920,7 @@ function InventoryValuationReport(_ref) {
     }
   }), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
-    startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
     onClick: exportToExcel,
     sx: {
       ml: 'auto',
@@ -2331,7 +2344,7 @@ function ARAgingReport(_ref) {
     size: "small"
   }, /*#__PURE__*/react.createElement(InfoOutlined, null))), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
-    startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
     onClick: exportToExcel,
     sx: {
       ml: 'auto',
@@ -2971,7 +2984,7 @@ function SupplierReportInfo(_ref) {
     value: "Unpaid"
   }, "Unpaid"))), /*#__PURE__*/react.createElement(Button/* default */.A, {
     variant: "contained",
-    startIcon: /*#__PURE__*/react.createElement(FileDownload, null),
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
     onClick: exportToExcel,
     sx: {
       ml: 'auto',

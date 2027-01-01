@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[5357],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1531],{
 
 /***/ 98984
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -34,6 +34,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6z"
 }), 'Add'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 75813
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2m-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8z"
+}), 'CheckCircle'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -121,6 +141,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 48075
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 9h-4V3H9v6H5l7 7zM5 18v2h14v-2z"
+}), 'FileDownload'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 51365
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -161,6 +201,48 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 48083
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)([/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2v14H3v3c0 1.66 1.34 3 3 3h12c1.66 0 3-1.34 3-3V2zM19 19c0 .55-.45 1-1 1s-1-.45-1-1v-3H8V5h11z"
+}, "0"), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M9 7h6v2H9zm7 0h2v2h-2zm-7 3h6v2H9zm7 0h2v2h-2z"
+}, "1")], 'ReceiptLong'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 40250
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4z"
+}), 'Refresh'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
 /***/ 45586
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
@@ -181,7 +263,567 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
-/***/ 65357
+/***/ 36114
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)([/*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M12 5.99 19.53 19H4.47zM12 2 1 21h22z"
+}, "0"), /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M13 16h-2v2h2zm0-6h-2v5h2z"
+}, "1")], 'WarningAmber'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 54790
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (/* binding */ ToggleButton_ToggleButton)
+});
+
+// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
+var objectWithoutPropertiesLoose = __webpack_require__(98587);
+// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/extends.js
+var esm_extends = __webpack_require__(58168);
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/clsx/dist/clsx.mjs
+var clsx = __webpack_require__(34164);
+// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/resolveProps/resolveProps.js
+var resolveProps = __webpack_require__(47379);
+// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/composeClasses/composeClasses.js
+var composeClasses = __webpack_require__(75659);
+// EXTERNAL MODULE: ./node_modules/@mui/system/esm/colorManipulator.js
+var colorManipulator = __webpack_require__(24279);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ButtonBase/ButtonBase.js + 4 modules
+var ButtonBase = __webpack_require__(18850);
+// EXTERNAL MODULE: ./node_modules/@mui/material/utils/capitalize.js
+var capitalize = __webpack_require__(28466);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.js
+var DefaultPropsProvider = __webpack_require__(25669);
+// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
+var styled = __webpack_require__(11848);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButton/toggleButtonClasses.js
+var toggleButtonClasses = __webpack_require__(75949);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.js
+var ToggleButtonGroupContext = __webpack_require__(46232);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.js
+var ToggleButtonGroupButtonContext = __webpack_require__(40156);
+;// ./node_modules/@mui/material/ToggleButtonGroup/isValueSelected.js
+// Determine if the toggle button value matches, or is contained in, the
+// candidate group value.
+function isValueSelected(value, candidate) {
+  if (candidate === undefined || value === undefined) {
+    return false;
+  }
+  if (Array.isArray(candidate)) {
+    return candidate.indexOf(value) >= 0;
+  }
+  return value === candidate;
+}
+// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__(74848);
+;// ./node_modules/@mui/material/ToggleButton/ToggleButton.js
+'use client';
+
+// @inheritedComponent ButtonBase
+
+
+const _excluded = ["value"],
+  _excluded2 = ["children", "className", "color", "disabled", "disableFocusRipple", "fullWidth", "onChange", "onClick", "selected", "size", "value"];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const useUtilityClasses = ownerState => {
+  const {
+    classes,
+    fullWidth,
+    selected,
+    disabled,
+    size,
+    color
+  } = ownerState;
+  const slots = {
+    root: ['root', selected && 'selected', disabled && 'disabled', fullWidth && 'fullWidth', `size${(0,capitalize/* default */.A)(size)}`, color]
+  };
+  return (0,composeClasses/* default */.A)(slots, toggleButtonClasses/* getToggleButtonUtilityClass */.J, classes);
+};
+const ToggleButtonRoot = (0,styled/* default */.Ay)(ButtonBase/* default */.A, {
+  name: 'MuiToggleButton',
+  slot: 'Root',
+  overridesResolver: (props, styles) => {
+    const {
+      ownerState
+    } = props;
+    return [styles.root, styles[`size${(0,capitalize/* default */.A)(ownerState.size)}`]];
+  }
+})(({
+  theme,
+  ownerState
+}) => {
+  let selectedColor = ownerState.color === 'standard' ? theme.palette.text.primary : theme.palette[ownerState.color].main;
+  let selectedColorChannel;
+  if (theme.vars) {
+    selectedColor = ownerState.color === 'standard' ? theme.vars.palette.text.primary : theme.vars.palette[ownerState.color].main;
+    selectedColorChannel = ownerState.color === 'standard' ? theme.vars.palette.text.primaryChannel : theme.vars.palette[ownerState.color].mainChannel;
+  }
+  return (0,esm_extends/* default */.A)({}, theme.typography.button, {
+    borderRadius: (theme.vars || theme).shape.borderRadius,
+    padding: 11,
+    border: `1px solid ${(theme.vars || theme).palette.divider}`,
+    color: (theme.vars || theme).palette.action.active
+  }, ownerState.fullWidth && {
+    width: '100%'
+  }, {
+    [`&.${toggleButtonClasses/* default */.A.disabled}`]: {
+      color: (theme.vars || theme).palette.action.disabled,
+      border: `1px solid ${(theme.vars || theme).palette.action.disabledBackground}`
+    },
+    '&:hover': {
+      textDecoration: 'none',
+      // Reset on mouse devices
+      backgroundColor: theme.vars ? `rgba(${theme.vars.palette.text.primaryChannel} / ${theme.vars.palette.action.hoverOpacity})` : (0,colorManipulator/* alpha */.X4)(theme.palette.text.primary, theme.palette.action.hoverOpacity),
+      '@media (hover: none)': {
+        backgroundColor: 'transparent'
+      }
+    },
+    [`&.${toggleButtonClasses/* default */.A.selected}`]: {
+      color: selectedColor,
+      backgroundColor: theme.vars ? `rgba(${selectedColorChannel} / ${theme.vars.palette.action.selectedOpacity})` : (0,colorManipulator/* alpha */.X4)(selectedColor, theme.palette.action.selectedOpacity),
+      '&:hover': {
+        backgroundColor: theme.vars ? `rgba(${selectedColorChannel} / calc(${theme.vars.palette.action.selectedOpacity} + ${theme.vars.palette.action.hoverOpacity}))` : (0,colorManipulator/* alpha */.X4)(selectedColor, theme.palette.action.selectedOpacity + theme.palette.action.hoverOpacity),
+        // Reset on touch devices, it doesn't add specificity
+        '@media (hover: none)': {
+          backgroundColor: theme.vars ? `rgba(${selectedColorChannel} / ${theme.vars.palette.action.selectedOpacity})` : (0,colorManipulator/* alpha */.X4)(selectedColor, theme.palette.action.selectedOpacity)
+        }
+      }
+    }
+  }, ownerState.size === 'small' && {
+    padding: 7,
+    fontSize: theme.typography.pxToRem(13)
+  }, ownerState.size === 'large' && {
+    padding: 15,
+    fontSize: theme.typography.pxToRem(15)
+  });
+});
+const ToggleButton = /*#__PURE__*/react.forwardRef(function ToggleButton(inProps, ref) {
+  // props priority: `inProps` > `contextProps` > `themeDefaultProps`
+  const _React$useContext = react.useContext(ToggleButtonGroupContext/* default */.A),
+    {
+      value: contextValue
+    } = _React$useContext,
+    contextProps = (0,objectWithoutPropertiesLoose/* default */.A)(_React$useContext, _excluded);
+  const toggleButtonGroupButtonContextPositionClassName = react.useContext(ToggleButtonGroupButtonContext/* default */.A);
+  const resolvedProps = (0,resolveProps/* default */.A)((0,esm_extends/* default */.A)({}, contextProps, {
+    selected: isValueSelected(inProps.value, contextValue)
+  }), inProps);
+  const props = (0,DefaultPropsProvider/* useDefaultProps */.b)({
+    props: resolvedProps,
+    name: 'MuiToggleButton'
+  });
+  const {
+      children,
+      className,
+      color = 'standard',
+      disabled = false,
+      disableFocusRipple = false,
+      fullWidth = false,
+      onChange,
+      onClick,
+      selected,
+      size = 'medium',
+      value
+    } = props,
+    other = (0,objectWithoutPropertiesLoose/* default */.A)(props, _excluded2);
+  const ownerState = (0,esm_extends/* default */.A)({}, props, {
+    color,
+    disabled,
+    disableFocusRipple,
+    fullWidth,
+    size
+  });
+  const classes = useUtilityClasses(ownerState);
+  const handleChange = event => {
+    if (onClick) {
+      onClick(event, value);
+      if (event.defaultPrevented) {
+        return;
+      }
+    }
+    if (onChange) {
+      onChange(event, value);
+    }
+  };
+  const positionClassName = toggleButtonGroupButtonContextPositionClassName || '';
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(ToggleButtonRoot, (0,esm_extends/* default */.A)({
+    className: (0,clsx/* default */.A)(contextProps.className, classes.root, className, positionClassName),
+    disabled: disabled,
+    focusRipple: !disableFocusRipple,
+    ref: ref,
+    onClick: handleChange,
+    onChange: onChange,
+    value: value,
+    ownerState: ownerState,
+    "aria-pressed": selected
+  }, other, {
+    children: children
+  }));
+});
+ false ? 0 : void 0;
+/* harmony default export */ const ToggleButton_ToggleButton = (ToggleButton);
+
+/***/ },
+
+/***/ 75949
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   J: () => (/* binding */ getToggleButtonUtilityClass)
+/* harmony export */ });
+/* harmony import */ var _mui_utils_generateUtilityClasses__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(38413);
+/* harmony import */ var _mui_utils_generateUtilityClass__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(31609);
+
+
+function getToggleButtonUtilityClass(slot) {
+  return (0,_mui_utils_generateUtilityClass__WEBPACK_IMPORTED_MODULE_1__/* ["default"] */ .Ay)('MuiToggleButton', slot);
+}
+const toggleButtonClasses = (0,_mui_utils_generateUtilityClasses__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)('MuiToggleButton', ['root', 'disabled', 'selected', 'standard', 'primary', 'secondary', 'sizeSmall', 'sizeMedium', 'sizeLarge', 'fullWidth']);
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (toggleButtonClasses);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 37483
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+
+// EXPORTS
+__webpack_require__.d(__webpack_exports__, {
+  A: () => (/* binding */ ToggleButtonGroup_ToggleButtonGroup)
+});
+
+// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/objectWithoutPropertiesLoose.js
+var objectWithoutPropertiesLoose = __webpack_require__(98587);
+// EXTERNAL MODULE: ./node_modules/@babel/runtime/helpers/esm/extends.js
+var esm_extends = __webpack_require__(58168);
+// EXTERNAL MODULE: ./node_modules/react/index.js
+var react = __webpack_require__(96540);
+// EXTERNAL MODULE: ./node_modules/clsx/dist/clsx.mjs
+var clsx = __webpack_require__(34164);
+// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/composeClasses/composeClasses.js
+var composeClasses = __webpack_require__(75659);
+;// ./node_modules/@mui/utils/esm/getValidReactChildren/getValidReactChildren.js
+
+
+/**
+ * Gets only the valid children of a component,
+ * and ignores any nullish or falsy child.
+ *
+ * @param children the children
+ */
+function getValidReactChildren(children) {
+  return react.Children.toArray(children).filter(child => /*#__PURE__*/react.isValidElement(child));
+}
+// EXTERNAL MODULE: ./node_modules/@mui/material/styles/styled.js
+var styled = __webpack_require__(11848);
+// EXTERNAL MODULE: ./node_modules/@mui/material/DefaultPropsProvider/DefaultPropsProvider.js
+var DefaultPropsProvider = __webpack_require__(25669);
+// EXTERNAL MODULE: ./node_modules/@mui/material/utils/capitalize.js
+var capitalize = __webpack_require__(28466);
+// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/generateUtilityClasses/generateUtilityClasses.js
+var generateUtilityClasses = __webpack_require__(38413);
+// EXTERNAL MODULE: ./node_modules/@mui/utils/esm/generateUtilityClass/generateUtilityClass.js
+var generateUtilityClass = __webpack_require__(31609);
+;// ./node_modules/@mui/material/ToggleButtonGroup/toggleButtonGroupClasses.js
+
+
+function getToggleButtonGroupUtilityClass(slot) {
+  return (0,generateUtilityClass/* default */.Ay)('MuiToggleButtonGroup', slot);
+}
+const toggleButtonGroupClasses = (0,generateUtilityClasses/* default */.A)('MuiToggleButtonGroup', ['root', 'selected', 'horizontal', 'vertical', 'disabled', 'grouped', 'groupedHorizontal', 'groupedVertical', 'fullWidth', 'firstButton', 'lastButton', 'middleButton']);
+/* harmony default export */ const ToggleButtonGroup_toggleButtonGroupClasses = (toggleButtonGroupClasses);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupContext.js
+var ToggleButtonGroupContext = __webpack_require__(46232);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroupButtonContext.js
+var ToggleButtonGroupButtonContext = __webpack_require__(40156);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButton/toggleButtonClasses.js
+var toggleButtonClasses = __webpack_require__(75949);
+// EXTERNAL MODULE: ./node_modules/react/jsx-runtime.js
+var jsx_runtime = __webpack_require__(74848);
+;// ./node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.js
+'use client';
+
+
+
+const _excluded = ["children", "className", "color", "disabled", "exclusive", "fullWidth", "onChange", "orientation", "size", "value"];
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+const useUtilityClasses = ownerState => {
+  const {
+    classes,
+    orientation,
+    fullWidth,
+    disabled
+  } = ownerState;
+  const slots = {
+    root: ['root', orientation === 'vertical' && 'vertical', fullWidth && 'fullWidth'],
+    grouped: ['grouped', `grouped${(0,capitalize/* default */.A)(orientation)}`, disabled && 'disabled'],
+    firstButton: ['firstButton'],
+    lastButton: ['lastButton'],
+    middleButton: ['middleButton']
+  };
+  return (0,composeClasses/* default */.A)(slots, getToggleButtonGroupUtilityClass, classes);
+};
+const ToggleButtonGroupRoot = (0,styled/* default */.Ay)('div', {
+  name: 'MuiToggleButtonGroup',
+  slot: 'Root',
+  overridesResolver: (props, styles) => {
+    const {
+      ownerState
+    } = props;
+    return [{
+      [`& .${ToggleButtonGroup_toggleButtonGroupClasses.grouped}`]: styles.grouped
+    }, {
+      [`& .${ToggleButtonGroup_toggleButtonGroupClasses.grouped}`]: styles[`grouped${(0,capitalize/* default */.A)(ownerState.orientation)}`]
+    }, {
+      [`& .${ToggleButtonGroup_toggleButtonGroupClasses.firstButton}`]: styles.firstButton
+    }, {
+      [`& .${ToggleButtonGroup_toggleButtonGroupClasses.lastButton}`]: styles.lastButton
+    }, {
+      [`& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}`]: styles.middleButton
+    }, styles.root, ownerState.orientation === 'vertical' && styles.vertical, ownerState.fullWidth && styles.fullWidth];
+  }
+})(({
+  ownerState,
+  theme
+}) => (0,esm_extends/* default */.A)({
+  display: 'inline-flex',
+  borderRadius: (theme.vars || theme).shape.borderRadius
+}, ownerState.orientation === 'vertical' && {
+  flexDirection: 'column'
+}, ownerState.fullWidth && {
+  width: '100%'
+}, {
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.grouped}`]: (0,esm_extends/* default */.A)({}, ownerState.orientation === 'horizontal' ? {
+    [`&.${ToggleButtonGroup_toggleButtonGroupClasses.selected} + .${ToggleButtonGroup_toggleButtonGroupClasses.grouped}.${ToggleButtonGroup_toggleButtonGroupClasses.selected}`]: {
+      borderLeft: 0,
+      marginLeft: 0
+    }
+  } : {
+    [`&.${ToggleButtonGroup_toggleButtonGroupClasses.selected} + .${ToggleButtonGroup_toggleButtonGroupClasses.grouped}.${ToggleButtonGroup_toggleButtonGroupClasses.selected}`]: {
+      borderTop: 0,
+      marginTop: 0
+    }
+  })
+}, ownerState.orientation === 'horizontal' ? {
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.firstButton},& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}`]: {
+    borderTopRightRadius: 0,
+    borderBottomRightRadius: 0
+  },
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.lastButton},& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}`]: {
+    marginLeft: -1,
+    borderLeft: '1px solid transparent',
+    borderTopLeftRadius: 0,
+    borderBottomLeftRadius: 0
+  }
+} : {
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.firstButton},& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}`]: {
+    borderBottomLeftRadius: 0,
+    borderBottomRightRadius: 0
+  },
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.lastButton},& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}`]: {
+    marginTop: -1,
+    borderTop: '1px solid transparent',
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0
+  }
+}, ownerState.orientation === 'horizontal' ? {
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.lastButton}.${toggleButtonClasses/* default */.A.disabled},& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}.${toggleButtonClasses/* default */.A.disabled}`]: {
+    borderLeft: '1px solid transparent'
+  }
+} : {
+  [`& .${ToggleButtonGroup_toggleButtonGroupClasses.lastButton}.${toggleButtonClasses/* default */.A.disabled},& .${ToggleButtonGroup_toggleButtonGroupClasses.middleButton}.${toggleButtonClasses/* default */.A.disabled}`]: {
+    borderTop: '1px solid transparent'
+  }
+}));
+const ToggleButtonGroup = /*#__PURE__*/react.forwardRef(function ToggleButtonGroup(inProps, ref) {
+  const props = (0,DefaultPropsProvider/* useDefaultProps */.b)({
+    props: inProps,
+    name: 'MuiToggleButtonGroup'
+  });
+  const {
+      children,
+      className,
+      color = 'standard',
+      disabled = false,
+      exclusive = false,
+      fullWidth = false,
+      onChange,
+      orientation = 'horizontal',
+      size = 'medium',
+      value
+    } = props,
+    other = (0,objectWithoutPropertiesLoose/* default */.A)(props, _excluded);
+  const ownerState = (0,esm_extends/* default */.A)({}, props, {
+    disabled,
+    fullWidth,
+    orientation,
+    size
+  });
+  const classes = useUtilityClasses(ownerState);
+  const handleChange = react.useCallback((event, buttonValue) => {
+    if (!onChange) {
+      return;
+    }
+    const index = value && value.indexOf(buttonValue);
+    let newValue;
+    if (value && index >= 0) {
+      newValue = value.slice();
+      newValue.splice(index, 1);
+    } else {
+      newValue = value ? value.concat(buttonValue) : [buttonValue];
+    }
+    onChange(event, newValue);
+  }, [onChange, value]);
+  const handleExclusiveChange = react.useCallback((event, buttonValue) => {
+    if (!onChange) {
+      return;
+    }
+    onChange(event, value === buttonValue ? null : buttonValue);
+  }, [onChange, value]);
+  const context = react.useMemo(() => ({
+    className: classes.grouped,
+    onChange: exclusive ? handleExclusiveChange : handleChange,
+    value,
+    size,
+    fullWidth,
+    color,
+    disabled
+  }), [classes.grouped, exclusive, handleExclusiveChange, handleChange, value, size, fullWidth, color, disabled]);
+  const validChildren = getValidReactChildren(children);
+  const childrenCount = validChildren.length;
+  const getButtonPositionClassName = index => {
+    const isFirstButton = index === 0;
+    const isLastButton = index === childrenCount - 1;
+    if (isFirstButton && isLastButton) {
+      return '';
+    }
+    if (isFirstButton) {
+      return classes.firstButton;
+    }
+    if (isLastButton) {
+      return classes.lastButton;
+    }
+    return classes.middleButton;
+  };
+  return /*#__PURE__*/(0,jsx_runtime.jsx)(ToggleButtonGroupRoot, (0,esm_extends/* default */.A)({
+    role: "group",
+    className: (0,clsx/* default */.A)(classes.root, className),
+    ref: ref,
+    ownerState: ownerState
+  }, other, {
+    children: /*#__PURE__*/(0,jsx_runtime.jsx)(ToggleButtonGroupContext/* default */.A.Provider, {
+      value: context,
+      children: validChildren.map((child, index) => {
+        if (false) // removed by dead control flow
+{}
+        return /*#__PURE__*/(0,jsx_runtime.jsx)(ToggleButtonGroupButtonContext/* default */.A.Provider, {
+          value: getButtonPositionClassName(index),
+          children: child
+        }, index);
+      })
+    })
+  }));
+});
+ false ? 0 : void 0;
+/* harmony default export */ const ToggleButtonGroup_ToggleButtonGroup = (ToggleButtonGroup);
+
+/***/ },
+
+/***/ 40156
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+
+/**
+ * @ignore - internal component.
+ */
+const ToggleButtonGroupButtonContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext(undefined);
+if (false) // removed by dead control flow
+{}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ToggleButtonGroupButtonContext);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 46232
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(96540);
+
+/**
+ * @ignore - internal component.
+ */
+const ToggleButtonGroupContext = /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createContext({});
+if (false) // removed by dead control flow
+{}
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (ToggleButtonGroupContext);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 71531
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -341,6 +983,8 @@ var Sync = __webpack_require__(45586);
 /* harmony default export */ const Savings = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
   d: "m19.83 7.5-2.27-2.27c.07-.42.18-.81.32-1.15.08-.18.12-.37.12-.58 0-.83-.67-1.5-1.5-1.5-1.64 0-3.09.79-4 2h-5C4.46 4 2 6.46 2 9.5S4.5 21 4.5 21H10v-2h2v2h5.5l1.68-5.59 2.82-.94V7.5zM13 9H8V7h5zm3 2c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1"
 }), 'Savings'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/ReceiptLong.js
+var ReceiptLong = __webpack_require__(48083);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Edit.js
 var esm_Edit = __webpack_require__(72297);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Delete.js
@@ -359,7 +1003,42 @@ var apiCache = __webpack_require__(46986);
 var bankFeeClientUtils = __webpack_require__(76710);
 // EXTERNAL MODULE: ./src/js/utils/nonBlockingDialog.js
 var nonBlockingDialog = __webpack_require__(46542);
-;// ./src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButtonGroup/ToggleButtonGroup.js + 2 modules
+var ToggleButtonGroup = __webpack_require__(37483);
+// EXTERNAL MODULE: ./node_modules/@mui/material/ToggleButton/ToggleButton.js + 1 modules
+var ToggleButton = __webpack_require__(54790);
+// EXTERNAL MODULE: ./node_modules/@mui/material/InputAdornment/InputAdornment.js + 1 modules
+var InputAdornment = __webpack_require__(25239);
+// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
+var CircularProgress = __webpack_require__(73357);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/CheckCircle.js
+var esm_CheckCircle = __webpack_require__(75813);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/WarningAmber.js
+var WarningAmber = __webpack_require__(36114);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Refresh.js
+var Refresh = __webpack_require__(40250);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Search.js
+var Search = __webpack_require__(68125);
+;// ./node_modules/@mui/icons-material/esm/Clear.js
+"use client";
+
+
+
+/* harmony default export */ const Clear = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
+  d: "M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"
+}), 'Clear'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Print.js
+var Print = __webpack_require__(42758);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/FileDownload.js
+var FileDownload = __webpack_require__(48075);
+// EXTERNAL MODULE: ./node_modules/exceljs/dist/exceljs.min.js
+var exceljs_min = __webpack_require__(24974);
+var exceljs_min_default = /*#__PURE__*/__webpack_require__.n(exceljs_min);
+// EXTERNAL MODULE: ./node_modules/file-saver/dist/FileSaver.min.js
+var FileSaver_min = __webpack_require__(4213);
+// EXTERNAL MODULE: ./src/js/utils/dataGridFilterUtils.js
+var dataGridFilterUtils = __webpack_require__(11005);
+;// ./src/js/AdminView1/PageView/SettingsView/BankAccountStatementDrawer.js
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -374,6 +1053,1129 @@ function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length)
 function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function _arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
+
+
+
+
+
+
+
+function fmtUSD(val) {
+  var n = Number(val) || 0;
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-$".concat(abs) : "$".concat(abs);
+}
+function fmtFC(val) {
+  var n = Number(val) || 0;
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-FC ".concat(abs) : "FC ".concat(abs);
+}
+function escapeHtml(str) {
+  return String(str !== null && str !== void 0 ? str : '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function getTypeChipStyle(type, isAnchor) {
+  if (isAnchor) return {
+    bgcolor: '#e2e8f0',
+    color: '#334155'
+  };
+  var t = String(type || '').toLowerCase();
+  if (t.includes('deposit') || t.includes('transfer in')) {
+    return {
+      bgcolor: '#dcfce7',
+      color: '#166534'
+    };
+  }
+  if (t.includes('customer payment')) {
+    return {
+      bgcolor: '#dbeafe',
+      color: '#1d4ed8'
+    };
+  }
+  if (t.includes('refund')) {
+    return {
+      bgcolor: '#fee2e2',
+      color: '#b91c1c'
+    };
+  }
+  if (t.includes('expense') || t.includes('fee')) {
+    return {
+      bgcolor: '#fef3c7',
+      color: '#92400e'
+    };
+  }
+  if (t.includes('supplier')) {
+    return {
+      bgcolor: '#fce7f3',
+      color: '#9d174d'
+    };
+  }
+  if (t.includes('payroll')) {
+    return {
+      bgcolor: '#ede9fe',
+      color: '#5b21b6'
+    };
+  }
+  return {
+    bgcolor: '#f1f5f9',
+    color: '#475569'
+  };
+}
+function BankAccountStatementDrawer(_ref) {
+  var _summary$totalMovemen;
+  var open = _ref.open,
+    account = _ref.account,
+    onClose = _ref.onClose;
+  var _useState = (0,react.useState)(''),
+    _useState2 = _slicedToArray(_useState, 2),
+    fromDate = _useState2[0],
+    setFromDate = _useState2[1];
+  var _useState3 = (0,react.useState)(''),
+    _useState4 = _slicedToArray(_useState3, 2),
+    toDate = _useState4[0],
+    setToDate = _useState4[1];
+  var _useState5 = (0,react.useState)('ALL'),
+    _useState6 = _slicedToArray(_useState5, 2),
+    direction = _useState6[0],
+    setDirection = _useState6[1];
+  var _useState7 = (0,react.useState)(''),
+    _useState8 = _slicedToArray(_useState7, 2),
+    searchInput = _useState8[0],
+    setSearchInput = _useState8[1];
+  var _useState9 = (0,react.useState)(''),
+    _useState0 = _slicedToArray(_useState9, 2),
+    debouncedSearch = _useState0[0],
+    setDebouncedSearch = _useState0[1];
+  var _useState1 = (0,react.useState)(false),
+    _useState10 = _slicedToArray(_useState1, 2),
+    loading = _useState10[0],
+    setLoading = _useState10[1];
+  var _useState11 = (0,react.useState)(null),
+    _useState12 = _slicedToArray(_useState11, 2),
+    statement = _useState12[0],
+    setStatement = _useState12[1];
+  var _useState13 = (0,react.useState)(false),
+    _useState14 = _slicedToArray(_useState13, 2),
+    exportingExcel = _useState14[0],
+    setExportingExcel = _useState14[1];
+  var reqIdRef = (0,react.useRef)(0);
+
+  // Reset filters whenever switching to a different account
+  (0,react.useEffect)(() => {
+    if (!open) return;
+    setFromDate('');
+    setToDate('');
+    setDirection('ALL');
+    setSearchInput('');
+    setDebouncedSearch('');
+  }, [open, account === null || account === void 0 ? void 0 : account._id]);
+
+  // Debounce search input
+  (0,react.useEffect)(() => {
+    var timer = setTimeout(() => {
+      setDebouncedSearch(searchInput.trim());
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [searchInput]);
+  var safeAccountId = (() => {
+    var raw = String((account === null || account === void 0 ? void 0 : account._id) || '').trim();
+    if (!raw || raw === 'null' || raw === 'undefined') return '';
+    return raw;
+  })();
+  var fetchStatement = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    if (!open || !safeAccountId) return;
+    var myReqId = ++reqIdRef.current;
+    setLoading(true);
+    try {
+      var params = new URLSearchParams();
+      if (fromDate) params.set('fromDate', fromDate);
+      if (toDate) params.set('toDate', toDate);
+      if (direction && direction !== 'ALL') params.set('direction', direction);
+      if (debouncedSearch) params.set('search', debouncedSearch);
+      var qs = params.toString();
+      var url = "".concat(apiConfig/* ENDPOINT_URL */.m, "/bank-accounts/").concat(encodeURIComponent(safeAccountId), "/statement").concat(qs ? "?".concat(qs) : '');
+      var res = yield axios/* default */.A.get(url);
+      if (myReqId === reqIdRef.current) {
+        var _res$data;
+        setStatement(((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || null);
+      }
+    } catch (err) {
+      if (myReqId === reqIdRef.current) {
+        var _err$response;
+        console.error('Failed to load bank statement:', err);
+        react_toastify_esm/* toast */.oR.error((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Failed to load account statement.');
+      }
+    } finally {
+      if (myReqId === reqIdRef.current) {
+        setLoading(false);
+      }
+    }
+  }), [open, safeAccountId, fromDate, toDate, direction, debouncedSearch]);
+  (0,react.useEffect)(() => {
+    fetchStatement();
+  }, [fetchStatement]);
+  var handleClearFilters = () => {
+    setFromDate('');
+    setToDate('');
+    setDirection('ALL');
+    setSearchInput('');
+    setDebouncedSearch('');
+  };
+  var hasFilters = Boolean(fromDate || toDate || direction !== 'ALL' || searchInput.trim());
+  var acctInfo = (statement === null || statement === void 0 ? void 0 : statement.account) || account || {};
+  var summary = (statement === null || statement === void 0 ? void 0 : statement.summary) || null;
+  var entries = Array.isArray(statement === null || statement === void 0 ? void 0 : statement.entries) ? statement.entries : [];
+  var showFC = Boolean(acctInfo === null || acctInfo === void 0 ? void 0 : acctInfo.hasFCActivity);
+  var handlePrintStatement = () => {
+    if (!statement) {
+      react_toastify_esm/* toast */.oR.warning('Statement is still loading.');
+      return;
+    }
+    var printedAt = new Date().toLocaleString();
+    var filterSummaryParts = [];
+    if (fromDate || toDate) {
+      filterSummaryParts.push("Date Range: ".concat(fromDate || 'Start', " to ").concat(toDate || 'Latest'));
+    } else {
+      filterSummaryParts.push('Date Range: All History');
+    }
+    filterSummaryParts.push("Flow: ".concat(direction));
+    if (debouncedSearch) {
+      filterSummaryParts.push("Search: \"".concat(debouncedSearch, "\""));
+    }
+    var rowsHtml = entries.map(row => {
+      var inCell = row.inUSD > 0 || row.inFC > 0 ? "".concat(row.inUSD > 0 ? escapeHtml(fmtUSD(row.inUSD)) : '').concat(row.inFC > 0 ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(row.inFC)), "</div>") : '') : '—';
+      var outCell = row.outUSD > 0 || row.outFC > 0 ? "".concat(row.outUSD > 0 ? escapeHtml(fmtUSD(row.outUSD)) : '').concat(row.outFC > 0 ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(row.outFC)), "</div>") : '') : '—';
+      var feeCell = row.feeUSD > 0 || row.feeFC > 0 ? "".concat(row.feeUSD > 0 ? escapeHtml(fmtUSD(row.feeUSD)) : '').concat(row.feeFC > 0 ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(row.feeFC)), "</div>") : '') : '—';
+      var balCell = "".concat(escapeHtml(fmtUSD(row.runningBalanceUSD))).concat(showFC || row.runningBalanceFC !== 0 ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(row.runningBalanceFC)), "</div>") : '');
+      return "<tr class=\"".concat(row.isAnchor ? 'anchor-row' : '', "\">\n          <td class=\"nowrap\">").concat(escapeHtml(row.dateDisplay || row.dateIso || '—'), "</td>\n          <td class=\"nowrap bold\">").concat(escapeHtml(row.ref || '—'), "</td>\n          <td class=\"nowrap\">").concat(escapeHtml(row.type || '—'), "</td>\n          <td>").concat(escapeHtml(row.description || row.party || '—'), "</td>\n          <td class=\"num in\">").concat(inCell, "</td>\n          <td class=\"num out\">").concat(outCell, "</td>\n          <td class=\"num fee\">").concat(feeCell, "</td>\n          <td class=\"num bold\">").concat(balCell, "</td>\n        </tr>");
+    }).join('');
+    var html = "<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\" />\n  <title>Account Statement - ".concat(escapeHtml(acctInfo.name || 'Account'), "</title>\n  <style>\n    @page { size: A4 landscape; margin: 10mm; }\n    * { box-sizing: border-box; }\n    body {\n      font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Arial, sans-serif;\n      color: #0f172a;\n      margin: 0;\n      padding: 0;\n      font-size: 10.5px;\n      -webkit-print-color-adjust: exact;\n      print-color-adjust: exact;\n    }\n    .header {\n      display: flex;\n      justify-content: space-between;\n      align-items: flex-start;\n      border-bottom: 2px solid #1e3a8a;\n      padding-bottom: 8px;\n      margin-bottom: 10px;\n    }\n    .title { font-size: 17px; font-weight: 800; color: #1e3a8a; margin: 0 0 3px 0; }\n    .subtitle { font-size: 10px; color: #475569; margin: 0; }\n    .meta { text-align: right; font-size: 10px; color: #475569; }\n    .kpi-grid {\n      display: grid;\n      grid-template-columns: repeat(6, 1fr);\n      gap: 8px;\n      margin-bottom: 10px;\n    }\n    .kpi {\n      border: 1px solid #cbd5e1;\n      border-radius: 6px;\n      padding: 6px 8px;\n      background: #f8fafc;\n    }\n    .kpi-label { font-size: 9px; font-weight: 700; text-transform: uppercase; color: #64748b; }\n    .kpi-val { font-size: 12px; font-weight: 800; margin-top: 2px; color: #0f172a; }\n    .kpi-sub { font-size: 9.5px; color: #1e3a8a; font-weight: 600; }\n    table { width: 100%; border-collapse: collapse; }\n    th {\n      background: #1e3a8a;\n      color: #ffffff;\n      font-weight: 700;\n      text-align: left;\n      padding: 6px 7px;\n      font-size: 9.5px;\n      text-transform: uppercase;\n      border: 1px solid #1e3a8a;\n    }\n    th.num, td.num { text-align: right; white-space: nowrap; }\n    td {\n      padding: 5px 7px;\n      border-bottom: 1px solid #e2e8f0;\n      vertical-align: top;\n      font-size: 10px;\n    }\n    tr.anchor-row td { background: #f1f5f9; font-weight: 700; }\n    tr { page-break-inside: avoid; break-inside: avoid; }\n    .nowrap { white-space: nowrap; }\n    .bold { font-weight: 700; }\n    .in { color: #15803d; font-weight: 700; }\n    .out { color: #b91c1c; font-weight: 700; }\n    .fee { color: #b45309; font-weight: 600; }\n    .sub { font-size: 9px; color: #475569; font-weight: 600; }\n    tfoot td {\n      background: #f8fafc;\n      border-top: 2px solid #1e3a8a;\n      font-weight: 800;\n      padding: 6px 7px;\n    }\n    .footer {\n      margin-top: 10px;\n      display: flex;\n      justify-content: space-between;\n      font-size: 9.5px;\n      color: #475569;\n    }\n    .parity-ok { color: #15803d; font-weight: 700; }\n  </style>\n</head>\n<body>\n  <div class=\"header\">\n    <div>\n      <div class=\"title\">Bank &amp; Mobile Money Account Statement \u2014 ").concat(escapeHtml(acctInfo.name || ''), "</div>\n      <div class=\"subtitle\">").concat(escapeHtml(acctInfo.accountType || 'Bank'), " \xB7 Currencies: ").concat(escapeHtml(acctInfo.supportedCurrencies || 'USD'), " \xB7 ").concat(escapeHtml(filterSummaryParts.join(' | ')), "</div>\n    </div>\n    <div class=\"meta\">\n      <div><strong>Printed:</strong> ").concat(escapeHtml(printedAt), "</div>\n      <div><strong>Entries:</strong> ").concat(entries.length, "</div>\n    </div>\n  </div>\n  ").concat(summary ? "<div class=\"kpi-grid\">\n          <div class=\"kpi\">\n            <div class=\"kpi-label\">".concat(fromDate ? 'Brought Forward' : 'Opening Balance', "</div>\n            <div class=\"kpi-val\">").concat(escapeHtml(fmtUSD(fromDate ? summary.broughtForwardUSD : summary.openingBalanceUSD)), "</div>\n            ").concat(showFC ? "<div class=\"kpi-sub\">".concat(escapeHtml(fmtFC(fromDate ? summary.broughtForwardFC : summary.openingBalanceFC)), "</div>") : '', "\n          </div>\n          <div class=\"kpi\">\n            <div class=\"kpi-label\">Total IN (+)</div>\n            <div class=\"kpi-val in\">").concat(escapeHtml(fmtUSD(summary.totalInUSD)), "</div>\n            ").concat(showFC ? "<div class=\"kpi-sub\">".concat(escapeHtml(fmtFC(summary.totalInFC)), "</div>") : '', "\n          </div>\n          <div class=\"kpi\">\n            <div class=\"kpi-label\">Total OUT (-)</div>\n            <div class=\"kpi-val out\">").concat(escapeHtml(fmtUSD(summary.totalOutUSD)), "</div>\n            ").concat(showFC ? "<div class=\"kpi-sub\">".concat(escapeHtml(fmtFC(summary.totalOutFC)), "</div>") : '', "\n          </div>\n          <div class=\"kpi\">\n            <div class=\"kpi-label\">Total Fees</div>\n            <div class=\"kpi-val fee\">").concat(escapeHtml(fmtUSD(summary.totalFeeUSD)), "</div>\n            ").concat(showFC ? "<div class=\"kpi-sub\">".concat(escapeHtml(fmtFC(summary.totalFeeFC)), "</div>") : '', "\n          </div>\n          <div class=\"kpi\">\n            <div class=\"kpi-label\">Closing Balance</div>\n            <div class=\"kpi-val\">").concat(escapeHtml(fmtUSD(summary.closingBalanceUSD)), "</div>\n            ").concat(showFC ? "<div class=\"kpi-sub\">".concat(escapeHtml(fmtFC(summary.closingBalanceFC)), "</div>") : '', "\n          </div>\n          <div class=\"kpi\">\n            <div class=\"kpi-label\">Live Available Balance</div>\n            <div class=\"kpi-val in\">").concat(escapeHtml(fmtUSD(summary.liveBalanceUSD)), "</div>\n            <div class=\"kpi-sub\">Variance: ").concat(escapeHtml(fmtUSD(summary.varianceUSD)), "</div>\n          </div>\n        </div>") : '', "\n  <table>\n    <thead>\n      <tr>\n        <th>Date</th>\n        <th>Ref #</th>\n        <th>Type</th>\n        <th>Description / Party</th>\n        <th class=\"num\">IN (+)</th>\n        <th class=\"num\">OUT (-)</th>\n        <th class=\"num\">Fee</th>\n        <th class=\"num\">Running Balance</th>\n      </tr>\n    </thead>\n    <tbody>\n      ").concat(rowsHtml || '<tr><td colspan="8" style="text-align:center;padding:18px;color:#64748b;">No transactions match the selected filters.</td></tr>', "\n    </tbody>\n    ").concat(summary ? "<tfoot>\n            <tr>\n              <td colspan=\"4\">TOTALS (".concat(summary.filteredMovements, " movement").concat(summary.filteredMovements === 1 ? '' : 's', ")</td>\n              <td class=\"num in\">").concat(escapeHtml(fmtUSD(summary.totalInUSD))).concat(showFC ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(summary.totalInFC)), "</div>") : '', "</td>\n              <td class=\"num out\">").concat(escapeHtml(fmtUSD(summary.totalOutUSD))).concat(showFC ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(summary.totalOutFC)), "</div>") : '', "</td>\n              <td class=\"num fee\">").concat(escapeHtml(fmtUSD(summary.totalFeeUSD))).concat(showFC ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(summary.totalFeeFC)), "</div>") : '', "</td>\n              <td class=\"num\">").concat(escapeHtml(fmtUSD(hasFilters ? summary.periodClosingUSD : summary.closingBalanceUSD))).concat(showFC ? "<div class=\"sub\">".concat(escapeHtml(fmtFC(hasFilters ? summary.periodClosingFC : summary.closingBalanceFC)), "</div>") : '', "</td>\n            </tr>\n          </tfoot>") : '', "\n  </table>\n  <div class=\"footer\">\n    <div>Global Gate ERP \u2014 Canonical Bank &amp; Mobile Money Statement</div>\n    <div class=\"parity-ok\">Parity Check: Closing ").concat(escapeHtml(fmtUSD((summary === null || summary === void 0 ? void 0 : summary.closingBalanceUSD) || 0)), " vs Live ").concat(escapeHtml(fmtUSD((summary === null || summary === void 0 ? void 0 : summary.liveBalanceUSD) || 0)), " (Variance ").concat(escapeHtml(fmtUSD((summary === null || summary === void 0 ? void 0 : summary.varianceUSD) || 0)), ")</div>\n  </div>\n</body>\n</html>");
+    try {
+      var blob = new Blob([html], {
+        type: 'text/html;charset=utf-8'
+      });
+      var blobUrl = URL.createObjectURL(blob);
+      (0,dataGridFilterUtils/* printAttachmentViaIframe */.V9)({
+        fileUrl: blobUrl,
+        fileName: "Bank_Statement_".concat(acctInfo.name || 'Account'),
+        isPdf: false,
+        isImage: false,
+        onError: () => react_toastify_esm/* toast */.oR.error('Failed to print account statement.'),
+        onCleanup: () => {
+          try {
+            URL.revokeObjectURL(blobUrl);
+          } catch (_) {}
+        }
+      });
+    } catch (err) {
+      console.error('Print statement error:', err);
+      react_toastify_esm/* toast */.oR.error('Failed to prepare statement for printing.');
+    }
+  };
+  var handleExportExcel = /*#__PURE__*/function () {
+    var _ref3 = _asyncToGenerator(function* () {
+      if (!statement) {
+        react_toastify_esm/* toast */.oR.warning('Statement is still loading.');
+        return;
+      }
+      setExportingExcel(true);
+      try {
+        var workbook = new (exceljs_min_default()).Workbook();
+        var safeSheetName = String(acctInfo.name || 'Statement').replace(/[\\/*?:[\]]/g, '_').slice(0, 31);
+        var sheet = workbook.addWorksheet(safeSheetName || 'Statement');
+        var headers = showFC ? ['DATE', 'REF #', 'TYPE', 'DESCRIPTION / PARTY', 'IN (+) USD', 'OUT (-) USD', 'FEE USD', 'RUNNING BALANCE USD', 'IN (+) FC', 'OUT (-) FC', 'FEE FC', 'RUNNING BALANCE FC'] : ['DATE', 'REF #', 'TYPE', 'DESCRIPTION / PARTY', 'IN (+) USD', 'OUT (-) USD', 'FEE USD', 'RUNNING BALANCE USD'];
+        var colCount = headers.length;
+        sheet.mergeCells(1, 1, 1, colCount);
+        var titleCell = sheet.getCell(1, 1);
+        titleCell.value = "BANK & MOBILE MONEY ACCOUNT STATEMENT \u2014 ".concat(acctInfo.name || '', " (").concat(acctInfo.accountType || 'Bank', ")");
+        titleCell.font = {
+          bold: true,
+          size: 13,
+          color: {
+            argb: 'FFFFFFFF'
+          }
+        };
+        titleCell.fill = {
+          type: 'pattern',
+          pattern: 'solid',
+          fgColor: {
+            argb: 'FF1E3A8A'
+          }
+        };
+        titleCell.alignment = {
+          vertical: 'middle',
+          horizontal: 'left',
+          indent: 1
+        };
+        sheet.getRow(1).height = 26;
+        sheet.mergeCells(2, 1, 2, colCount);
+        var metaCell = sheet.getCell(2, 1);
+        metaCell.value = "Generated: ".concat(new Date().toLocaleString(), " | Range: ").concat(fromDate || 'All', " to ").concat(toDate || 'Latest', " | Direction: ").concat(direction).concat(debouncedSearch ? " | Search: ".concat(debouncedSearch) : '', " | Live Available Balance: ").concat(fmtUSD((summary === null || summary === void 0 ? void 0 : summary.liveBalanceUSD) || 0), " | Parity Variance: ").concat(fmtUSD((summary === null || summary === void 0 ? void 0 : summary.varianceUSD) || 0));
+        metaCell.font = {
+          italic: true,
+          size: 10,
+          color: {
+            argb: 'FF334155'
+          }
+        };
+        sheet.getRow(2).height = 20;
+        var headerRow = sheet.addRow(headers);
+        headerRow.eachCell(cell => {
+          cell.font = {
+            bold: true,
+            color: {
+              argb: 'FFFFFFFF'
+            },
+            size: 10
+          };
+          cell.fill = {
+            type: 'pattern',
+            pattern: 'solid',
+            fgColor: {
+              argb: 'FF0F172A'
+            }
+          };
+          cell.alignment = {
+            vertical: 'middle',
+            horizontal: 'center'
+          };
+          cell.border = {
+            top: {
+              style: 'thin',
+              color: {
+                argb: 'FFCBD5E1'
+              }
+            },
+            bottom: {
+              style: 'thin',
+              color: {
+                argb: 'FFCBD5E1'
+              }
+            }
+          };
+        });
+        headerRow.height = 22;
+        entries.forEach(row => {
+          var vals = showFC ? [row.dateDisplay || row.dateIso || '—', row.ref || '—', row.type || '—', row.description || row.party || '—', Number(row.inUSD) || 0, Number(row.outUSD) || 0, Number(row.feeUSD) || 0, Number(row.runningBalanceUSD) || 0, Number(row.inFC) || 0, Number(row.outFC) || 0, Number(row.feeFC) || 0, Number(row.runningBalanceFC) || 0] : [row.dateDisplay || row.dateIso || '—', row.ref || '—', row.type || '—', row.description || row.party || '—', Number(row.inUSD) || 0, Number(row.outUSD) || 0, Number(row.feeUSD) || 0, Number(row.runningBalanceUSD) || 0];
+          var excelRow = sheet.addRow(vals);
+          if (row.isAnchor) {
+            excelRow.eachCell(cell => {
+              cell.font = {
+                bold: true
+              };
+              cell.fill = {
+                type: 'pattern',
+                pattern: 'solid',
+                fgColor: {
+                  argb: 'FFF1F5F9'
+                }
+              };
+            });
+          }
+          [5, 6, 7, 8].forEach(idx => {
+            excelRow.getCell(idx).numFmt = '$#,##0.00;-$#,##0.00;"-"';
+          });
+          if (showFC) {
+            [9, 10, 11, 12].forEach(idx => {
+              excelRow.getCell(idx).numFmt = '#,##0.00;-#,##0.00;"-"';
+            });
+          }
+        });
+        if (summary) {
+          var totalVals = showFC ? ['TOTALS', '', "".concat(summary.filteredMovements, " movements"), '', Number(summary.totalInUSD) || 0, Number(summary.totalOutUSD) || 0, Number(summary.totalFeeUSD) || 0, Number(hasFilters ? summary.periodClosingUSD : summary.closingBalanceUSD) || 0, Number(summary.totalInFC) || 0, Number(summary.totalOutFC) || 0, Number(summary.totalFeeFC) || 0, Number(hasFilters ? summary.periodClosingFC : summary.closingBalanceFC) || 0] : ['TOTALS', '', "".concat(summary.filteredMovements, " movements"), '', Number(summary.totalInUSD) || 0, Number(summary.totalOutUSD) || 0, Number(summary.totalFeeUSD) || 0, Number(hasFilters ? summary.periodClosingUSD : summary.closingBalanceUSD) || 0];
+          var totalRow = sheet.addRow(totalVals);
+          totalRow.eachCell(cell => {
+            cell.font = {
+              bold: true
+            };
+            cell.fill = {
+              type: 'pattern',
+              pattern: 'solid',
+              fgColor: {
+                argb: 'FFE2E8F0'
+              }
+            };
+          });
+          [5, 6, 7, 8].forEach(idx => {
+            totalRow.getCell(idx).numFmt = '$#,##0.00;-$#,##0.00;"$0.00"';
+          });
+          if (showFC) {
+            [9, 10, 11, 12].forEach(idx => {
+              totalRow.getCell(idx).numFmt = '#,##0.00;-#,##0.00;"0.00"';
+            });
+          }
+        }
+        var widths = showFC ? [13, 14, 20, 42, 15, 15, 13, 20, 15, 15, 13, 20] : [13, 14, 20, 46, 15, 15, 13, 20];
+        widths.forEach((w, i) => {
+          sheet.getColumn(i + 1).width = w;
+        });
+        var buffer = yield workbook.xlsx.writeBuffer();
+        var todayIso = new Date().toISOString().slice(0, 10);
+        var safeFileAcct = String(acctInfo.name || 'Account').replace(/[^A-Za-z0-9_-]+/g, '_');
+        (0,FileSaver_min.saveAs)(new Blob([buffer], {
+          type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+        }), "Bank_Statement_".concat(safeFileAcct, "_").concat(todayIso, ".xlsx"));
+        react_toastify_esm/* toast */.oR.success("Exported ".concat(acctInfo.name || 'Account', " statement to Excel."));
+      } catch (err) {
+        console.error('Excel export failed:', err);
+        react_toastify_esm/* toast */.oR.error('Failed to export statement to Excel.');
+      } finally {
+        setExportingExcel(false);
+      }
+    });
+    return function handleExportExcel() {
+      return _ref3.apply(this, arguments);
+    };
+  }();
+  return /*#__PURE__*/react.createElement(Dialog/* default */.A, {
+    open: Boolean(open),
+    onClose: onClose,
+    maxWidth: "xl",
+    fullWidth: true,
+    disableEnforceFocus: true,
+    disableRestoreFocus: true,
+    PaperProps: {
+      sx: {
+        borderRadius: '12px',
+        height: {
+          xs: '94vh',
+          md: '90vh'
+        },
+        display: 'flex',
+        flexDirection: 'column',
+        overflow: 'hidden'
+      }
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      px: 2.5,
+      py: 1.75,
+      bgcolor: '#0f172a',
+      color: '#ffffff',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      gap: 1.5,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.25
+    }
+  }, /*#__PURE__*/react.createElement(AccountBalance/* default */.A, {
+    sx: {
+      color: '#60a5fa',
+      fontSize: 28
+    }
+  }), /*#__PURE__*/react.createElement(Box/* default */.A, null, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "h6",
+    sx: {
+      fontWeight: 800,
+      lineHeight: 1.2
+    }
+  }, acctInfo.name || 'Account', " \u2014 Statement / Ledger"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: acctInfo.accountType || 'Bank',
+    sx: {
+      bgcolor: 'rgba(255,255,255,0.14)',
+      color: '#e2e8f0',
+      fontWeight: 700,
+      fontSize: '11px'
+    }
+  }), summary && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    icon: summary.isReconciled ? /*#__PURE__*/react.createElement(esm_CheckCircle/* default */.A, {
+      sx: {
+        fontSize: 15,
+        color: '#4ade80 !important'
+      }
+    }) : /*#__PURE__*/react.createElement(WarningAmber/* default */.A, {
+      sx: {
+        fontSize: 15,
+        color: '#fbbf24 !important'
+      }
+    }),
+    label: summary.isReconciled ? 'Reconciled · $0.00 variance' : "Variance: ".concat(fmtUSD(summary.varianceUSD)),
+    sx: {
+      bgcolor: summary.isReconciled ? 'rgba(34,197,94,0.2)' : 'rgba(251,191,36,0.2)',
+      color: summary.isReconciled ? '#86efac' : '#fde68a',
+      fontWeight: 700,
+      fontSize: '11px'
+    }
+  })), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#94a3b8'
+    }
+  }, "Canonical running-balance ledger \xB7 Opening Balance", summary !== null && summary !== void 0 && summary.openingBalanceDate ? " as of ".concat(summary.openingBalanceDate) : '', " + Deposits, Customer Payments, Daily Expenses, Supplier Payments & Payroll"))), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.75
+    }
+  }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+    title: "Refresh Statement"
+  }, /*#__PURE__*/react.createElement("span", null, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: fetchStatement,
+    disabled: loading,
+    sx: {
+      color: '#cbd5e1'
+    }
+  }, /*#__PURE__*/react.createElement(Refresh/* default */.A, {
+    fontSize: "small"
+  })))), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: onClose,
+    sx: {
+      color: '#ffffff'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, null)))), /*#__PURE__*/react.createElement(DialogContent/* default */.A, {
+    sx: {
+      p: 2,
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 1.5,
+      overflow: 'hidden',
+      bgcolor: '#f8fafc'
+    }
+  }, summary && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'grid',
+      gridTemplateColumns: {
+        xs: 'repeat(2, 1fr)',
+        sm: 'repeat(3, 1fr)',
+        lg: 'repeat(6, 1fr)'
+      },
+      gap: 1.25
+    }
+  }, /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      fontSize: '10px'
+    }
+  }, fromDate ? 'Brought Forward' : 'Opening Balance'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      fontSize: '15px',
+      color: '#0f172a'
+    }
+  }, fmtUSD(fromDate ? summary.broughtForwardUSD : summary.openingBalanceUSD)), showFC && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#1e3a8a'
+    }
+  }, fmtFC(fromDate ? summary.broughtForwardFC : summary.openingBalanceFC))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      fontSize: '10px'
+    }
+  }, "Total IN (+)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      fontSize: '15px',
+      color: '#15803d'
+    }
+  }, fmtUSD(summary.totalInUSD)), showFC && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#15803d'
+    }
+  }, fmtFC(summary.totalInFC))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      fontSize: '10px'
+    }
+  }, "Total OUT (-)"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      fontSize: '15px',
+      color: '#dc2626'
+    }
+  }, fmtUSD(summary.totalOutUSD)), showFC && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#dc2626'
+    }
+  }, fmtFC(summary.totalOutFC))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      fontSize: '10px'
+    }
+  }, "Total Fees"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      fontSize: '15px',
+      color: '#b45309'
+    }
+  }, fmtUSD(summary.totalFeeUSD)), showFC && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#b45309'
+    }
+  }, fmtFC(summary.totalFeeFC))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px',
+      borderColor: '#cbd5e1'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#64748b',
+      textTransform: 'uppercase',
+      fontSize: '10px'
+    }
+  }, "Closing Running Bal."), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      fontSize: '15px',
+      color: summary.closingBalanceUSD < 0 ? '#dc2626' : '#0f172a'
+    }
+  }, fmtUSD(summary.closingBalanceUSD)), showFC && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#1e3a8a'
+    }
+  }, fmtFC(summary.closingBalanceFC))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px',
+      bgcolor: '#f0fdf4',
+      borderColor: '#86efac'
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#166534',
+      textTransform: 'uppercase',
+      fontSize: '10px'
+    }
+  }, "Live Available Balance"), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      fontSize: '15px',
+      color: summary.liveBalanceUSD < 0 ? '#dc2626' : '#15803d'
+    }
+  }, fmtUSD(summary.liveBalanceUSD)), showFC && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontSize: '11px',
+      fontWeight: 700,
+      color: '#166534'
+    }
+  }, fmtFC(summary.liveBalanceFC)))), /*#__PURE__*/react.createElement(Paper/* default */.A, {
+    variant: "outlined",
+    sx: {
+      p: 1.25,
+      borderRadius: '8px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      flexWrap: 'wrap',
+      gap: 1.25
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    type: "date",
+    size: "small",
+    label: "From",
+    value: fromDate,
+    onChange: e => setFromDate(e.target.value),
+    InputLabelProps: {
+      shrink: true
+    },
+    sx: {
+      width: 150
+    }
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    type: "date",
+    size: "small",
+    label: "To",
+    value: toDate,
+    onChange: e => setToDate(e.target.value),
+    InputLabelProps: {
+      shrink: true
+    },
+    sx: {
+      width: 150
+    }
+  }), /*#__PURE__*/react.createElement(ToggleButtonGroup/* default */.A, {
+    size: "small",
+    exclusive: true,
+    value: direction,
+    onChange: (_, val) => {
+      if (val) setDirection(val);
+    },
+    sx: {
+      height: 40
+    }
+  }, /*#__PURE__*/react.createElement(ToggleButton/* default */.A, {
+    value: "ALL",
+    sx: {
+      px: 1.5,
+      fontWeight: 700,
+      fontSize: '12px'
+    }
+  }, "ALL"), /*#__PURE__*/react.createElement(ToggleButton/* default */.A, {
+    value: "IN",
+    sx: {
+      px: 1.5,
+      fontWeight: 700,
+      fontSize: '12px',
+      color: '#15803d'
+    }
+  }, "IN (+)"), /*#__PURE__*/react.createElement(ToggleButton/* default */.A, {
+    value: "OUT",
+    sx: {
+      px: 1.5,
+      fontWeight: 700,
+      fontSize: '12px',
+      color: '#dc2626'
+    }
+  }, "OUT (-)")), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    placeholder: "SEARCH... (Ref, Party, 2027, 15/01/2027)",
+    value: searchInput,
+    onChange: e => setSearchInput(e.target.value),
+    sx: {
+      minWidth: {
+        xs: 220,
+        sm: 270
+      }
+    },
+    InputProps: {
+      startAdornment: /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+        position: "start"
+      }, /*#__PURE__*/react.createElement(Search/* default */.A, {
+        fontSize: "small",
+        sx: {
+          color: '#64748b'
+        }
+      })),
+      endAdornment: searchInput ? /*#__PURE__*/react.createElement(InputAdornment/* default */.A, {
+        position: "end"
+      }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+        size: "small",
+        onClick: () => setSearchInput('')
+      }, /*#__PURE__*/react.createElement(Clear, {
+        fontSize: "small"
+      }))) : null
+    }
+  }), hasFilters && /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    onClick: handleClearFilters,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "Clear")), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "outlined",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(Print/* default */.A, null),
+    onClick: handlePrintStatement,
+    disabled: loading || !statement,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#1e3a8a',
+      color: '#1e3a8a'
+    }
+  }, "Print Statement (PDF)"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    variant: "contained",
+    size: "small",
+    startIcon: /*#__PURE__*/react.createElement(FileDownload/* default */.A, null),
+    onClick: handleExportExcel,
+    disabled: loading || exportingExcel || !statement,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      bgcolor: '#15803d',
+      '&:hover': {
+        bgcolor: '#166534'
+      }
+    }
+  }, exportingExcel ? 'Exporting...' : 'Export Excel'))), /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    component: Paper/* default */.A,
+    variant: "outlined",
+    sx: {
+      flex: 1,
+      borderRadius: '8px',
+      overflow: 'auto',
+      position: 'relative'
+    }
+  }, loading && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      position: 'absolute',
+      inset: 0,
+      bgcolor: 'rgba(255,255,255,0.72)',
+      zIndex: 5,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 1.5
+    }
+  }, /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+    size: 26
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      color: '#1e3a8a'
+    }
+  }, "Loading statement...")), /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small",
+    stickyHeader: true
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    }
+  }, "DATE"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    }
+  }, "REF #"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    }
+  }, "TYPE"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff'
+    }
+  }, "DESCRIPTION / PARTY"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    },
+    align: "right"
+  }, "IN (+)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    },
+    align: "right"
+  }, "OUT (-)"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    },
+    align: "right"
+  }, "FEE"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 800,
+      bgcolor: '#1e3a8a',
+      color: '#fff',
+      whiteSpace: 'nowrap'
+    },
+    align: "right"
+  }, "RUNNING BALANCE"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, entries.map(row => {
+    var chipStyle = getTypeChipStyle(row.type, row.isAnchor);
+    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: row.id,
+      hover: true,
+      sx: {
+        bgcolor: row.isAnchor ? '#f1f5f9' : '#ffffff',
+        '& td': {
+          py: 0.9,
+          fontSize: '12px'
+        }
+      }
+    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        whiteSpace: 'nowrap',
+        fontWeight: row.isAnchor ? 700 : 500,
+        color: '#334155'
+      }
+    }, row.dateDisplay || row.dateIso || '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        whiteSpace: 'nowrap',
+        fontWeight: 700,
+        color: '#1e3a8a'
+      }
+    }, row.ref || '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: row.type || '—',
+      sx: _objectSpread({
+        height: 21,
+        fontSize: '10.5px',
+        fontWeight: 700
+      }, chipStyle)
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        color: '#0f172a',
+        fontWeight: row.isAnchor ? 700 : 400,
+        maxWidth: 380
+      }
+    }, row.description || row.party || '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, row.inUSD > 0 || row.inFC > 0 ? /*#__PURE__*/react.createElement(react.Fragment, null, row.inUSD > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        color: '#15803d'
+      }
+    }, fmtUSD(row.inUSD)), row.inFC > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        fontSize: '11px',
+        color: '#15803d'
+      }
+    }, fmtFC(row.inFC))) : /*#__PURE__*/react.createElement("span", {
+      style: {
+        color: '#94a3b8'
+      }
+    }, "\u2014")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, row.outUSD > 0 || row.outFC > 0 ? /*#__PURE__*/react.createElement(react.Fragment, null, row.outUSD > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        color: '#dc2626'
+      }
+    }, fmtUSD(row.outUSD)), row.outFC > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        fontSize: '11px',
+        color: '#dc2626'
+      }
+    }, fmtFC(row.outFC))) : /*#__PURE__*/react.createElement("span", {
+      style: {
+        color: '#94a3b8'
+      }
+    }, "\u2014")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, row.feeUSD > 0 || row.feeFC > 0 ? /*#__PURE__*/react.createElement(react.Fragment, null, row.feeUSD > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 600,
+        color: '#b45309'
+      }
+    }, fmtUSD(row.feeUSD)), row.feeFC > 0 && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 600,
+        fontSize: '11px',
+        color: '#b45309'
+      }
+    }, fmtFC(row.feeFC))) : /*#__PURE__*/react.createElement("span", {
+      style: {
+        color: '#94a3b8'
+      }
+    }, "\u2014")), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "right",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 800,
+        color: row.runningBalanceUSD < 0 ? '#dc2626' : '#0f172a'
+      }
+    }, fmtUSD(row.runningBalanceUSD)), (showFC || row.runningBalanceFC !== 0) && /*#__PURE__*/react.createElement("div", {
+      style: {
+        fontWeight: 700,
+        fontSize: '11px',
+        color: row.runningBalanceFC < 0 ? '#dc2626' : '#1e3a8a'
+      }
+    }, fmtFC(row.runningBalanceFC))));
+  }), !loading && entries.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    colSpan: 8,
+    align: "center",
+    sx: {
+      py: 5,
+      color: '#64748b'
+    }
+  }, "No transactions found for this account with the current filters.")), summary && entries.length > 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+    sx: {
+      bgcolor: '#f8fafc',
+      '& td': {
+        borderTop: '2px solid #1e3a8a',
+        fontWeight: 800,
+        py: 1
+      }
+    }
+  }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    colSpan: 4,
+    sx: {
+      color: '#0f172a'
+    }
+  }, "TOTALS (", summary.filteredMovements, " movement", summary.filteredMovements === 1 ? '' : 's', ")"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right",
+    sx: {
+      color: '#15803d',
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/react.createElement("div", null, fmtUSD(summary.totalInUSD)), showFC && /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: '11px'
+    }
+  }, fmtFC(summary.totalInFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right",
+    sx: {
+      color: '#dc2626',
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/react.createElement("div", null, fmtUSD(summary.totalOutUSD)), showFC && /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: '11px'
+    }
+  }, fmtFC(summary.totalOutFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right",
+    sx: {
+      color: '#b45309',
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/react.createElement("div", null, fmtUSD(summary.totalFeeUSD)), showFC && /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: '11px'
+    }
+  }, fmtFC(summary.totalFeeFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    align: "right",
+    sx: {
+      color: '#0f172a',
+      whiteSpace: 'nowrap'
+    }
+  }, /*#__PURE__*/react.createElement("div", null, fmtUSD(hasFilters ? summary.periodClosingUSD : summary.closingBalanceUSD)), showFC && /*#__PURE__*/react.createElement("div", {
+    style: {
+      fontSize: '11px',
+      color: '#1e3a8a'
+    }
+  }, fmtFC(hasFilters ? summary.periodClosingFC : summary.closingBalanceFC))))))), /*#__PURE__*/react.createElement(Divider/* default */.A, null), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b'
+    }
+  }, "Running Balance = Previous Balance + IN (+) \u2212 OUT (\u2212) \u2212 FEE \xB7 All-time movements: ", (_summary$totalMovemen = summary === null || summary === void 0 ? void 0 : summary.totalMovements) !== null && _summary$totalMovemen !== void 0 ? _summary$totalMovemen : 0), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: "outlined",
+    onClick: onClose,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700
+    }
+  }, "Close"))));
+}
+/* harmony default export */ const SettingsView_BankAccountStatementDrawer = (BankAccountStatementDrawer);
+;// ./src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js
+function BankAccountsManager_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function BankAccountsManager_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? BankAccountsManager_ownKeys(Object(t), !0).forEach(function (r) { BankAccountsManager_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : BankAccountsManager_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function BankAccountsManager_defineProperty(e, r, t) { return (r = BankAccountsManager_toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function BankAccountsManager_toPropertyKey(t) { var i = BankAccountsManager_toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function BankAccountsManager_toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+function BankAccountsManager_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function BankAccountsManager_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { BankAccountsManager_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { BankAccountsManager_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function BankAccountsManager_slicedToArray(r, e) { return BankAccountsManager_arrayWithHoles(r) || BankAccountsManager_iterableToArrayLimit(r, e) || BankAccountsManager_unsupportedIterableToArray(r, e) || BankAccountsManager_nonIterableRest(); }
+function BankAccountsManager_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function BankAccountsManager_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return BankAccountsManager_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? BankAccountsManager_arrayLikeToArray(r, a) : void 0; } }
+function BankAccountsManager_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function BankAccountsManager_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function BankAccountsManager_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
 
 
 
@@ -400,7 +2202,7 @@ var EMPTY_FORM = {
   isActive: true,
   notes: ''
 };
-function fmtUSD(val) {
+function BankAccountsManager_fmtUSD(val) {
   var n = Number(val) || 0;
   var abs = Math.abs(n).toLocaleString('en-US', {
     minimumFractionDigits: 2,
@@ -408,7 +2210,7 @@ function fmtUSD(val) {
   });
   return n < 0 ? "-$".concat(abs) : "$".concat(abs);
 }
-function fmtFC(val) {
+function BankAccountsManager_fmtFC(val) {
   var n = Number(val) || 0;
   var abs = Math.abs(n).toLocaleString('en-US', {
     minimumFractionDigits: 2,
@@ -445,62 +2247,75 @@ function BankAccountsManager(_ref) {
     _ref$canManage = _ref.canManage,
     canManage = _ref$canManage === void 0 ? true : _ref$canManage;
   var _useState = (0,react.useState)([]),
-    _useState2 = _slicedToArray(_useState, 2),
+    _useState2 = BankAccountsManager_slicedToArray(_useState, 2),
     accounts = _useState2[0],
     setAccounts = _useState2[1];
   var _useState3 = (0,react.useState)([]),
-    _useState4 = _slicedToArray(_useState3, 2),
+    _useState4 = BankAccountsManager_slicedToArray(_useState3, 2),
     transfers = _useState4[0],
     setTransfers = _useState4[1];
   var _useState5 = (0,react.useState)(true),
-    _useState6 = _slicedToArray(_useState5, 2),
+    _useState6 = BankAccountsManager_slicedToArray(_useState5, 2),
     showHistory = _useState6[0],
     setShowHistory = _useState6[1];
   var _useState7 = (0,react.useState)(false),
-    _useState8 = _slicedToArray(_useState7, 2),
+    _useState8 = BankAccountsManager_slicedToArray(_useState7, 2),
     loading = _useState8[0],
     setLoading = _useState8[1];
   var _useState9 = (0,react.useState)(false),
-    _useState0 = _slicedToArray(_useState9, 2),
+    _useState0 = BankAccountsManager_slicedToArray(_useState9, 2),
     syncing = _useState0[0],
     setSyncing = _useState0[1];
   var _useState1 = (0,react.useState)(false),
-    _useState10 = _slicedToArray(_useState1, 2),
+    _useState10 = BankAccountsManager_slicedToArray(_useState1, 2),
     modalOpen = _useState10[0],
     setModalOpen = _useState10[1];
   var _useState11 = (0,react.useState)(null),
-    _useState12 = _slicedToArray(_useState11, 2),
+    _useState12 = BankAccountsManager_slicedToArray(_useState11, 2),
     editingId = _useState12[0],
     setEditingId = _useState12[1];
   var _useState13 = (0,react.useState)(EMPTY_FORM),
-    _useState14 = _slicedToArray(_useState13, 2),
+    _useState14 = BankAccountsManager_slicedToArray(_useState13, 2),
     form = _useState14[0],
     setForm = _useState14[1];
   var _useState15 = (0,react.useState)(false),
-    _useState16 = _slicedToArray(_useState15, 2),
+    _useState16 = BankAccountsManager_slicedToArray(_useState15, 2),
     saving = _useState16[0],
     setSaving = _useState16[1];
 
+  // Per-Account Statement / Ledger Drawer State (Rule 258)
+  var _useState17 = (0,react.useState)(null),
+    _useState18 = BankAccountsManager_slicedToArray(_useState17, 2),
+    statementAccount = _useState18[0],
+    setStatementAccount = _useState18[1];
+  var handleOpenStatement = acct => {
+    if (!acct || !acct._id) return;
+    setStatementAccount(acct);
+  };
+  var handleCloseStatement = () => {
+    setStatementAccount(null);
+  };
+
   // + Deposit / Top-Up Modal State (Rule 176 & Rule 178)
-  var _useState17 = (0,react.useState)(false),
-    _useState18 = _slicedToArray(_useState17, 2),
-    depositOpen = _useState18[0],
-    setDepositOpen = _useState18[1];
   var _useState19 = (0,react.useState)(false),
-    _useState20 = _slicedToArray(_useState19, 2),
-    depositSaving = _useState20[0],
-    setDepositSaving = _useState20[1];
-  var _useState21 = (0,react.useState)(null),
-    _useState22 = _slicedToArray(_useState21, 2),
-    editingTransferId = _useState22[0],
-    setEditingTransferId = _useState22[1];
-  var _useState23 = (0,react.useState)(''),
-    _useState24 = _slicedToArray(_useState23, 2),
-    editingTransferNumber = _useState24[0],
-    setEditingTransferNumber = _useState24[1];
+    _useState20 = BankAccountsManager_slicedToArray(_useState19, 2),
+    depositOpen = _useState20[0],
+    setDepositOpen = _useState20[1];
+  var _useState21 = (0,react.useState)(false),
+    _useState22 = BankAccountsManager_slicedToArray(_useState21, 2),
+    depositSaving = _useState22[0],
+    setDepositSaving = _useState22[1];
+  var _useState23 = (0,react.useState)(null),
+    _useState24 = BankAccountsManager_slicedToArray(_useState23, 2),
+    editingTransferId = _useState24[0],
+    setEditingTransferId = _useState24[1];
+  var _useState25 = (0,react.useState)(''),
+    _useState26 = BankAccountsManager_slicedToArray(_useState25, 2),
+    editingTransferNumber = _useState26[0],
+    setEditingTransferNumber = _useState26[1];
   var amountUsdInputRef = (0,react.useRef)(null);
   var amountFcInputRef = (0,react.useRef)(null);
-  var _useState25 = (0,react.useState)({
+  var _useState27 = (0,react.useState)({
       toAccountId: '',
       fundingSource: 'EXTERNAL',
       date: new Date().toISOString().slice(0, 10),
@@ -509,10 +2324,10 @@ function BankAccountsManager(_ref) {
       applyDepositFee: true,
       description: ''
     }),
-    _useState26 = _slicedToArray(_useState25, 2),
-    depositForm = _useState26[0],
-    setDepositForm = _useState26[1];
-  var fetchAccounts = (0,react.useCallback)(/*#__PURE__*/_asyncToGenerator(function* () {
+    _useState28 = BankAccountsManager_slicedToArray(_useState27, 2),
+    depositForm = _useState28[0],
+    setDepositForm = _useState28[1];
+  var fetchAccounts = (0,react.useCallback)(/*#__PURE__*/BankAccountsManager_asyncToGenerator(function* () {
     setLoading(true);
     try {
       var _acctRes$data, _trRes$data;
@@ -521,7 +2336,7 @@ function BankAccountsManager(_ref) {
             data: []
           }
         }))]),
-        _yield$Promise$all2 = _slicedToArray(_yield$Promise$all, 2),
+        _yield$Promise$all2 = BankAccountsManager_slicedToArray(_yield$Promise$all, 2),
         acctRes = _yield$Promise$all2[0],
         trRes = _yield$Promise$all2[1];
       setAccounts(Array.isArray((_acctRes$data = acctRes.data) === null || _acctRes$data === void 0 ? void 0 : _acctRes$data.data) ? acctRes.data.data : []);
@@ -632,7 +2447,7 @@ function BankAccountsManager(_ref) {
   var depositNetUSD = Math.round((depositGrossUSD - depositFeeCalc.feeUSD) * 100) / 100;
   var depositNetFC = Math.round((depositGrossFC - depositFeeCalc.feeFC) * 100) / 100;
   var handleSaveDeposit = /*#__PURE__*/function () {
-    var _ref3 = _asyncToGenerator(function* (e) {
+    var _ref3 = BankAccountsManager_asyncToGenerator(function* (e) {
       e.preventDefault();
       if (!canManage) return;
       if (!depositForm.toAccountId) {
@@ -678,7 +2493,7 @@ function BankAccountsManager(_ref) {
     };
   }();
   var handleDeleteTransfer = /*#__PURE__*/function () {
-    var _ref4 = _asyncToGenerator(function* (tr) {
+    var _ref4 = BankAccountsManager_asyncToGenerator(function* (tr) {
       if (!canManage) return;
       if (!(yield (0,nonBlockingDialog/* confirmAction */.fN)("Delete ".concat(tr.transferNumber || 'deposit', " (").concat(tr.toAccountName, ")? This will reverse its balance impact and remove any linked BANK FEES expense.")))) {
         return;
@@ -704,7 +2519,7 @@ function BankAccountsManager(_ref) {
     };
   }();
   var handleSeedDefaults = /*#__PURE__*/function () {
-    var _ref5 = _asyncToGenerator(function* () {
+    var _ref5 = BankAccountsManager_asyncToGenerator(function* () {
       if (!canManage) return;
       try {
         var _res$data5;
@@ -724,7 +2539,7 @@ function BankAccountsManager(_ref) {
     };
   }();
   var handleSyncFromTodaysCash = /*#__PURE__*/function () {
-    var _ref6 = _asyncToGenerator(function* () {
+    var _ref6 = BankAccountsManager_asyncToGenerator(function* () {
       if (!canManage) return;
       if (!(yield (0,nonBlockingDialog/* confirmAction */.fN)("Sync Opening Balances from the most recent Today's Cash sheet? This sets each matched account's Opening Balance ($ / FC) and Effective Date once so future transactions auto-calculate cleanly."))) {
         return;
@@ -738,7 +2553,7 @@ function BankAccountsManager(_ref) {
         (0,apiCache/* invalidateCache */.gm)('/bank-accounts');
         setAccounts(Array.isArray((_res$data6 = res.data) === null || _res$data6 === void 0 ? void 0 : _res$data6.data) ? res.data.data : []);
         var syncedList = Array.isArray((_res$data7 = res.data) === null || _res$data7 === void 0 ? void 0 : _res$data7.synced) ? res.data.synced : [];
-        var summaryText = syncedList.map(s => "".concat(s.name, ": ").concat(fmtUSD(s.openingBalanceUSD))).join(', ');
+        var summaryText = syncedList.map(s => "".concat(s.name, ": ").concat(BankAccountsManager_fmtUSD(s.openingBalanceUSD))).join(', ');
         react_toastify_esm/* toast */.oR.success("".concat(((_res$data8 = res.data) === null || _res$data8 === void 0 ? void 0 : _res$data8.message) || 'Synced opening balances.').concat(summaryText ? " (".concat(summaryText, ")") : ''));
       } catch (err) {
         var _err$response4;
@@ -752,7 +2567,7 @@ function BankAccountsManager(_ref) {
     };
   }();
   var handleSave = /*#__PURE__*/function () {
-    var _ref7 = _asyncToGenerator(function* (e) {
+    var _ref7 = BankAccountsManager_asyncToGenerator(function* (e) {
       e.preventDefault();
       if (!canManage) return;
       if (!String(form.name || '').trim()) {
@@ -761,7 +2576,7 @@ function BankAccountsManager(_ref) {
       }
       setSaving(true);
       try {
-        var payload = _objectSpread(_objectSpread({}, form), {}, {
+        var payload = BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
           name: String(form.name).trim().toUpperCase(),
           depositFeeFlatUSD: Math.max(0, Number(form.depositFeeFlatUSD) || 0),
           depositFeeFlatFC: Math.max(0, Number(form.depositFeeFlatFC) || 0),
@@ -796,7 +2611,7 @@ function BankAccountsManager(_ref) {
     };
   }();
   var handleDelete = /*#__PURE__*/function () {
-    var _ref8 = _asyncToGenerator(function* (acct) {
+    var _ref8 = BankAccountsManager_asyncToGenerator(function* (acct) {
       if (!canManage) return;
       if (!(yield (0,nonBlockingDialog/* confirmAction */.fN)("Delete bank account \"".concat(acct.name, "\"? (Blocked if historical transactions exist.)")))) {
         return;
@@ -975,7 +2790,7 @@ function BankAccountsManager(_ref) {
     sx: {
       fontWeight: 700
     }
-  }, "Status"), canManage && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+  }, "Status"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
     sx: {
       fontWeight: 700
     },
@@ -987,11 +2802,20 @@ function BankAccountsManager(_ref) {
       key: acct._id,
       hover: true
     }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      onClick: () => handleOpenStatement(acct),
       sx: {
         fontWeight: 700,
-        color: '#0f172a'
+        color: '#1e3a8a',
+        cursor: 'pointer',
+        '&:hover': {
+          textDecoration: 'underline',
+          color: '#1d4ed8'
+        }
       }
-    }, acct.name), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, acct.accountType || 'Bank'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Click to view Account Statement / Ledger",
+      placement: "top-start"
+    }, /*#__PURE__*/react.createElement("span", null, acct.name))), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, acct.accountType || 'Bank'), /*#__PURE__*/react.createElement(TableCell/* default */.A, null, /*#__PURE__*/react.createElement(Chip/* default */.A, {
       size: "small",
       label: (0,bankFeeClientUtils/* formatSupportedCurrenciesLabel */.vA)(acct.supportedCurrencies),
       sx: {
@@ -1010,31 +2834,44 @@ function BankAccountsManager(_ref) {
       style: {
         fontWeight: 700
       }
-    }, fmtUSD(acct.openingBalanceUSD || 0)), (Number(acct.openingBalanceFC) || 0) !== 0 && /*#__PURE__*/react.createElement("div", {
+    }, BankAccountsManager_fmtUSD(acct.openingBalanceUSD || 0)), (Number(acct.openingBalanceFC) || 0) !== 0 && /*#__PURE__*/react.createElement("div", {
       style: {
         fontSize: '11px',
         color: '#64748b'
       }
-    }, fmtFC(acct.openingBalanceFC)), acct.openingBalanceDate && /*#__PURE__*/react.createElement("div", {
+    }, BankAccountsManager_fmtFC(acct.openingBalanceFC)), acct.openingBalanceDate && /*#__PURE__*/react.createElement("div", {
       style: {
         fontSize: '10px',
         color: '#94a3b8'
       }
     }, "as of ", toInputDate(acct.openingBalanceDate))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      align: "right"
-    }, /*#__PURE__*/react.createElement("div", {
+      align: "right",
+      onClick: () => handleOpenStatement(acct),
+      sx: {
+        cursor: 'pointer',
+        '&:hover': {
+          bgcolor: '#f0fdf4'
+        }
+      }
+    }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "Click to view Account Statement / Ledger",
+      placement: "top-end"
+    }, /*#__PURE__*/react.createElement("div", null, /*#__PURE__*/react.createElement("div", {
       style: {
         fontWeight: 800,
         fontSize: '13px',
-        color: liveUSD < 0 ? '#dc2626' : '#15803d'
+        color: liveUSD < 0 ? '#dc2626' : '#15803d',
+        textDecoration: 'underline',
+        textDecorationStyle: 'dotted',
+        textUnderlineOffset: '3px'
       }
-    }, fmtUSD(liveUSD)), (liveFC !== 0 || acct.supportedCurrencies === 'FC' || acct.supportedCurrencies === 'BOTH') && /*#__PURE__*/react.createElement("div", {
+    }, BankAccountsManager_fmtUSD(liveUSD)), (liveFC !== 0 || acct.supportedCurrencies === 'FC' || acct.supportedCurrencies === 'BOTH') && /*#__PURE__*/react.createElement("div", {
       style: {
         fontWeight: 700,
         fontSize: '11.5px',
         color: liveFC < 0 ? '#dc2626' : '#1e3a8a'
       }
-    }, fmtFC(liveFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    }, BankAccountsManager_fmtFC(liveFC))))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
       sx: {
         fontWeight: 600,
         color: '#0369a1'
@@ -1053,9 +2890,22 @@ function BankAccountsManager(_ref) {
         bgcolor: acct.isActive ? '#dcfce7' : '#f1f5f9',
         color: acct.isActive ? '#166534' : '#64748b'
       }
-    })), canManage && /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-      align: "center"
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "center",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
     }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: "View Statement / Ledger"
+    }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+      size: "small",
+      onClick: () => handleOpenStatement(acct)
+    }, /*#__PURE__*/react.createElement(ReceiptLong/* default */.A, {
+      fontSize: "small",
+      sx: {
+        color: '#0369a1'
+      }
+    }))), canManage && /*#__PURE__*/react.createElement(react.Fragment, null, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
       title: "Edit Account, Opening Balance & Fee Rules"
     }, /*#__PURE__*/react.createElement(IconButton/* default */.A, {
       size: "small",
@@ -1075,9 +2925,9 @@ function BankAccountsManager(_ref) {
       sx: {
         color: '#dc2626'
       }
-    })))));
+    }))))));
   }), !loading && accounts.length === 0 && /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
-    colSpan: canManage ? 9 : 8,
+    colSpan: 9,
     align: "center",
     sx: {
       py: 3,
@@ -1250,14 +3100,14 @@ function BankAccountsManager(_ref) {
         fontSize: '11.5px',
         whiteSpace: 'nowrap'
       }
-    }, hasUSD && /*#__PURE__*/react.createElement("div", null, fmtUSD(tr.amountUSD)), hasFC && /*#__PURE__*/react.createElement("div", null, fmtFC(tr.amountFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    }, hasUSD && /*#__PURE__*/react.createElement("div", null, BankAccountsManager_fmtUSD(tr.amountUSD)), hasFC && /*#__PURE__*/react.createElement("div", null, BankAccountsManager_fmtFC(tr.amountFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
       align: "right",
       sx: {
         fontSize: '11.5px',
         color: '#b45309',
         whiteSpace: 'nowrap'
       }
-    }, (Number(tr.feeUSD) || 0) > 0 || (Number(tr.feeFC) || 0) > 0 ? /*#__PURE__*/react.createElement(react.Fragment, null, (Number(tr.feeUSD) || 0) > 0 && /*#__PURE__*/react.createElement("div", null, "-", fmtUSD(tr.feeUSD)), (Number(tr.feeFC) || 0) > 0 && /*#__PURE__*/react.createElement("div", null, "-", fmtFC(tr.feeFC))) : /*#__PURE__*/react.createElement("span", {
+    }, (Number(tr.feeUSD) || 0) > 0 || (Number(tr.feeFC) || 0) > 0 ? /*#__PURE__*/react.createElement(react.Fragment, null, (Number(tr.feeUSD) || 0) > 0 && /*#__PURE__*/react.createElement("div", null, "-", BankAccountsManager_fmtUSD(tr.feeUSD)), (Number(tr.feeFC) || 0) > 0 && /*#__PURE__*/react.createElement("div", null, "-", BankAccountsManager_fmtFC(tr.feeFC))) : /*#__PURE__*/react.createElement("span", {
       style: {
         color: '#94a3b8'
       }
@@ -1269,7 +3119,7 @@ function BankAccountsManager(_ref) {
         color: '#15803d',
         whiteSpace: 'nowrap'
       }
-    }, hasUSD && /*#__PURE__*/react.createElement("div", null, "+", fmtUSD(tr.netAmountUSD)), hasFC && /*#__PURE__*/react.createElement("div", null, "+", fmtFC(tr.netAmountFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    }, hasUSD && /*#__PURE__*/react.createElement("div", null, "+", BankAccountsManager_fmtUSD(tr.netAmountUSD)), hasFC && /*#__PURE__*/react.createElement("div", null, "+", BankAccountsManager_fmtFC(tr.netAmountFC))), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
       sx: {
         fontSize: '11.5px',
         maxWidth: 200,
@@ -1376,7 +3226,7 @@ function BankAccountsManager(_ref) {
       var nextId = e.target.value;
       var nextAcct = accounts.find(a => String(a._id) === String(nextId));
       var hasFee = nextAcct && String(nextAcct.depositFeeType || 'NONE').toUpperCase() !== 'NONE';
-      setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+      setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
         toAccountId: nextId,
         applyDepositFee: Boolean(hasFee)
       }));
@@ -1395,7 +3245,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Funding Source"), /*#__PURE__*/react.createElement(Select/* default */.A, {
     label: "Funding Source",
     value: depositForm.fundingSource,
-    onChange: e => setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+    onChange: e => setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
       fundingSource: e.target.value
     }))
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
@@ -1416,7 +3266,7 @@ function BankAccountsManager(_ref) {
       shrink: true
     },
     value: depositForm.date,
-    onChange: e => setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+    onChange: e => setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
       date: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1436,7 +3286,7 @@ function BankAccountsManager(_ref) {
     label: "Amount ($)",
     disabled: (selectedDepositAcct === null || selectedDepositAcct === void 0 ? void 0 : selectedDepositAcct.supportedCurrencies) === 'FC',
     value: depositForm.amountUSD,
-    onChange: e => setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+    onChange: e => setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
       amountUSD: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1456,7 +3306,7 @@ function BankAccountsManager(_ref) {
     label: "Amount (FC)",
     disabled: (selectedDepositAcct === null || selectedDepositAcct === void 0 ? void 0 : selectedDepositAcct.supportedCurrencies) === 'USD',
     value: depositForm.amountFC,
-    onChange: e => setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+    onChange: e => setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
       amountFC: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1478,7 +3328,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
     control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
       checked: Boolean(depositForm.applyDepositFee),
-      onChange: e => setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+      onChange: e => setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
         applyDepositFee: e.target.checked
       })),
       color: "primary"
@@ -1504,7 +3354,7 @@ function BankAccountsManager(_ref) {
     label: "Reference / Description",
     placeholder: "e.g. Owner capital top-up, cash deposit slip #...",
     value: depositForm.description,
-    onChange: e => setDepositForm(_objectSpread(_objectSpread({}, depositForm), {}, {
+    onChange: e => setDepositForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, depositForm), {}, {
       description: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1519,7 +3369,7 @@ function BankAccountsManager(_ref) {
     style: {
       fontWeight: 700
     }
-  }, selectedDepositAcct ? "".concat(selectedDepositAcct.name, " Live Balance Impact:") : 'Deposit Preview:', ' ', depositGrossUSD > 0 && /*#__PURE__*/react.createElement("span", null, "Gross ", fmtUSD(depositGrossUSD), " \u2212 Fee ", fmtUSD(depositFeeCalc.feeUSD), " =", ' ', /*#__PURE__*/react.createElement("strong", null, "+", fmtUSD(depositNetUSD))), depositGrossUSD > 0 && depositGrossFC > 0 && ' | ', depositGrossFC > 0 && /*#__PURE__*/react.createElement("span", null, "Gross ", fmtFC(depositGrossFC), " \u2212 Fee ", fmtFC(depositFeeCalc.feeFC), " =", ' ', /*#__PURE__*/react.createElement("strong", null, "+", fmtFC(depositNetFC))), depositGrossUSD === 0 && depositGrossFC === 0 && 'Enter an amount ($ or FC) to preview'), /*#__PURE__*/react.createElement("div", {
+  }, selectedDepositAcct ? "".concat(selectedDepositAcct.name, " Live Balance Impact:") : 'Deposit Preview:', ' ', depositGrossUSD > 0 && /*#__PURE__*/react.createElement("span", null, "Gross ", BankAccountsManager_fmtUSD(depositGrossUSD), " \u2212 Fee ", BankAccountsManager_fmtUSD(depositFeeCalc.feeUSD), " =", ' ', /*#__PURE__*/react.createElement("strong", null, "+", BankAccountsManager_fmtUSD(depositNetUSD))), depositGrossUSD > 0 && depositGrossFC > 0 && ' | ', depositGrossFC > 0 && /*#__PURE__*/react.createElement("span", null, "Gross ", BankAccountsManager_fmtFC(depositGrossFC), " \u2212 Fee ", BankAccountsManager_fmtFC(depositFeeCalc.feeFC), " =", ' ', /*#__PURE__*/react.createElement("strong", null, "+", BankAccountsManager_fmtFC(depositNetFC))), depositGrossUSD === 0 && depositGrossFC === 0 && 'Enter an amount ($ or FC) to preview'), /*#__PURE__*/react.createElement("div", {
     style: {
       fontSize: '12px',
       marginTop: '2px'
@@ -1594,7 +3444,7 @@ function BankAccountsManager(_ref) {
     label: "Account Name",
     placeholder: "e.g. SOFI, TMB, WHISH, RAWBANK",
     value: form.name,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       name: e.target.value.toUpperCase()
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1607,7 +3457,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Account Type"), /*#__PURE__*/react.createElement(Select/* default */.A, {
     label: "Account Type",
     value: form.accountType,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       accountType: e.target.value
     }))
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
@@ -1626,7 +3476,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Supported Currencies"), /*#__PURE__*/react.createElement(Select/* default */.A, {
     label: "Supported Currencies",
     value: form.supportedCurrencies,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       supportedCurrencies: e.target.value
     }))
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
@@ -1659,7 +3509,7 @@ function BankAccountsManager(_ref) {
     },
     label: "Opening Balance ($)",
     value: form.openingBalanceUSD,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       openingBalanceUSD: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1675,7 +3525,7 @@ function BankAccountsManager(_ref) {
     },
     label: "Opening Balance (FC)",
     value: form.openingBalanceFC,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       openingBalanceFC: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1692,7 +3542,7 @@ function BankAccountsManager(_ref) {
     },
     helperText: "Leave blank to roll all history, or set date of opening balance",
     value: form.openingBalanceDate,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       openingBalanceDate: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1716,7 +3566,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Deposit Fee Type"), /*#__PURE__*/react.createElement(Select/* default */.A, {
     label: "Deposit Fee Type",
     value: form.depositFeeType,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       depositFeeType: e.target.value
     }))
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
@@ -1742,7 +3592,7 @@ function BankAccountsManager(_ref) {
     label: "Flat Fee ($)",
     disabled: form.depositFeeType === 'NONE' || form.depositFeeType === 'PERCENT',
     value: form.depositFeeFlatUSD,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       depositFeeFlatUSD: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1760,7 +3610,7 @@ function BankAccountsManager(_ref) {
     label: "Flat Fee (FC)",
     disabled: form.depositFeeType === 'NONE' || form.depositFeeType === 'PERCENT',
     value: form.depositFeeFlatFC,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       depositFeeFlatFC: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1778,7 +3628,7 @@ function BankAccountsManager(_ref) {
     label: "Fee (%)",
     disabled: form.depositFeeType === 'NONE' || form.depositFeeType === 'FLAT',
     value: form.depositFeePercent,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       depositFeePercent: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1802,7 +3652,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(InputLabel/* default */.A, null, "Withdrawal Fee Type"), /*#__PURE__*/react.createElement(Select/* default */.A, {
     label: "Withdrawal Fee Type",
     value: form.withdrawalFeeType,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       withdrawalFeeType: e.target.value
     }))
   }, /*#__PURE__*/react.createElement(MenuItem/* default */.A, {
@@ -1828,7 +3678,7 @@ function BankAccountsManager(_ref) {
     label: "Flat Fee ($)",
     disabled: form.withdrawalFeeType === 'NONE' || form.withdrawalFeeType === 'PERCENT',
     value: form.withdrawalFeeFlatUSD,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       withdrawalFeeFlatUSD: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1846,7 +3696,7 @@ function BankAccountsManager(_ref) {
     label: "Flat Fee (FC)",
     disabled: form.withdrawalFeeType === 'NONE' || form.withdrawalFeeType === 'PERCENT',
     value: form.withdrawalFeeFlatFC,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       withdrawalFeeFlatFC: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1864,7 +3714,7 @@ function BankAccountsManager(_ref) {
     label: "Fee (%)",
     disabled: form.withdrawalFeeType === 'NONE' || form.withdrawalFeeType === 'FLAT',
     value: form.withdrawalFeePercent,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       withdrawalFeePercent: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1884,7 +3734,7 @@ function BankAccountsManager(_ref) {
     size: "small",
     label: "Notes",
     value: form.notes,
-    onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+    onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
       notes: e.target.value
     }))
   })), /*#__PURE__*/react.createElement(Grid/* default */.Ay, {
@@ -1898,7 +3748,7 @@ function BankAccountsManager(_ref) {
   }, /*#__PURE__*/react.createElement(FormControlLabel/* default */.A, {
     control: /*#__PURE__*/react.createElement(Switch/* default */.A, {
       checked: Boolean(form.isActive),
-      onChange: e => setForm(_objectSpread(_objectSpread({}, form), {}, {
+      onChange: e => setForm(BankAccountsManager_objectSpread(BankAccountsManager_objectSpread({}, form), {}, {
         isActive: e.target.checked
       })),
       color: "success"
@@ -1930,7 +3780,11 @@ function BankAccountsManager(_ref) {
       fontWeight: 700,
       px: 3
     }
-  }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Account')))))));
+  }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Account')))))), /*#__PURE__*/react.createElement(SettingsView_BankAccountStatementDrawer, {
+    open: Boolean(statementAccount),
+    account: statementAccount,
+    onClose: handleCloseStatement
+  }));
 }
 /* harmony default export */ const SettingsView_BankAccountsManager = (BankAccountsManager);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/PointOfSale.js
@@ -2482,8 +4336,6 @@ function PosTerminalsManager(_ref) {
   }, saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Terminal')))))));
 }
 /* harmony default export */ const SettingsView_PosTerminalsManager = (PosTerminalsManager);
-// EXTERNAL MODULE: ./node_modules/@mui/material/CircularProgress/CircularProgress.js + 1 modules
-var CircularProgress = __webpack_require__(73357);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/Save.js
 var Save = __webpack_require__(98984);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/CurrencyExchange.js
@@ -4163,6 +6015,208 @@ function formatSupportedCurrenciesLabel(code) {
   if (code === 'USD') return 'USD Only';
   if (code === 'FC') return 'FC Only';
   return 'USD & FC';
+}
+
+/***/ },
+
+/***/ 11005
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   CP: () => (/* binding */ extractDataGridFilterParams),
+/* harmony export */   I0: () => (/* binding */ buildFilterQueryString),
+/* harmony export */   V9: () => (/* binding */ printAttachmentViaIframe)
+/* harmony export */ });
+/* unused harmony export printHtmlViaIframe */
+/**
+ * Shared DataGrid Server-Filter & Null-Safe Electron Iframe Print Utilities (Rule 256)
+ */
+
+/**
+ * Extracts normalized search & column filter parameters from a MUI DataGrid FilterModel.
+ * Handles both `quickFilterValues` (SEARCH... bar) and `items` (FILTERS panel).
+ */
+function extractDataGridFilterParams(filterModel) {
+  var quickValues = Array.isArray(filterModel === null || filterModel === void 0 ? void 0 : filterModel.quickFilterValues) ? filterModel.quickFilterValues : [];
+  var searchTerm = quickValues.join(' ').trim();
+  var items = Array.isArray(filterModel === null || filterModel === void 0 ? void 0 : filterModel.items) ? filterModel.items : [];
+  var activeItem = items.find(it => {
+    if (!it || !it.field) return false;
+    var op = String(it.operator || 'contains').toLowerCase();
+    if (op === 'isempty' || op === 'isnotempty') return true;
+    if (Array.isArray(it.value)) {
+      return it.value.some(v => v !== undefined && v !== null && String(v).trim() !== '');
+    }
+    return it.value !== undefined && it.value !== null && String(it.value).trim() !== '';
+  });
+  var normalizedVal = !activeItem ? '' : Array.isArray(activeItem.value) ? activeItem.value.map(v => String(v !== null && v !== void 0 ? v : '').trim()).filter(Boolean).join(',') : activeItem.value !== undefined && activeItem.value !== null ? String(activeItem.value).trim() : '';
+  return {
+    searchTerm,
+    filterField: activeItem ? String(activeItem.field).trim() : '',
+    filterOperator: activeItem ? String(activeItem.operator || 'contains').trim() : 'contains',
+    filterValue: normalizedVal
+  };
+}
+
+/**
+ * Appends `filterField`, `filterOperator`, and `filterValue` query params when active.
+ */
+function buildFilterQueryString() {
+  var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+    _ref$filterField = _ref.filterField,
+    filterField = _ref$filterField === void 0 ? '' : _ref$filterField,
+    _ref$filterOperator = _ref.filterOperator,
+    filterOperator = _ref$filterOperator === void 0 ? 'contains' : _ref$filterOperator,
+    _ref$filterValue = _ref.filterValue,
+    filterValue = _ref$filterValue === void 0 ? '' : _ref$filterValue;
+  var field = String(filterField || '').trim();
+  var op = String(filterOperator || 'contains').trim();
+  var val = String(filterValue || '').trim();
+  if (!field) return '';
+  var opLower = op.toLowerCase();
+  if (opLower !== 'isempty' && opLower !== 'isnotempty' && !val) return '';
+  return "&filterField=".concat(encodeURIComponent(field), "&filterOperator=").concat(encodeURIComponent(op), "&filterValue=").concat(encodeURIComponent(val));
+}
+
+/**
+ * Null-safe hidden iframe HTML print helper (works cleanly in Electron Desktop & Web
+ * without calling window.open(), which returns null in Electron).
+ */
+function printHtmlViaIframe() {
+  var _ref2 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+    html = _ref2.html,
+    _ref2$title = _ref2.title,
+    title = _ref2$title === void 0 ? 'Document' : _ref2$title,
+    onError = _ref2.onError;
+  try {
+    var iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.style.visibility = 'hidden';
+    document.body.appendChild(iframe);
+    var frameWin = iframe.contentWindow;
+    var frameDoc = (frameWin === null || frameWin === void 0 ? void 0 : frameWin.document) || iframe.contentDocument;
+    if (!frameDoc || !frameWin) {
+      if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+      window.print();
+      return;
+    }
+    frameDoc.open();
+    frameDoc.write(html || "<!DOCTYPE html><html><head><title>".concat(title, "</title></head><body></body></html>"));
+    frameDoc.close();
+    setTimeout(() => {
+      try {
+        frameWin.focus();
+        frameWin.print();
+      } catch (err) {
+        console.error('Iframe print error:', err);
+        if (typeof onError === 'function') onError(err);
+      } finally {
+        setTimeout(() => {
+          if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        }, 1500);
+      }
+    }, 250);
+  } catch (err) {
+    console.error('Iframe print setup error:', err);
+    if (typeof onError === 'function') onError(err);
+  }
+}
+
+/**
+ * Null-safe hidden iframe attachment print helper for PDFs and images (Electron Desktop & Web).
+ */
+function printAttachmentViaIframe() {
+  var _ref3 = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+    fileUrl = _ref3.fileUrl,
+    _ref3$fileName = _ref3.fileName,
+    fileName = _ref3$fileName === void 0 ? 'Attachment' : _ref3$fileName,
+    _ref3$isPdf = _ref3.isPdf,
+    isPdf = _ref3$isPdf === void 0 ? false : _ref3$isPdf,
+    _ref3$isImage = _ref3.isImage,
+    isImage = _ref3$isImage === void 0 ? false : _ref3$isImage,
+    onError = _ref3.onError,
+    onCleanup = _ref3.onCleanup;
+  if (!fileUrl) return;
+  try {
+    var iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.style.visibility = 'hidden';
+    document.body.appendChild(iframe);
+    var cleanup = () => {
+      setTimeout(() => {
+        if (iframe.parentNode) iframe.parentNode.removeChild(iframe);
+        if (typeof onCleanup === 'function') onCleanup();
+      }, 2000);
+    };
+    if (isPdf) {
+      iframe.onload = () => {
+        try {
+          var _iframe$contentWindow, _iframe$contentWindow2;
+          (_iframe$contentWindow = iframe.contentWindow) === null || _iframe$contentWindow === void 0 || _iframe$contentWindow.focus();
+          (_iframe$contentWindow2 = iframe.contentWindow) === null || _iframe$contentWindow2 === void 0 || _iframe$contentWindow2.print();
+        } catch (err) {
+          console.error('PDF iframe print error:', err);
+          if (typeof onError === 'function') onError(err);
+        } finally {
+          cleanup();
+        }
+      };
+      iframe.src = fileUrl;
+      return;
+    }
+    var frameWin = iframe.contentWindow;
+    var frameDoc = (frameWin === null || frameWin === void 0 ? void 0 : frameWin.document) || iframe.contentDocument;
+    if (!frameDoc || !frameWin) {
+      cleanup();
+      return;
+    }
+    var safeTitle = String(fileName || 'Attachment').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    frameDoc.open();
+    frameDoc.write("<!DOCTYPE html><html><head><title>".concat(safeTitle, "</title><style>@page{size:auto;margin:10mm;}body{margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#fff;}img{max-width:100%;max-height:100vh;object-fit:contain;}</style></head><body></body></html>"));
+    frameDoc.close();
+    if (isImage) {
+      var img = frameDoc.createElement('img');
+      img.src = fileUrl;
+      img.onload = () => {
+        try {
+          frameWin.focus();
+          frameWin.print();
+        } catch (err) {
+          if (typeof onError === 'function') onError(err);
+        } finally {
+          cleanup();
+        }
+      };
+      img.onerror = () => cleanup();
+      frameDoc.body.appendChild(img);
+    } else {
+      iframe.src = fileUrl;
+      iframe.onload = () => {
+        try {
+          frameWin.focus();
+          frameWin.print();
+        } catch (err) {
+          if (typeof onError === 'function') onError(err);
+        } finally {
+          cleanup();
+        }
+      };
+    }
+  } catch (err) {
+    console.error('Attachment print error:', err);
+    if (typeof onError === 'function') onError(err);
+  }
 }
 
 /***/ },

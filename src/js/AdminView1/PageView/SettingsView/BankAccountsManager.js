@@ -40,6 +40,7 @@ import {
   History as HistoryIcon,
   ExpandMore as ExpandMoreIcon,
   ExpandLess as ExpandLessIcon,
+  ReceiptLong as StatementIcon,
 } from '@mui/icons-material';
 import axios from 'axios';
 import { toast } from 'react-toastify';
@@ -51,6 +52,7 @@ import {
   formatSupportedCurrenciesLabel,
 } from '../../../utils/bankFeeClientUtils';
 import { confirmAction } from '../../../utils/nonBlockingDialog';
+import BankAccountStatementDrawer from './BankAccountStatementDrawer';
 
 const EMPTY_FORM = {
   name: '',
@@ -115,6 +117,16 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
   const [editingId, setEditingId] = useState(null);
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
+
+  // Per-Account Statement / Ledger Drawer State (Rule 258)
+  const [statementAccount, setStatementAccount] = useState(null);
+  const handleOpenStatement = (acct) => {
+    if (!acct || !acct._id) return;
+    setStatementAccount(acct);
+  };
+  const handleCloseStatement = () => {
+    setStatementAccount(null);
+  };
 
   // + Deposit / Top-Up Modal State (Rule 176 & Rule 178)
   const [depositOpen, setDepositOpen] = useState(false);
@@ -540,11 +552,9 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
               <TableCell sx={{ fontWeight: 700 }}>Deposit Fee (In)</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Withdrawal Fee (Out)</TableCell>
               <TableCell sx={{ fontWeight: 700 }}>Status</TableCell>
-              {canManage && (
-                <TableCell sx={{ fontWeight: 700 }} align="center">
-                  Actions
-                </TableCell>
-              )}
+              <TableCell sx={{ fontWeight: 700 }} align="center">
+                Actions
+              </TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -553,7 +563,19 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
               const liveFC = acct.liveBalanceFC !== undefined ? acct.liveBalanceFC : (acct.openingBalanceFC || 0);
               return (
                 <TableRow key={acct._id} hover>
-                  <TableCell sx={{ fontWeight: 700, color: '#0f172a' }}>{acct.name}</TableCell>
+                  <TableCell
+                    onClick={() => handleOpenStatement(acct)}
+                    sx={{
+                      fontWeight: 700,
+                      color: '#1e3a8a',
+                      cursor: 'pointer',
+                      '&:hover': { textDecoration: 'underline', color: '#1d4ed8' },
+                    }}
+                  >
+                    <Tooltip title="Click to view Account Statement / Ledger" placement="top-start">
+                      <span>{acct.name}</span>
+                    </Tooltip>
+                  </TableCell>
                   <TableCell>{acct.accountType || 'Bank'}</TableCell>
                   <TableCell>
                     <Chip
@@ -573,27 +595,41 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
                       </div>
                     )}
                   </TableCell>
-                  <TableCell align="right">
-                    <div
-                      style={{
-                        fontWeight: 800,
-                        fontSize: '13px',
-                        color: liveUSD < 0 ? '#dc2626' : '#15803d',
-                      }}
-                    >
-                      {fmtUSD(liveUSD)}
-                    </div>
-                    {(liveFC !== 0 || acct.supportedCurrencies === 'FC' || acct.supportedCurrencies === 'BOTH') && (
-                      <div
-                        style={{
-                          fontWeight: 700,
-                          fontSize: '11.5px',
-                          color: liveFC < 0 ? '#dc2626' : '#1e3a8a',
-                        }}
-                      >
-                        {fmtFC(liveFC)}
+                  <TableCell
+                    align="right"
+                    onClick={() => handleOpenStatement(acct)}
+                    sx={{
+                      cursor: 'pointer',
+                      '&:hover': { bgcolor: '#f0fdf4' },
+                    }}
+                  >
+                    <Tooltip title="Click to view Account Statement / Ledger" placement="top-end">
+                      <div>
+                        <div
+                          style={{
+                            fontWeight: 800,
+                            fontSize: '13px',
+                            color: liveUSD < 0 ? '#dc2626' : '#15803d',
+                            textDecoration: 'underline',
+                            textDecorationStyle: 'dotted',
+                            textUnderlineOffset: '3px',
+                          }}
+                        >
+                          {fmtUSD(liveUSD)}
+                        </div>
+                        {(liveFC !== 0 || acct.supportedCurrencies === 'FC' || acct.supportedCurrencies === 'BOTH') && (
+                          <div
+                            style={{
+                              fontWeight: 700,
+                              fontSize: '11.5px',
+                              color: liveFC < 0 ? '#dc2626' : '#1e3a8a',
+                            }}
+                          >
+                            {fmtFC(liveFC)}
+                          </div>
+                        )}
                       </div>
-                    )}
+                    </Tooltip>
                   </TableCell>
                   <TableCell sx={{ fontWeight: 600, color: '#0369a1' }}>
                     {formatFeeRuleLabel(acct, 'deposit')}
@@ -613,26 +649,33 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
                       }}
                     />
                   </TableCell>
-                  {canManage && (
-                    <TableCell align="center">
-                      <Tooltip title="Edit Account, Opening Balance & Fee Rules">
-                        <IconButton size="small" onClick={() => handleOpenEdit(acct)}>
-                          <EditIcon fontSize="small" sx={{ color: '#1e3a8a' }} />
-                        </IconButton>
-                      </Tooltip>
-                      <Tooltip title="Delete Account (blocked if used in history)">
-                        <IconButton size="small" onClick={() => handleDelete(acct)}>
-                          <DeleteIcon fontSize="small" sx={{ color: '#dc2626' }} />
-                        </IconButton>
-                      </Tooltip>
-                    </TableCell>
-                  )}
+                  <TableCell align="center" sx={{ whiteSpace: 'nowrap' }}>
+                    <Tooltip title="View Statement / Ledger">
+                      <IconButton size="small" onClick={() => handleOpenStatement(acct)}>
+                        <StatementIcon fontSize="small" sx={{ color: '#0369a1' }} />
+                      </IconButton>
+                    </Tooltip>
+                    {canManage && (
+                      <>
+                        <Tooltip title="Edit Account, Opening Balance & Fee Rules">
+                          <IconButton size="small" onClick={() => handleOpenEdit(acct)}>
+                            <EditIcon fontSize="small" sx={{ color: '#1e3a8a' }} />
+                          </IconButton>
+                        </Tooltip>
+                        <Tooltip title="Delete Account (blocked if used in history)">
+                          <IconButton size="small" onClick={() => handleDelete(acct)}>
+                            <DeleteIcon fontSize="small" sx={{ color: '#dc2626' }} />
+                          </IconButton>
+                        </Tooltip>
+                      </>
+                    )}
+                  </TableCell>
                 </TableRow>
               );
             })}
             {!loading && accounts.length === 0 && (
               <TableRow>
-                <TableCell colSpan={canManage ? 9 : 8} align="center" sx={{ py: 3, color: '#64748b' }}>
+                <TableCell colSpan={9} align="center" sx={{ py: 3, color: '#64748b' }}>
                   No bank or mobile-money accounts configured yet. Click &quot;Initialize SOFI / TMB / WHISH / RAWBANK&quot; or &quot;Add Account&quot;.
                 </TableCell>
               </TableRow>
@@ -1263,6 +1306,13 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
           </form>
         </Box>
       </Modal>
+
+      {/* Per-Account Bank & Mobile Money Statement / Running-Balance Ledger Drawer (Rule 258) */}
+      <BankAccountStatementDrawer
+        open={Boolean(statementAccount)}
+        account={statementAccount}
+        onClose={handleCloseStatement}
+      />
     </Box>
   );
 }
