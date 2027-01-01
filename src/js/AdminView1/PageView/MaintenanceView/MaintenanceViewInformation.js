@@ -1180,6 +1180,27 @@ const RowMaintenanceExpenses = ({ maintenanceExpenses, totalMaintenanceExpenses 
                                        {(() => {
                                          const isConverted = (row.status === 'Close' && (row.Converted === true || row.Converted === 'true')) || row.status === 'Converted' || (row.Converted === true || row.Converted === 'true');
                                          const displayStatus = isConverted ? 'Converted' : row.status;
+                                         if (!isConverted && String(displayStatus || '').trim().toLowerCase() === 'pending verification') {
+                                           const agentRaw = String(row.closureRequestedByAgentId || 'beirut-ops').trim();
+                                           const agentLabel = `${agentRaw.split(/[-_\s]+/)[0].toUpperCase()} (AI Agent)`;
+                                           const photoCount = Array.isArray(row.fieldEvidence) ? row.fieldEvidence.length : 0;
+                                           return (
+                                             <Tooltip title={`Requested by ${agentLabel} · ${photoCount} field photo(s) attached — awaiting supervisor/office close sign-off`}>
+                                               <span style={{
+                                                 display: 'inline-block',
+                                                 padding: '3px 10px',
+                                                 borderRadius: '12px',
+                                                 background: '#fef3c7',
+                                                 color: '#1e3a8a',
+                                                 border: '1px solid #f59e0b',
+                                                 fontWeight: 800,
+                                                 fontSize: '12px',
+                                               }}>
+                                                 Pending Verification ({photoCount} photo{photoCount === 1 ? '' : 's'})
+                                               </span>
+                                             </Tooltip>
+                                           );
+                                         }
                                          const statusColor = isConverted
                                            ? "#00838f"
                                            : row.status === "Open"

@@ -439,15 +439,42 @@ function PurchaseOrderViewAdmin() {
     { field: 'itemInfo', headerName: 'Item', minWidth: 100, flex: 1 },
     { field: 'itemDescriptionInfo', headerName: 'I-Description', minWidth: 120, flex: 1.2, renderCell: (params) => <span style={{ textTransform: 'uppercase' }}>{String(Array.isArray(params.value) ? params.value.join(', ') : (params.value || '')).toUpperCase()}</span> },
     {
-      field: 'Converted', headerName: 'Status', minWidth: 130, flex: 1, renderCell: (params) => (<div> <span>{params.row.Converted === true ? <Typography
-        sx={{ color: '#4caf50' }}
-      >
-        Converted
-      </Typography> : <Typography
-        sx={{ color: '#801313' }}
-      >
-        Open
-      </Typography>}</span> </div>)
+      field: 'Converted', headerName: 'Status', minWidth: 200, flex: 1.4, renderCell: (params) => {
+        const row = params.row || {};
+        const statusLower = String(row.status || '').trim().toLowerCase();
+        const agentId = row.actorAgentId || row.Create?.actorAgentId || '';
+        const isDraftAiPo = statusLower === 'draft' && (Boolean(agentId) || Boolean(row.sourceQuoteId));
+        const maxItemJump = Array.isArray(row.itemsQtyArray)
+          ? row.itemsQtyArray.reduce((mx, it) => Math.max(mx, Number(it?.priceVariancePct || 0)), 0)
+          : 0;
+        const variancePct = Math.max(Number(row.priceVariancePct || 0), maxItemJump);
+        const hasPriceJump = Boolean(row.priceVarianceAlert) || (Array.isArray(row.itemsQtyArray) && row.itemsQtyArray.some(it => Boolean(it?.priceVarianceAlert))) || variancePct > 10;
+        const agentLabel = agentId ? String(agentId).split('-')[0].toUpperCase() + ' (AI Agent)' : 'AI Agent';
+        return (
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, flexWrap: 'wrap', py: 0.25 }}>
+            {row.Converted === true ? (
+              <Typography sx={{ color: '#4caf50', fontSize: '0.82rem', fontWeight: 600 }}>Converted</Typography>
+            ) : isDraftAiPo ? (
+              <Tooltip title={'Draft PO created by ' + agentLabel + (row.sourceQuoteId ? ' from supplier quote' : '') + ' — requires human approval'}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, padding: '2px 8px', borderRadius: 12, fontSize: '0.72rem', fontWeight: 700, backgroundColor: '#ede9fe', color: '#5b21b6', border: '1px solid #c4b5fd', lineHeight: 1.3 }}>
+                  Draft AI PO
+                </span>
+              </Tooltip>
+            ) : statusLower === 'draft' ? (
+              <Typography sx={{ color: '#b45309', fontSize: '0.82rem', fontWeight: 600 }}>Draft</Typography>
+            ) : (
+              <Typography sx={{ color: '#801313', fontSize: '0.82rem', fontWeight: 600 }}>Open</Typography>
+            )}
+            {hasPriceJump && (
+              <Tooltip title={'Supplier unit price jumped +' + (variancePct > 0 ? Math.round(variancePct) : '>10') + '% vs historical item cost price — review before approving'}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', padding: '2px 7px', borderRadius: 12, fontSize: '0.70rem', fontWeight: 700, backgroundColor: '#fee2e2', color: '#b91c1c', border: '1px solid #fca5a5', lineHeight: 1.3 }}>
+                  +{variancePct > 0 ? Math.round(variancePct) : '>10'}% Price Jump
+                </span>
+              </Tooltip>
+            )}
+          </Box>
+        );
+      }
     },
     {
       field: 'view', headerName: 'View', width: 60, minWidth: 60, renderCell: (params) => (

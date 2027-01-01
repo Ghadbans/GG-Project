@@ -1995,6 +1995,25 @@ function MaintenanceViewInformation() {
     }, (_row$customerName7 = row.customerName) === null || _row$customerName7 === void 0 ? void 0 : _row$customerName7.customerName, " | ", /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement("span", null, "  M-", String(row.serviceNumber).padStart(6, '0'))), (() => {
       var isConverted = row.status === 'Close' && (row.Converted === true || row.Converted === 'true') || row.status === 'Converted' || row.Converted === true || row.Converted === 'true';
       var displayStatus = isConverted ? 'Converted' : row.status;
+      if (!isConverted && String(displayStatus || '').trim().toLowerCase() === 'pending verification') {
+        var agentRaw = String(row.closureRequestedByAgentId || 'beirut-ops').trim();
+        var agentLabel = "".concat(agentRaw.split(/[-_\s]+/)[0].toUpperCase(), " (AI Agent)");
+        var photoCount = Array.isArray(row.fieldEvidence) ? row.fieldEvidence.length : 0;
+        return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_39__/* ["default"] */ .A, {
+          title: "Requested by ".concat(agentLabel, " \xB7 ").concat(photoCount, " field photo(s) attached \u2014 awaiting supervisor/office close sign-off")
+        }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement("span", {
+          style: {
+            display: 'inline-block',
+            padding: '3px 10px',
+            borderRadius: '12px',
+            background: '#fef3c7',
+            color: '#1e3a8a',
+            border: '1px solid #f59e0b',
+            fontWeight: 800,
+            fontSize: '12px'
+          }
+        }, "Pending Verification (", photoCount, " photo", photoCount === 1 ? '' : 's', ")"));
+      }
       var statusColor = isConverted ? "#00838f" : row.status === "Open" ? "blue" : row.status === "Pending" ? "#801313" : row.status === "Reschedule" ? "Orange" : row.status === "Cancel" ? "red" : row.status === "Close" ? "green" : "black";
       return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_4__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_10__/* ["default"] */ .A, {
         sx: {

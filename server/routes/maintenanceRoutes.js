@@ -372,6 +372,7 @@ Route.route("/maintenance-Information").get(async (req, res) => {
       all: 0,
       open: 0,
       pending: 0,
+      pendingVerification: 0,
       close: 0,
       converted: 0,
       reschedule: 0,
@@ -384,6 +385,7 @@ Route.route("/maintenance-Information").get(async (req, res) => {
       statusCounts.all += cnt;
       if (key === 'open') statusCounts.open += cnt;
       else if (key === 'pending') statusCounts.pending += cnt;
+      else if (key === 'pending verification') statusCounts.pendingVerification += cnt;
       else if (key === 'close' || key === 'closed') statusCounts.close += cnt;
       else if (key === 'converted') statusCounts.converted += cnt;
       else if (key === 'reschedule' || key === 'rescheduled') statusCounts.reschedule += cnt;

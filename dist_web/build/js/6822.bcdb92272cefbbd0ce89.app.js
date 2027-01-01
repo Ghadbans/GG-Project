@@ -1,4 +1,4 @@
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[1531],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[6822],{
 
 /***/ 98984
 (__unused_webpack_module, exports, __webpack_require__) {
@@ -174,6 +174,26 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9m-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8z"
 }), 'History'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 98818
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+}), 'OpenInNew'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -823,7 +843,7 @@ if (false) // removed by dead control flow
 
 /***/ },
 
-/***/ 71531
+/***/ 96822
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
@@ -2160,6 +2180,386 @@ function BankAccountStatementDrawer(_ref) {
   }, "Close"))));
 }
 /* harmony default export */ const SettingsView_BankAccountStatementDrawer = (BankAccountStatementDrawer);
+// EXTERNAL MODULE: ./node_modules/@mui/material/Collapse/Collapse.js + 1 modules
+var Collapse = __webpack_require__(52848);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/OpenInNew.js
+var OpenInNew = __webpack_require__(98818);
+;// ./src/js/AdminView1/PageView/SettingsView/ReconciliationExceptionsPanel.js
+function ReconciliationExceptionsPanel_asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
+function ReconciliationExceptionsPanel_asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { ReconciliationExceptionsPanel_asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { ReconciliationExceptionsPanel_asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
+function ReconciliationExceptionsPanel_slicedToArray(r, e) { return ReconciliationExceptionsPanel_arrayWithHoles(r) || ReconciliationExceptionsPanel_iterableToArrayLimit(r, e) || ReconciliationExceptionsPanel_unsupportedIterableToArray(r, e) || ReconciliationExceptionsPanel_nonIterableRest(); }
+function ReconciliationExceptionsPanel_nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function ReconciliationExceptionsPanel_unsupportedIterableToArray(r, a) { if (r) { if ("string" == typeof r) return ReconciliationExceptionsPanel_arrayLikeToArray(r, a); var t = {}.toString.call(r).slice(8, -1); return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? ReconciliationExceptionsPanel_arrayLikeToArray(r, a) : void 0; } }
+function ReconciliationExceptionsPanel_arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function ReconciliationExceptionsPanel_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
+function ReconciliationExceptionsPanel_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
+;
+
+
+
+
+
+var CATEGORY_META = {
+  NEGATIVE_BANK_BALANCE: {
+    label: 'Negative Bank Balance',
+    color: '#b91c1c',
+    bg: '#fee2e2'
+  },
+  UNMATCHED_BANK_FEE: {
+    label: 'Unmatched Bank Fee',
+    color: '#b45309',
+    bg: '#fef3c7'
+  },
+  UNLINKED_IP_PAYMENT: {
+    label: 'Unlinked IP Payment',
+    color: '#9d174d',
+    bg: '#fce7f3'
+  },
+  VAT_DISCREPANCY: {
+    label: 'VAT Discrepancy',
+    color: '#1d4ed8',
+    bg: '#dbeafe'
+  }
+};
+function ReconciliationExceptionsPanel_fmtUSD(val) {
+  var n = Number(val) || 0;
+  var abs = Math.abs(n).toLocaleString('en-US', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  return n < 0 ? "-$".concat(abs) : "$".concat(abs);
+}
+
+/**
+ * Finance — Reconciliation Exceptions Panel (Rule 262 / 2027 Phase 2)
+ * Powered directly by GET /endpoint/reconciliation/exceptions (read-only, dynamic across all accounts/branches/POS).
+ */
+function ReconciliationExceptionsPanel(_ref) {
+  var _ref$accounts = _ref.accounts,
+    accounts = _ref$accounts === void 0 ? [] : _ref$accounts,
+    _ref$onOpenAccountSta = _ref.onOpenAccountStatement,
+    onOpenAccountStatement = _ref$onOpenAccountSta === void 0 ? null : _ref$onOpenAccountSta;
+  var navigate = (0,dist/* useNavigate */.Zp)();
+  var _useState = (0,react.useState)(true),
+    _useState2 = ReconciliationExceptionsPanel_slicedToArray(_useState, 2),
+    expanded = _useState2[0],
+    setExpanded = _useState2[1];
+  var _useState3 = (0,react.useState)(false),
+    _useState4 = ReconciliationExceptionsPanel_slicedToArray(_useState3, 2),
+    loading = _useState4[0],
+    setLoading = _useState4[1];
+  var _useState5 = (0,react.useState)(null),
+    _useState6 = ReconciliationExceptionsPanel_slicedToArray(_useState5, 2),
+    data = _useState6[0],
+    setData = _useState6[1];
+  var _useState7 = (0,react.useState)(''),
+    _useState8 = ReconciliationExceptionsPanel_slicedToArray(_useState7, 2),
+    errorMsg = _useState8[0],
+    setErrorMsg = _useState8[1];
+  var fetchExceptions = (0,react.useCallback)(/*#__PURE__*/ReconciliationExceptionsPanel_asyncToGenerator(function* () {
+    setLoading(true);
+    setErrorMsg('');
+    try {
+      var _res$data;
+      var res = yield axios/* default */.A.get("".concat(apiConfig/* ENDPOINT_URL */.m, "/reconciliation/exceptions"));
+      setData(((_res$data = res.data) === null || _res$data === void 0 ? void 0 : _res$data.data) || {
+        exceptionCount: 0,
+        exceptions: [],
+        posOrderCount: 0,
+        posTotalUSD: 0
+      });
+    } catch (err) {
+      var _err$response;
+      setErrorMsg((err === null || err === void 0 || (_err$response = err.response) === null || _err$response === void 0 || (_err$response = _err$response.data) === null || _err$response === void 0 ? void 0 : _err$response.message) || 'Unable to load reconciliation exceptions.');
+    } finally {
+      setLoading(false);
+    }
+  }), []);
+  (0,react.useEffect)(() => {
+    fetchExceptions();
+  }, [fetchExceptions]);
+  var exceptions = Array.isArray(data === null || data === void 0 ? void 0 : data.exceptions) ? data.exceptions : [];
+  var countByCat = {
+    NEGATIVE_BANK_BALANCE: 0,
+    UNMATCHED_BANK_FEE: 0,
+    UNLINKED_IP_PAYMENT: 0,
+    VAT_DISCREPANCY: 0
+  };
+  exceptions.forEach(ex => {
+    if (ex !== null && ex !== void 0 && ex.category && countByCat[ex.category] !== undefined) {
+      countByCat[ex.category] += 1;
+    }
+  });
+  var handleRowAction = ex => {
+    if (!ex) return;
+    if (ex.category === 'NEGATIVE_BANK_BALANCE' && typeof onOpenAccountStatement === 'function') {
+      var targetName = String(ex.ref || '').trim().toUpperCase();
+      var matched = (accounts || []).find(a => String((a === null || a === void 0 ? void 0 : a.name) || '').trim().toUpperCase() === targetName);
+      if (matched) {
+        onOpenAccountStatement(matched);
+        return;
+      }
+    }
+    if (ex.category === 'UNMATCHED_BANK_FEE') {
+      navigate('/DailyExpenses');
+    } else if (ex.category === 'UNLINKED_IP_PAYMENT') {
+      navigate('/ItemPurchaseViewAdmin');
+    } else if (ex.category === 'VAT_DISCREPANCY') {
+      navigate('/InvoiceViewAdmin');
+    }
+  };
+  return /*#__PURE__*/react.createElement(Box/* default */.A, {
+    component: Paper/* default */.A,
+    sx: {
+      width: '100%',
+      mt: 2,
+      border: '1px solid #e2e8f0',
+      borderRadius: '8px',
+      overflow: 'hidden'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      px: 2,
+      py: 1.25,
+      bgcolor: '#f8fafc',
+      display: 'flex',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      flexWrap: 'wrap',
+      gap: 1,
+      cursor: 'pointer',
+      userSelect: 'none'
+    },
+    onClick: () => setExpanded(prev => !prev)
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      flexWrap: 'wrap'
+    }
+  }, exceptions.length > 0 ? /*#__PURE__*/react.createElement(WarningAmber/* default */.A, {
+    sx: {
+      color: '#d97706',
+      fontSize: 22
+    }
+  }) : /*#__PURE__*/react.createElement(esm_CheckCircle/* default */.A, {
+    sx: {
+      color: '#16a34a',
+      fontSize: 22
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "subtitle1",
+    sx: {
+      fontWeight: 800,
+      color: '#0f172a'
+    }
+  }, "Reconciliation Exceptions"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: loading ? 'Checking...' : exceptions.length === 0 ? 'All Clear · 0 Exceptions' : "".concat(exceptions.length, " Exception").concat(exceptions.length === 1 ? '' : 's'),
+    sx: {
+      fontWeight: 700,
+      fontSize: '11px',
+      bgcolor: exceptions.length > 0 ? '#fef3c7' : '#dcfce7',
+      color: exceptions.length > 0 ? '#92400e' : '#166534'
+    }
+  }), data && /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "POS Totals: ".concat(data.posOrderCount || 0, " orders (").concat(ReconciliationExceptionsPanel_fmtUSD(data.posTotalUSD || 0), ")"),
+    sx: {
+      fontWeight: 700,
+      fontSize: '11px',
+      bgcolor: '#eff6ff',
+      color: '#1e40af'
+    }
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1
+    },
+    onClick: e => e.stopPropagation()
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    variant: "outlined",
+    startIcon: loading ? /*#__PURE__*/react.createElement(CircularProgress/* default */.A, {
+      size: 14
+    }) : /*#__PURE__*/react.createElement(Refresh/* default */.A, {
+      fontSize: "small"
+    }),
+    disabled: loading,
+    onClick: fetchExceptions,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#cbd5e1',
+      color: '#1e3a8a'
+    }
+  }, "Refresh"), /*#__PURE__*/react.createElement(Button/* default */.A, {
+    size: "small",
+    onClick: () => setExpanded(prev => !prev),
+    sx: {
+      minWidth: 32,
+      color: '#475569'
+    }
+  }, expanded ? /*#__PURE__*/react.createElement(ExpandLess/* default */.A, null) : /*#__PURE__*/react.createElement(ExpandMore/* default */.A, null)))), /*#__PURE__*/react.createElement(Collapse/* default */.A, {
+    in: expanded,
+    unmountOnExit: true
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      p: 2
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexWrap: 'wrap',
+      gap: 1,
+      mb: 1.5
+    }
+  }, Object.entries(CATEGORY_META).map(_ref3 => {
+    var _ref4 = ReconciliationExceptionsPanel_slicedToArray(_ref3, 2),
+      catKey = _ref4[0],
+      meta = _ref4[1];
+    return /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      key: catKey,
+      size: "small",
+      label: "".concat(meta.label, ": ").concat(countByCat[catKey]),
+      sx: {
+        fontWeight: 700,
+        fontSize: '11px',
+        bgcolor: countByCat[catKey] > 0 ? meta.bg : '#f1f5f9',
+        color: countByCat[catKey] > 0 ? meta.color : '#64748b'
+      }
+    });
+  })), errorMsg && /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      color: '#dc2626',
+      mb: 1
+    }
+  }, errorMsg), exceptions.length === 0 && !loading ? /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      color: '#166534',
+      fontWeight: 600,
+      py: 1
+    }
+  }, "No reconciliation anomalies detected across active bank/mobile money accounts, expenses, supplier payments, VAT, or POS terminals.") : /*#__PURE__*/react.createElement(TableContainer/* default */.A, {
+    sx: {
+      maxHeight: 280,
+      border: '1px solid #e2e8f0',
+      borderRadius: '6px'
+    }
+  }, /*#__PURE__*/react.createElement(Table/* default */.A, {
+    size: "small",
+    stickyHeader: true
+  }, /*#__PURE__*/react.createElement(TableHead/* default */.A, null, /*#__PURE__*/react.createElement(TableRow/* default */.A, null, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      fontSize: '11.5px',
+      bgcolor: '#f8fafc'
+    }
+  }, "Category"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      fontSize: '11.5px',
+      bgcolor: '#f8fafc'
+    }
+  }, "Severity"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      fontSize: '11.5px',
+      bgcolor: '#f8fafc'
+    }
+  }, "Reference"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      fontSize: '11.5px',
+      bgcolor: '#f8fafc'
+    }
+  }, "Details"), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+    sx: {
+      fontWeight: 700,
+      fontSize: '11.5px',
+      bgcolor: '#f8fafc'
+    },
+    align: "center"
+  }, "Action"))), /*#__PURE__*/react.createElement(TableBody/* default */.A, null, exceptions.map((ex, idx) => {
+    var meta = CATEGORY_META[ex.category] || {
+      label: ex.category,
+      color: '#334155',
+      bg: '#f1f5f9'
+    };
+    var isBankNeg = ex.category === 'NEGATIVE_BANK_BALANCE';
+    return /*#__PURE__*/react.createElement(TableRow/* default */.A, {
+      key: "".concat(ex.category, "-").concat(ex.ref, "-").concat(idx),
+      hover: true
+    }, /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: meta.label,
+      sx: {
+        height: 21,
+        fontSize: '10.5px',
+        fontWeight: 700,
+        bgcolor: meta.bg,
+        color: meta.color
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, /*#__PURE__*/react.createElement(Chip/* default */.A, {
+      size: "small",
+      label: ex.severity || 'MEDIUM',
+      sx: {
+        height: 20,
+        fontSize: '10px',
+        fontWeight: 800,
+        bgcolor: ex.severity === 'HIGH' ? '#fee2e2' : '#fef3c7',
+        color: ex.severity === 'HIGH' ? '#b91c1c' : '#92400e'
+      }
+    })), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontWeight: 700,
+        fontSize: '12px',
+        color: '#1e3a8a',
+        whiteSpace: 'nowrap'
+      }
+    }, ex.ref || '—'), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      sx: {
+        fontSize: '12px',
+        color: '#334155'
+      }
+    }, ex.message), /*#__PURE__*/react.createElement(TableCell/* default */.A, {
+      align: "center",
+      sx: {
+        whiteSpace: 'nowrap'
+      }
+    }, /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
+      title: isBankNeg ? 'Open Account Statement' : 'Inspect Module'
+    }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+      size: "small",
+      variant: "text",
+      startIcon: isBankNeg ? /*#__PURE__*/react.createElement(ReceiptLong/* default */.A, {
+        fontSize: "small"
+      }) : /*#__PURE__*/react.createElement(OpenInNew/* default */.A, {
+        fontSize: "small"
+      }),
+      onClick: () => handleRowAction(ex),
+      sx: {
+        textTransform: 'none',
+        fontWeight: 700,
+        fontSize: '11.5px',
+        color: '#0369a1'
+      }
+    }, isBankNeg ? 'Statement' : 'Inspect'))));
+  })))))));
+}
+/* harmony default export */ const SettingsView_ReconciliationExceptionsPanel = (ReconciliationExceptionsPanel);
 ;// ./src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js
 function BankAccountsManager_ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function BankAccountsManager_objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? BankAccountsManager_ownKeys(Object(t), !0).forEach(function (r) { BankAccountsManager_defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : BankAccountsManager_ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -2175,6 +2575,7 @@ function BankAccountsManager_arrayLikeToArray(r, a) { (null == a || a > r.length
 function BankAccountsManager_iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (null != t) { var e, n, i, u, a = [], f = !0, o = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; f = !1; } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0); } catch (r) { o = !0, n = r; } finally { try { if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return; } finally { if (o) throw n; } } return a; } }
 function BankAccountsManager_arrayWithHoles(r) { if (Array.isArray(r)) return r; }
 ;
+
 
 
 
@@ -3784,6 +4185,9 @@ function BankAccountsManager(_ref) {
     open: Boolean(statementAccount),
     account: statementAccount,
     onClose: handleCloseStatement
+  }), /*#__PURE__*/react.createElement(SettingsView_ReconciliationExceptionsPanel, {
+    accounts: accounts,
+    onOpenAccountStatement: handleOpenStatement
   }));
 }
 /* harmony default export */ const SettingsView_BankAccountsManager = (BankAccountsManager);

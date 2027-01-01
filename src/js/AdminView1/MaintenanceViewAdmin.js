@@ -200,6 +200,7 @@ function MaintenanceViewAdmin() {
     all: 0,
     open: 0,
     pending: 0,
+    pendingVerification: 0,
     close: 0,
     converted: 0,
     reschedule: 0,
@@ -542,9 +543,32 @@ function MaintenanceViewAdmin() {
     { field: 'customer', headerName: 'Customer Name', width: sideBar ? 180 : 220, valueGetter: (params) => (params.row?.customerName?.Customer || params.row?.customerName?.customerName || (typeof params.row?.customerName === 'string' ? params.row.customerName : '') || '') },
     { field: 'brand', headerName: 'Item Brand', width: sideBar ? 100 : 140, },
     {
-      field: 'status', headerName: 'Status', width: 100, renderCell: (params) => {
+      field: 'status', headerName: 'Status', width: 155, renderCell: (params) => {
         const isConverted = (params.row.status === 'Close' && (params.row.Converted === true || params.row.Converted === 'true')) || params.row.status === 'Converted' || (params.row.Converted === true || params.row.Converted === 'true');
-        return renderStatusBadge(isConverted ? 'Converted' : params.row.status);
+        const displayStatus = isConverted ? 'Converted' : params.row.status;
+        if (!isConverted && String(displayStatus || '').trim().toLowerCase() === 'pending verification') {
+          const agentRaw = String(params.row?.closureRequestedByAgentId || 'beirut-ops').trim();
+          const agentLabel = `${agentRaw.split(/[-_\s]+/)[0].toUpperCase()} (AI Agent)`;
+          const photoCount = Array.isArray(params.row?.fieldEvidence) ? params.row.fieldEvidence.length : 0;
+          return (
+            <Tooltip title={`Requested by ${agentLabel} · ${photoCount} field photo(s) attached — ready for supervisor/office review`}>
+              <span style={{
+                display: 'inline-block',
+                padding: '2px 8px',
+                borderRadius: '10px',
+                fontSize: '10.5px',
+                fontWeight: 800,
+                backgroundColor: '#fef3c7',
+                color: '#1e3a8a',
+                border: '1px solid #f59e0b',
+                whiteSpace: 'nowrap',
+              }}>
+                Pending Verification
+              </span>
+            </Tooltip>
+          );
+        }
+        return renderStatusBadge(displayStatus);
       }
     },
     { field: 'defectDescription', headerName: 'Defect', width: sideBar ? 130 : 150 },
@@ -715,6 +739,7 @@ function MaintenanceViewAdmin() {
                 { key: 'ALL', label: 'ALL ORDERS', count: statusCounts.all, color: '#30368a', bgLight: '#eef2ff', icon: <AssignmentIcon sx={{ fontSize: 15, color: '#30368a' }} /> },
                 { key: 'Open', label: 'OPEN', count: statusCounts.open, color: '#1976d2', bgLight: '#e3f2fd', icon: <BuildIcon sx={{ fontSize: 15, color: '#1976d2' }} /> },
                 { key: 'Pending', label: 'PENDING', count: statusCounts.pending, color: '#ed6c02', bgLight: '#fff3e0', icon: <HourglassEmptyIcon sx={{ fontSize: 15, color: '#ed6c02' }} /> },
+                { key: 'Pending Verification', label: 'PENDING VERIFICATION', count: statusCounts.pendingVerification || 0, color: '#b45309', bgLight: '#fef3c7', icon: <CheckCircleIcon sx={{ fontSize: 15, color: '#1e3a8a' }} /> },
                 { key: 'Close', label: 'CLOSED', count: statusCounts.close, color: '#2e7d32', bgLight: '#e8f5e9', icon: <CheckCircleIcon sx={{ fontSize: 15, color: '#2e7d32' }} /> },
                 { key: 'Converted', label: 'CONVERTED', count: statusCounts.converted, color: '#00838f', bgLight: '#e0f7fa', icon: <ReceiptIcon sx={{ fontSize: 15, color: '#00838f' }} /> },
                 { key: 'Reschedule', label: 'RESCHEDULE', count: statusCounts.reschedule, color: '#9c27b0', bgLight: '#f3e5f5', icon: <EventRepeatIcon sx={{ fontSize: 15, color: '#9c27b0' }} /> },

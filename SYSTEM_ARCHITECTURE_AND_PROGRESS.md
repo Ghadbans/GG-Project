@@ -8648,3 +8648,14 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
    - Wired unified audit/notification logging across all 6 Phase 2 agent actions (`field-evidence`, `request-closure`, `supplier-quotes`, `purchaseOrder/from-quote`, `collection-log`, and `reconcile-import`) while preserving existing employee and `ZAYN (AI Agent)` entries.
 3. **Verification, Version Sync & Multi-Platform Releases (`v3.7.160`, `versionCode 30860`)**:
    - Added `[Group 2df: Rule 261]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.160` (`versionCode 30860`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.160.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.160.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.
+
+
+### Rule 262 (v3.7.161 - Phase 2 UI Indicators for Maintenance, Purchase Orders & Finance):
+1. **Maintenance (`MaintenanceViewAdmin.js`, `MaintenanceViewInformation.js`, `server/routes/maintenanceRoutes.js`)**:
+   - Added amber/blue **`Pending Verification`** status chip with AI agent tooltip (`BEIRUT (AI Agent)`) and attached field photo count, plus a **`PENDING VERIFICATION`** quick filter card alongside existing status filters (zero changes to backend calculations).
+2. **Purchase Orders (`PurchaseOrderViewAdmin.js`, `PurchaseOrderInfoView.js`)**:
+   - Added **`Draft AI PO`** badge (with `SHANGHAI (AI Agent)` tooltip) and prominent red **`+X% Price Jump`** warning badge whenever `priceVarianceAlert: true`, keeping all Approve/Edit/Delete actions gated by existing permissions.
+3. **Finance (`ReconciliationExceptionsPanel.js`, `BankAccountsManager.js`)**:
+   - Added collapsible, strictly read-only **`Reconciliation Exceptions`** panel powered dynamically by `GET /endpoint/reconciliation/exceptions` across all accounts, branches, and POS terminals (zero hardcoded account or employee names), with category counts, POS totals, **Refresh**, and click-through links to Account Statements (`BankAccountStatementDrawer`) and ERP modules.
+4. **Verification, Version Sync & Multi-Platform Releases (`v3.7.161`, `versionCode 30861`)**:
+   - Added `[Group 2dg: Rule 262]` in `scripts/regression-check.js`; passed all 3 gates (`pre-build-check.js`, `security-check.js --auto-start`, `regression-check.js --auto-start`, 0 failures); synchronized `3.7.161` (`versionCode 30861`) across all 5 version files; built & synced Web (`dist_web/`), Windows Electron (`Global Gate Setup 3.7.161.exe`, `.blockmap`, `latest.yml`), and signed Android APK (`GlobalGate-v3.7.161.apk`) via `scripts/sync-releases.js`, and pushed to `origin main`.

@@ -812,13 +812,50 @@ function PurchaseOrderInfoView() {
         display: 'flex',
         justifyContent: 'space-between'
       }
-    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", null, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
+      style: {
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        flexWrap: 'wrap'
+      }
+    }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material__WEBPACK_IMPORTED_MODULE_9__/* ["default"] */ .A, {
       sx: {
         fontWeight: 'bold',
-        fontSize: '20px',
-        width: '100%'
+        fontSize: '20px'
       }
-    }, "PO-", String(row.outNumber).padStart(6, '0'), " ", row.IpRelated && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, " Reference: IP-", String(row.IpRelated.number).padStart(6, '0')))), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
+    }, "PO-", String(row.outNumber).padStart(6, '0'), " ", row.IpRelated && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", null, " Reference: IP-", String(row.IpRelated.number).padStart(6, '0'))), ((_row$Create, _row$Create2) => {
+      var isDraftAiPo = String(row.status || '').trim().toLowerCase() === 'draft' && Boolean((_row$Create = row.Create) === null || _row$Create === void 0 ? void 0 : _row$Create.actorAgentId);
+      var agentRaw = String(((_row$Create2 = row.Create) === null || _row$Create2 === void 0 ? void 0 : _row$Create2.actorAgentId) || 'shanghai-supply').trim();
+      var agentLabel = "".concat(agentRaw.split(/[-_\s]+/)[0].toUpperCase(), " (AI Agent)");
+      var flagged = Array.isArray(row.itemsQtyArray) ? row.itemsQtyArray.filter(it => it && it.priceVarianceAlert === true) : [];
+      var maxJump = flagged.reduce((mx, it) => Math.max(mx, Number(it.priceVariancePct) || 0), 0);
+      return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(react__WEBPACK_IMPORTED_MODULE_2__.Fragment, null, isDraftAiPo && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+        title: "Draft PO created by ".concat(agentLabel, " \u2014 requires CEO/Admin approval")
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+        style: {
+          padding: '3px 9px',
+          borderRadius: '10px',
+          background: '#dbeafe',
+          color: '#1e3a8a',
+          border: '1px solid #93c5fd',
+          fontSize: '11.5px',
+          fontWeight: 800
+        }
+      }, "Draft AI PO")), maxJump > 10 && /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_21__/* ["default"] */ .A, {
+        title: "Supplier price jump detected (+".concat(maxJump.toFixed(1), "% vs historical itemCostPrice)")
+      }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("span", {
+        style: {
+          padding: '3px 9px',
+          borderRadius: '10px',
+          background: '#fee2e2',
+          color: '#b91c1c',
+          border: '1px solid #fca5a5',
+          fontSize: '11.5px',
+          fontWeight: 800
+        }
+      }, "+", Math.round(maxJump), "% Price Jump")));
+    })()), /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_2__.createElement("section", {
       style: {
         display: 'flex',
         alignItems: 'center'

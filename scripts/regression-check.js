@@ -7194,6 +7194,44 @@ async function runTests() {
     );
   }
 
+  // Group 2dg: Rule 262 — Phase 2 UI Indicators (Pending Verification, Draft AI PO + >10% Price Jump, Reconciliation Exceptions)
+  console.log('\n[Group 2dg: Rule 262 — Phase 2 UI Indicators (Maintenance, Purchase Orders & Finance)]');
+  {
+    const maintListSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/MaintenanceViewAdmin.js'), 'utf8');
+    const maintInfoSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MaintenanceView/MaintenanceViewInformation.js'), 'utf8');
+    const poListSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PurchaseOrderViewAdmin.js'), 'utf8');
+    const poInfoSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/PurchaseOrder/PurchaseOrderInfoView.js'), 'utf8');
+    const reconPanelSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/ReconciliationExceptionsPanel.js'), 'utf8');
+    const bankMgrSrc262 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/SettingsView/BankAccountsManager.js'), 'utf8');
+
+    assert(
+      maintListSrc.includes("key: 'Pending Verification'") &&
+        maintListSrc.includes('Pending Verification') &&
+        maintListSrc.includes('closureRequestedByAgentId') &&
+        maintInfoSrc.includes('Pending Verification') &&
+        maintInfoSrc.includes('fieldEvidence'),
+      'Maintenance list & detail views render Pending Verification chip, AI tooltip, photo count, and quick filter card'
+    );
+    assert(
+      poListSrc.includes('Draft AI PO') &&
+        poListSrc.includes('Price Jump') &&
+        poListSrc.includes('priceVarianceAlert') &&
+        poInfoSrc.includes('Draft AI PO') &&
+        poInfoSrc.includes('Price Jump'),
+      'Purchase Order list & detail views render Draft AI PO and +X% Price Jump warning tags'
+    );
+    assert(
+      reconPanelSrc.includes('/reconciliation/exceptions') &&
+        !reconPanelSrc.includes('axios.post(') &&
+        !reconPanelSrc.includes('axios.put(') &&
+        !reconPanelSrc.includes('axios.delete(') &&
+        !/SOFI\s*B|TMB\s*B|WHISH/i.test(reconPanelSrc) &&
+        !/JUNIOR\s+KAJIKU|MOHAMED\s+SAAD/i.test(reconPanelSrc) &&
+        bankMgrSrc262.includes('ReconciliationExceptionsPanel'),
+      'Finance ReconciliationExceptionsPanel is strictly read-only, dynamic (zero hardcoded bank/employee names), and wired in BankAccountsManager'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

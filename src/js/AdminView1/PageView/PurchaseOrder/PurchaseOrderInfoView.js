@@ -569,8 +569,51 @@ function PurchaseOrderInfoView() {
                             <div key={row._id}>
                               <header style={{ display: 'block', alignItems: 'center', justifyContent: 'space-between' }}>
                                 <div style={{ width: '100%', display: 'flex', justifyContent: 'space-between' }}>
-                                  <section>
-                                    <Typography sx={{ fontWeight: 'bold', fontSize: '20px', width: '100%' }}>PO-{String(row.outNumber).padStart(6, '0')} {row.IpRelated && (<span> Reference: IP-{String(row.IpRelated.number).padStart(6, '0')}</span>)}</Typography>
+                                  <section style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                                    <Typography sx={{ fontWeight: 'bold', fontSize: '20px' }}>PO-{String(row.outNumber).padStart(6, '0')} {row.IpRelated && (<span> Reference: IP-{String(row.IpRelated.number).padStart(6, '0')}</span>)}</Typography>
+                                    {(() => {
+                                      const isDraftAiPo = String(row.status || '').trim().toLowerCase() === 'draft' && Boolean(row.Create?.actorAgentId);
+                                      const agentRaw = String(row.Create?.actorAgentId || 'shanghai-supply').trim();
+                                      const agentLabel = `${agentRaw.split(/[-_\s]+/)[0].toUpperCase()} (AI Agent)`;
+                                      const flagged = Array.isArray(row.itemsQtyArray)
+                                        ? row.itemsQtyArray.filter((it) => it && it.priceVarianceAlert === true)
+                                        : [];
+                                      const maxJump = flagged.reduce((mx, it) => Math.max(mx, Number(it.priceVariancePct) || 0), 0);
+                                      return (
+                                        <>
+                                          {isDraftAiPo && (
+                                            <Tooltip title={`Draft PO created by ${agentLabel} — requires CEO/Admin approval`}>
+                                              <span style={{
+                                                padding: '3px 9px',
+                                                borderRadius: '10px',
+                                                background: '#dbeafe',
+                                                color: '#1e3a8a',
+                                                border: '1px solid #93c5fd',
+                                                fontSize: '11.5px',
+                                                fontWeight: 800,
+                                              }}>
+                                                Draft AI PO
+                                              </span>
+                                            </Tooltip>
+                                          )}
+                                          {maxJump > 10 && (
+                                            <Tooltip title={`Supplier price jump detected (+${maxJump.toFixed(1)}% vs historical itemCostPrice)`}>
+                                              <span style={{
+                                                padding: '3px 9px',
+                                                borderRadius: '10px',
+                                                background: '#fee2e2',
+                                                color: '#b91c1c',
+                                                border: '1px solid #fca5a5',
+                                                fontSize: '11.5px',
+                                                fontWeight: 800,
+                                              }}>
+                                                +{Math.round(maxJump)}% Price Jump
+                                              </span>
+                                            </Tooltip>
+                                          )}
+                                        </>
+                                      );
+                                    })()}
                                   </section>
                                   <section style={{ display: 'flex', alignItems: 'center' }}>
                                     <Button

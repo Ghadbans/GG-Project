@@ -53,6 +53,7 @@ import {
 } from '../../../utils/bankFeeClientUtils';
 import { confirmAction } from '../../../utils/nonBlockingDialog';
 import BankAccountStatementDrawer from './BankAccountStatementDrawer';
+import ReconciliationExceptionsPanel from './ReconciliationExceptionsPanel';
 
 const EMPTY_FORM = {
   name: '',
@@ -1312,6 +1313,12 @@ function BankAccountsManager({ userName = 'Admin', canManage = true }) {
         open={Boolean(statementAccount)}
         account={statementAccount}
         onClose={handleCloseStatement}
+      />
+
+      {/* Finance — Live Reconciliation Exceptions Panel (Rule 262 / 2027 Phase 2) */}
+      <ReconciliationExceptionsPanel
+        accounts={accounts}
+        onOpenAccountStatement={handleOpenStatement}
       />
     </Box>
   );

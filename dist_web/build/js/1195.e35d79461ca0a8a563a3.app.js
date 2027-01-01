@@ -2044,6 +2044,7 @@ function MaintenanceViewAdmin() {
       all: 0,
       open: 0,
       pending: 0,
+      pendingVerification: 0,
       close: 0,
       converted: 0,
       reschedule: 0,
@@ -2500,10 +2501,32 @@ function MaintenanceViewAdmin() {
   }, {
     field: 'status',
     headerName: 'Status',
-    width: 100,
+    width: 155,
     renderCell: params => {
       var isConverted = params.row.status === 'Close' && (params.row.Converted === true || params.row.Converted === 'true') || params.row.status === 'Converted' || params.row.Converted === true || params.row.Converted === 'true';
-      return (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_60__/* .renderStatusBadge */ .UM)(isConverted ? 'Converted' : params.row.status);
+      var displayStatus = isConverted ? 'Converted' : params.row.status;
+      if (!isConverted && String(displayStatus || '').trim().toLowerCase() === 'pending verification') {
+        var _params$row4, _params$row5;
+        var agentRaw = String(((_params$row4 = params.row) === null || _params$row4 === void 0 ? void 0 : _params$row4.closureRequestedByAgentId) || 'beirut-ops').trim();
+        var agentLabel = "".concat(agentRaw.split(/[-_\s]+/)[0].toUpperCase(), " (AI Agent)");
+        var photoCount = Array.isArray((_params$row5 = params.row) === null || _params$row5 === void 0 ? void 0 : _params$row5.fieldEvidence) ? params.row.fieldEvidence.length : 0;
+        return /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_material_Tooltip__WEBPACK_IMPORTED_MODULE_23__/* ["default"] */ .A, {
+          title: "Requested by ".concat(agentLabel, " \xB7 ").concat(photoCount, " field photo(s) attached \u2014 ready for supervisor/office review")
+        }, /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement("span", {
+          style: {
+            display: 'inline-block',
+            padding: '2px 8px',
+            borderRadius: '10px',
+            fontSize: '10.5px',
+            fontWeight: 800,
+            backgroundColor: '#fef3c7',
+            color: '#1e3a8a',
+            border: '1px solid #f59e0b',
+            whiteSpace: 'nowrap'
+          }
+        }, "Pending Verification"));
+      }
+      return (0,_utils_formatUtils__WEBPACK_IMPORTED_MODULE_60__/* .renderStatusBadge */ .UM)(displayStatus);
     }
   }, {
     field: 'defectDescription',
@@ -2523,8 +2546,8 @@ function MaintenanceViewAdmin() {
     headerName: 'Technician',
     width: 130,
     valueGetter: params => {
-      var _params$row4;
-      var raw = ((_params$row4 = params.row) === null || _params$row4 === void 0 ? void 0 : _params$row4.technicianAssign) || '';
+      var _params$row6;
+      var raw = ((_params$row6 = params.row) === null || _params$row6 === void 0 ? void 0 : _params$row6.technicianAssign) || '';
       return typeof raw === 'object' && raw !== null ? raw.employeeName || raw.name || '' : String(raw);
     }
   }, {
@@ -2741,6 +2764,18 @@ function MaintenanceViewAdmin() {
       sx: {
         fontSize: 15,
         color: '#ed6c02'
+      }
+    })
+  }, {
+    key: 'Pending Verification',
+    label: 'PENDING VERIFICATION',
+    count: statusCounts.pendingVerification || 0,
+    color: '#b45309',
+    bgLight: '#fef3c7',
+    icon: /*#__PURE__*/react__WEBPACK_IMPORTED_MODULE_0__.createElement(_mui_icons_material_CheckCircle__WEBPACK_IMPORTED_MODULE_49__/* ["default"] */ .A, {
+      sx: {
+        fontSize: 15,
+        color: '#1e3a8a'
       }
     })
   }, {

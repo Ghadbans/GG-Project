@@ -1,5 +1,5 @@
 "use strict";
-(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[3970],{
+(this["webpackChunkgg_management"] = this["webpackChunkgg_management"] || []).push([[9675],{
 
 /***/ 99682
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
@@ -89,6 +89,25 @@
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
   d: "M3 17.25V21h3.75L17.81 9.94l-3.75-3.75zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34a.9959.9959 0 0 0-1.41 0l-1.83 1.83 3.75 3.75z"
 }), 'Edit'));
+/* harmony export */ __webpack_require__.d(__webpack_exports__, [
+/* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
+/* harmony export */ ]);
+
+
+/***/ },
+
+/***/ 98818
+(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
+
+/* harmony import */ var _utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(20561);
+/* harmony import */ var react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(74848);
+"use client";
+
+
+
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_utils_createSvgIcon__WEBPACK_IMPORTED_MODULE_0__/* ["default"] */ .A)( /*#__PURE__*/(0,react_jsx_runtime__WEBPACK_IMPORTED_MODULE_1__.jsx)("path", {
+  d: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
+}), 'OpenInNew'));
 /* harmony export */ __webpack_require__.d(__webpack_exports__, [
 /* harmony export */   "A", 0, /* export default binding */ __WEBPACK_DEFAULT_EXPORT__
 /* harmony export */ ]);
@@ -734,7 +753,7 @@ const GridToolbar = /*#__PURE__*/react.forwardRef(function GridToolbar(props, re
 
 /***/ },
 
-/***/ 63970
+/***/ 99675
 (__unused_webpack_module, __webpack_exports__, __webpack_require__) {
 
 // ESM COMPAT FLAG
@@ -891,14 +910,8 @@ var Sync = __webpack_require__(45586);
 var ReceiptLong = __webpack_require__(48083);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/Visibility.js
 var Visibility = __webpack_require__(52653);
-;// ./node_modules/@mui/icons-material/esm/OpenInNew.js
-"use client";
-
-
-
-/* harmony default export */ const OpenInNew = ((0,createSvgIcon/* default */.A)( /*#__PURE__*/(0,jsx_runtime.jsx)("path", {
-  d: "M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2v-7h-2zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3z"
-}), 'OpenInNew'));
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/esm/OpenInNew.js
+var OpenInNew = __webpack_require__(98818);
 ;// ./node_modules/@mui/icons-material/esm/LinkOff.js
 "use client";
 
@@ -3140,7 +3153,7 @@ function FleetFormUpdate() {
           color: '#6366f1'
         },
         onClick: () => window.open("#/MaintenanceViewInformation/".concat(params.row._id), '_blank')
-      }, /*#__PURE__*/react.createElement(OpenInNew, {
+      }, /*#__PURE__*/react.createElement(OpenInNew/* default */.A, {
         fontSize: "small"
       }))), /*#__PURE__*/react.createElement(Tooltip/* default */.A, {
         title: "Unlink from Vehicle",
@@ -3899,7 +3912,7 @@ function FleetFormUpdate() {
     }
   }, /*#__PURE__*/react.createElement(Button/* default */.A, {
     size: "small",
-    startIcon: /*#__PURE__*/react.createElement(OpenInNew, null),
+    startIcon: /*#__PURE__*/react.createElement(OpenInNew/* default */.A, null),
     onClick: () => window.open("#/MaintenanceViewInformation/".concat(selectedSlipOrder === null || selectedSlipOrder === void 0 ? void 0 : selectedSlipOrder._id), '_blank'),
     sx: {
       textTransform: 'none'
