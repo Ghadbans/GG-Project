@@ -43,6 +43,7 @@ import GroupsIcon from '@mui/icons-material/Groups';
 import PaymentIcon from '@mui/icons-material/Payment';
 import ContactsIcon from '@mui/icons-material/Contacts';
 import AdminPanelSettingsIcon from '@mui/icons-material/AdminPanelSettings';
+import SmartToyIcon from '@mui/icons-material/SmartToy';
 import SideMaintenance from './SideMaintenance';
 import SideMaintenanceMenu from './SideMaintenanceMenu';
 import SideShop from './SideShop';
@@ -140,6 +141,7 @@ function resolveGroupForPath(pathname) {
     p.startsWith('/grantaccess') ||
     p.startsWith('/settings') ||
     p.startsWith('/companyprofile') ||
+    p.startsWith('/zaynhq') ||
     p.startsWith('/branchmanagement')
   ) {
     return 'admin';
@@ -297,6 +299,7 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
 
   const isGG = user.data?.userName === 'GG';
   const isCEO = user.data?.role === 'CEO';
+  const isAdminRole = String(user.data?.role || '').trim().toUpperCase() === 'ADMIN';
   const currentTenant = useSelector(selectCurrentTenant);
   const hasSuperAdminAccess = Boolean(
     user?.data?.isSuperAdmin === true ||
@@ -811,6 +814,21 @@ function SidebarDash({ onView2, onView3, onView4, onView5, onView6, isSubmenu })
                   </ListItemIcon>
                   <ListItemText primary="Company Profile" />
                 </ListItemButton>
+
+                {(isCEO || isGG || isAdminRole || hasSuperAdminAccess) && (
+                  <ListItemButton
+                    sx={{ color: '#0369a1', py: 0.7 }}
+                    component={NavLink}
+                    to="/ZaynHQ"
+                    onClick={handleNavClick}
+                    style={isActive('/ZaynHQ') ? activeStyle : null}
+                  >
+                    <ListItemIcon sx={{ color: '#0369a1' }} style={isActive('/ZaynHQ') ? activeStyle : null}>
+                      <SmartToyIcon />
+                    </ListItemIcon>
+                    <ListItemText primary="Zayn HQ" primaryTypographyProps={{ fontWeight: 700 }} />
+                  </ListItemButton>
+                )}
 
                 {hasSuperAdminAccess && (
                   <ListItemButton

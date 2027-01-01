@@ -7141,6 +7141,59 @@ async function runTests() {
     );
   }
 
+  // Group 2df: Rule 261 — Embedded Zayn HQ (CEO/Admin-Only) & Unified AI Agent Audit/Notification Attribution
+  console.log('\n[Group 2df: Rule 261 — Embedded Zayn HQ & Unified AI Agent Audit/Notification Attribution]');
+  {
+    const historyUtils261 = require('../server/utils/historyUtils');
+    assert(
+      historyUtils261.formatAgentActorLabel('beirut-ops') === 'BEIRUT (AI Agent)' &&
+        historyUtils261.formatAgentActorLabel('shanghai-supply') === 'SHANGHAI (AI Agent)' &&
+        historyUtils261.formatAgentActorLabel('zurich-finance') === 'ZURICH (AI Agent)' &&
+        historyUtils261.formatAgentActorLabel('geneva-legal') === 'GENEVA (AI Agent)' &&
+        historyUtils261.formatAgentActorLabel('nairobi-marketing') === 'NAIROBI (AI Agent)' &&
+        historyUtils261.formatAgentActorLabel('zayn-chief') === 'ZAYN (AI Agent)',
+      'historyUtils.formatAgentActorLabel maps every agent desk to canonical "<DESK> (AI Agent)" label'
+    );
+    assert(
+      historyUtils261.resolveActorName({ actorAgentId: 'beirut-ops', user: { isAgentServiceAccount: true, actorAgentId: 'beirut-ops' } }) === 'BEIRUT (AI Agent)' &&
+        historyUtils261.resolveActorName({ user: { employeeName: 'ZAYN' } }) === 'ZAYN (AI Agent)' &&
+        historyUtils261.resolveActorName({ user: { employeeName: 'M. Taghrid' } }) === 'M. Taghrid',
+      'resolveActorName attributes per-desk AI Agents while preserving ZAYN (AI Agent) and human employee entries'
+    );
+
+    const phase2Src261 = fs.readFileSync(path.join(__dirname, '../server/routes/agentPhase2Routes.js'), 'utf8');
+    const auditCallCount = (phase2Src261.match(/appendHistoryEntry\(/g) || []).length;
+    assert(
+      auditCallCount >= 6,
+      `agentPhase2Routes.js writes unified Notifications/History audit records across all 6 Phase 2 actions (found ${auditCallCount})`
+    );
+
+    const notifSchemaSrc261 = fs.readFileSync(path.join(__dirname, '../server/model/notificationSchema.js'), 'utf8');
+    assert(
+      notifSchemaSrc261.includes('actorAgentId') && notifSchemaSrc261.includes('userName'),
+      'notificationSchema persists actorAgentId alongside userName'
+    );
+
+    const zaynHqSrc = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/ZaynHQView.js'), 'utf8');
+    const sidebarSrc261 = fs.readFileSync(path.join(__dirname, '../src/js/component/SidebarDash.js'), 'utf8');
+    const permSrc261 = fs.readFileSync(path.join(__dirname, '../src/js/utils/permissionUtils.js'), 'utf8');
+    const appSrc261 = fs.readFileSync(path.join(__dirname, '../src/js/App.js'), 'utf8');
+    assert(
+      zaynHqSrc.includes('https://zayn-agent-production.up.railway.app/office') &&
+        zaynHqSrc.includes('allow="microphone; autoplay"') &&
+        zaynHqSrc.includes('Open in Browser') &&
+        !zaynHqSrc.includes('window.open('),
+      'ZaynHQView.js embeds /office via sandboxed iframe with microphone/autoplay allow & Open in Browser link (zero window.open)'
+    );
+    assert(
+      sidebarSrc261.includes('to="/ZaynHQ"') &&
+        sidebarSrc261.includes('(isCEO || isGG || isAdminRole || hasSuperAdminAccess)') &&
+        permSrc261.includes("pattern: /^\\/zaynhq/i") &&
+        appSrc261.includes("path='ZaynHQ'"),
+      'Zayn HQ sidebar link and /ZaynHQ route are wired and gated strictly to CEO / authorized Admin roles'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

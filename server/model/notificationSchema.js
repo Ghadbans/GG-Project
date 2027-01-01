@@ -32,6 +32,8 @@ const notificationSchema = new Schema(
       }
     },
     branchId: { type: String, default: 'HQ' },
+    actorAgentId: { type: String, trim: true, default: '' },
+    userName: { type: String, trim: true, default: '' },
 },
   {
     collection: "notification",

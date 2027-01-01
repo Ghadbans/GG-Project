@@ -287,6 +287,7 @@ const ROUTE_PERMISSION_MAP = [
   { pattern: /^\/techniciandailyreportview/i, module: 'Technician-Daily-Report', action: 'read' },
 
   // Settings & Access Control
+  { pattern: /^\/zaynhq/i, module: 'Zayn HQ', action: 'read', ceoOnly: true },
   { pattern: /^\/rolepermission/i, module: 'Grant-Access', action: 'read', ceoOnly: true },
   { pattern: /^\/grantaccess/i, module: 'Grant-Access', action: 'read', ceoOnly: true },
   { pattern: /^\/useraccount/i, module: 'User Account', action: 'read', ceoOnly: true },

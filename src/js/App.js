@@ -186,6 +186,7 @@ const TewmViewAdmin = React.lazy(() => import('./AdminView1/TewmViewAdmin'))
 const PayRollViewAdmin = React.lazy(() => import('./AdminView1/PayRollViewAdmin'))
 const ExpensesViewAdmin = React.lazy(() => import('./AdminView1/ExpensesViewAdmin'))
 const RateViewAdmin = React.lazy(() => import('./AdminView1/RateViewAdmin'))
+const ZaynHQView = React.lazy(() => import('./AdminView1/ZaynHQView'))
 const MarketingViewAdmin = React.lazy(() => import('./AdminView1/PageView/MarketingView/MarketingViewAdmin'))
 const InspectionReportView = React.lazy(() => import('./AdminView1/PageView/InspectionReport/InspectionReportView'))
 const InspectionReportForm = React.lazy(() => import('./AdminView1/PageView/InspectionReport/InspectionReportForm'))
@@ -570,6 +571,7 @@ function App() {
             <Route path='TechnicianDailyReportForm/:id' element={<TechnicianDailyReportForm />}></Route>
             <Route path='RateViewAdmin' element={<RateViewAdmin />}></Route>
             <Route path='rate' element={<RateViewAdmin />}></Route>
+            <Route path='ZaynHQ' element={<ZaynHQView />}></Route>
             <Route path='RolePermission' element={<RolePermission />}></Route>
             <Route path='UserAccount' element={<UserAccount />}></Route>
             <Route path='CompanyProfile' element={<CompanyProfile />}></Route>

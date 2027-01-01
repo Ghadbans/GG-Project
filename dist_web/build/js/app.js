@@ -4534,6 +4534,27 @@ var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRun
 
 /***/ },
 
+/***/ 15926
+(__unused_webpack_module, exports, __webpack_require__) {
+
+"use strict";
+var __webpack_unused_export__;
+
+"use client";
+
+var _interopRequireDefault = __webpack_require__(24994);
+__webpack_unused_export__ = ({
+  value: true
+});
+exports.A = void 0;
+var _createSvgIcon = _interopRequireDefault(__webpack_require__(42032));
+var _jsxRuntime = __webpack_require__(74848);
+var _default = exports.A = (0, _createSvgIcon.default)( /*#__PURE__*/(0, _jsxRuntime.jsx)("path", {
+  d: "M20 9V7c0-1.1-.9-2-2-2h-3c0-1.66-1.34-3-3-3S9 3.34 9 5H6c-1.1 0-2 .9-2 2v2c-1.66 0-3 1.34-3 3s1.34 3 3 3v4c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2v-4c1.66 0 3-1.34 3-3s-1.34-3-3-3M7.5 11.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S9.83 13 9 13s-1.5-.67-1.5-1.5M16 17H8v-2h8zm-1-4c-.83 0-1.5-.67-1.5-1.5S14.17 10 15 10s1.5.67 1.5 1.5S15.83 13 15 13"
+}), 'SmartToy');
+
+/***/ },
+
 /***/ 10420
 (__unused_webpack_module, exports, __webpack_require__) {
 
@@ -95250,6 +95271,8 @@ var Payment = __webpack_require__(2291);
 var Contacts = __webpack_require__(97484);
 // EXTERNAL MODULE: ./node_modules/@mui/icons-material/AdminPanelSettings.js
 var AdminPanelSettings = __webpack_require__(26431);
+// EXTERNAL MODULE: ./node_modules/@mui/icons-material/SmartToy.js
+var SmartToy = __webpack_require__(15926);
 // EXTERNAL MODULE: ./src/js/component/SideMaintenance.js + 1 modules
 var SideMaintenance = __webpack_require__(69610);
 // EXTERNAL MODULE: ./src/js/component/SideMaintenanceMenu.js
@@ -95497,6 +95520,7 @@ function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = 
 
 
 
+
 var isInstalledApp = typeof window !== 'undefined' && Boolean(window.electron || typeof navigator !== 'undefined' && /electron/i.test(navigator.userAgent) || window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform() || window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
 var BLOCK_FACTORY_ROUTES = ['/FactoryProductsView', '/FactoryConfigView', '/FactoryProductionView', '/FactoryMixerView', '/FactoryDamageView', '/FactorySalesView', '/FactoryTrackingView', '/FactoryWorkerPaymentView', '/BlockConfigView', '/BlockProductionView', '/BlockMixerView', '/BlockDamageView', '/BlockSalesView', '/BlockTrackingView', '/WorkerPaymentView'];
 function resolveGroupForPath(pathname) {
@@ -95517,7 +95541,7 @@ function resolveGroupForPath(pathname) {
   if (p.startsWith('/tewm') || p.startsWith('/employee') || p.startsWith('/selfattendance') || p.startsWith('/attendancekiosk') || p.startsWith('/payroll')) {
     return 'hr';
   }
-  if (p.startsWith('/useraccount') || p.startsWith('/rolepermission') || p.startsWith('/grantaccess') || p.startsWith('/settings') || p.startsWith('/companyprofile') || p.startsWith('/branchmanagement')) {
+  if (p.startsWith('/useraccount') || p.startsWith('/rolepermission') || p.startsWith('/grantaccess') || p.startsWith('/settings') || p.startsWith('/companyprofile') || p.startsWith('/zaynhq') || p.startsWith('/branchmanagement')) {
     return 'admin';
   }
   return 'overview';
@@ -95548,7 +95572,7 @@ function loadInitialGroupState(activeGroup) {
   });
 }
 function SidebarDash(_ref) {
-  var _user$data3, _user$data4, _user$data5, _user$data6, _inspectionReportRow$, _techDailyReportRow$a;
+  var _user$data3, _user$data4, _user$data5, _user$data6, _user$data7, _inspectionReportRow$, _techDailyReportRow$a;
   var onView2 = _ref.onView2,
     onView3 = _ref.onView3,
     onView4 = _ref.onView4,
@@ -95701,8 +95725,9 @@ function SidebarDash(_ref) {
   }, [user]);
   var isGG = ((_user$data3 = user.data) === null || _user$data3 === void 0 ? void 0 : _user$data3.userName) === 'GG';
   var isCEO = ((_user$data4 = user.data) === null || _user$data4 === void 0 ? void 0 : _user$data4.role) === 'CEO';
+  var isAdminRole = String(((_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.role) || '').trim().toUpperCase() === 'ADMIN';
   var currentTenant = (0,es/* useSelector */.d4)(authSlice/* selectCurrentTenant */.eV);
-  var hasSuperAdminAccess = Boolean((user === null || user === void 0 || (_user$data5 = user.data) === null || _user$data5 === void 0 ? void 0 : _user$data5.isSuperAdmin) === true || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.isSuperAdmin) === true || (user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.superAdminRole) && user.data.superAdminRole !== 'none' || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) && currentTenant.superAdminRole !== 'none');
+  var hasSuperAdminAccess = Boolean((user === null || user === void 0 || (_user$data6 = user.data) === null || _user$data6 === void 0 ? void 0 : _user$data6.isSuperAdmin) === true || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.isSuperAdmin) === true || (user === null || user === void 0 || (_user$data7 = user.data) === null || _user$data7 === void 0 ? void 0 : _user$data7.superAdminRole) && user.data.superAdminRole !== 'none' || (currentTenant === null || currentTenant === void 0 ? void 0 : currentTenant.superAdminRole) && currentTenant.superAdminRole !== 'none');
   var hasRead = modName => grantAccess.some(row => {
     var _row$access;
     return row.moduleName === modName && ((_row$access = row.access) === null || _row$access === void 0 ? void 0 : _row$access.readM) === true;
@@ -96303,6 +96328,25 @@ function SidebarDash(_ref) {
     style: isActive('/CompanyProfile') ? activeStyle : null
   }, /*#__PURE__*/react.createElement(Store/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
     primary: "Company Profile"
+  })), (isCEO || isGG || isAdminRole || hasSuperAdminAccess) && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
+    sx: {
+      color: '#0369a1',
+      py: 0.7
+    },
+    component: react_router_dom_dist/* NavLink */.k2,
+    to: "/ZaynHQ",
+    onClick: handleNavClick,
+    style: isActive('/ZaynHQ') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(ListItemIcon/* default */.A, {
+    sx: {
+      color: '#0369a1'
+    },
+    style: isActive('/ZaynHQ') ? activeStyle : null
+  }, /*#__PURE__*/react.createElement(SmartToy/* default */.A, null)), /*#__PURE__*/react.createElement(ListItemText/* default */.A, {
+    primary: "Zayn HQ",
+    primaryTypographyProps: {
+      fontWeight: 700
+    }
   })), hasSuperAdminAccess && /*#__PURE__*/react.createElement(ListItemButton/* default */.A, {
     sx: {
       color: '#30368a',
@@ -99276,6 +99320,11 @@ var ROUTE_PERMISSION_MAP = [
 },
 // Settings & Access Control
 {
+  pattern: /^\/zaynhq/i,
+  module: 'Zayn HQ',
+  action: 'read',
+  ceoOnly: true
+}, {
   pattern: /^\/rolepermission/i,
   module: 'Grant-Access',
   action: 'read',
@@ -128612,7 +128661,7 @@ Object.assign(esm_lookup, {
 (module) {
 
 "use strict";
-module.exports = {"rE":"3.7.159"};
+module.exports = {"rE":"3.7.160"};
 
 /***/ }
 
@@ -128736,7 +128785,7 @@ module.exports = {"rE":"3.7.159"};
 /******/ 		// This function allow to reference async chunks
 /******/ 		__webpack_require__.u = (chunkId) => {
 /******/ 			// return url for filenames based on template
-/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"b37204077c2a7b785677","327":"64da888bd34471a9dd39","441":"60121bf1fe67e21cd54a","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"cb1c5df051af1c5ec701","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"1e456b5fb1895df1c7d2","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1531":"d29e7158b2f28aec147d","1624":"196500e8119beb5f9dde","1645":"4161bd9ca4a103002e1d","1679":"0f06f13db9ae86045378","1694":"d9a3a5bb0c85e4d33282","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"9b64094d4c683b101013","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"442a8415afd61a0dbf1f","2495":"69cbaeb1aec40d1d8c88","2529":"e645623fc09c11a369b3","2533":"4d00f900931f36f48df2","2572":"8fdfdb0291d648e5e350","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"708e1266ece91e6eadd1","2685":"8a9ebff53a19edc2c50e","2687":"15b296c6b6a1d7cafb3f","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"c64c1473451f6fa223cd","2992":"71403ec3e72c30980908","3009":"9e28ed0f71725dccede6","3058":"d80f289b7d8c8eb9ad94","3094":"3f85689d3e9ed69e3e33","3229":"4fb51fa3d4b972ba355b","3426":"c07d8118deb3e42aadaf","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"a333463090d299a17f86","3818":"e7e4e4ca6f1383b7b416","3970":"371a94f3bdcb9b0c1c24","3976":"58fdeb0cf85d4ed43359","4001":"2b26fb10879905eac19f","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"b88c3a51198e071f17ad","4444":"4709f7cadeb9d7991537","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"97ae433420b872163aef","4841":"e4dadba18abfe7a54c67","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"f88d7a8af5bbcd9666c3","5394":"2765cb7635288b957ab4","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"ee2c63636f06bfb2e8aa","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"cb9c99536d3d656d1344","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"b34a53667727456132b4","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"f6f860bec906157be31c","7645":"eb8b6da16d690f2623c5","7801":"32348d8228cec0200113","7897":"abe3c3d4883f31e9e9a3","7922":"743a5abf344a8a3e1764","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"4fda29afbd17237d4d12","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"82f4d8cdba539a44e525","9573":"b585393c0f8590f126bb","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"0d449dc013ec2ad039e8","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ded089b5c1e0c05b3a49"}[chunkId] + ".app.js";
+/******/ 			return "" + chunkId + "." + {"67":"ac18557296b877266335","100":"6fc764a92192ce251cd1","108":"76e7de7d04414b3c33f1","116":"d85e45151cdf11f73297","118":"37ce62a2161728168e89","163":"64416b114efca0f0fc14","223":"14c853e0cb424a3df3f4","296":"48cf9d6db2db8f8f1cd8","302":"b37204077c2a7b785677","327":"64da888bd34471a9dd39","441":"60121bf1fe67e21cd54a","457":"f1375a009b1df42c50cb","483":"1843a5f96d4a1983854a","590":"3c3efd8f3a914429f9eb","712":"961d66c85e54c4e5eeea","742":"e1604d7203931a43bde7","778":"1a96abfbbd88c97c53d4","787":"ba961506467a22f4318c","808":"8bc0cbc7d68143fee6e8","864":"45a1dea2f858ca469c5f","885":"cb1c5df051af1c5ec701","956":"f021b7e6c7842609b1b9","1019":"758d14c6c01669faf461","1096":"09ce0b29b5694c207176","1168":"c4508ce0d01502ea1a13","1195":"1e456b5fb1895df1c7d2","1223":"ce9991d6ae41a5b266b5","1251":"e599a15b0fb61634fcf1","1364":"d7c3ddda2e1ca1537d6f","1500":"8c93e23b5f6878187192","1531":"d29e7158b2f28aec147d","1624":"196500e8119beb5f9dde","1645":"4161bd9ca4a103002e1d","1679":"0f06f13db9ae86045378","1694":"d9a3a5bb0c85e4d33282","1722":"fe84411d62838440a2fb","1853":"c84a1883c9e39451d0d1","1861":"5f634c49935443feeafd","1919":"06c6c1b4b74b08d9ee51","1985":"9b64094d4c683b101013","2122":"b9cc40f8aef9eda61a52","2153":"c4ce4c0b90bbeb8bbd47","2400":"e134ebd598b8673cb206","2410":"442a8415afd61a0dbf1f","2495":"69cbaeb1aec40d1d8c88","2529":"e645623fc09c11a369b3","2533":"4d00f900931f36f48df2","2572":"8fdfdb0291d648e5e350","2605":"7cafa67313f79b203a77","2608":"a86e0ce81d9f46c9b9e6","2611":"708e1266ece91e6eadd1","2685":"8a9ebff53a19edc2c50e","2687":"15b296c6b6a1d7cafb3f","2756":"3a9e6ac74a0dd1187515","2757":"0393d58dd33c10841e6d","2778":"8aa7943f49475de4e55f","2821":"8982d2c0ba9d71dd99e6","2835":"c60a8133d2512e17e0c3","2982":"c64c1473451f6fa223cd","2992":"71403ec3e72c30980908","3009":"9e28ed0f71725dccede6","3058":"d80f289b7d8c8eb9ad94","3094":"3f85689d3e9ed69e3e33","3229":"4fb51fa3d4b972ba355b","3426":"c07d8118deb3e42aadaf","3502":"2513f0a1a81c34024ef0","3547":"4495f242518fafcc40c3","3636":"eaa939a3638155b9e4cb","3697":"0982d87eb2fc5e0f026d","3741":"f309d57de22d20a30448","3769":"53fc48d46ecd5406619e","3808":"a333463090d299a17f86","3818":"e7e4e4ca6f1383b7b416","3970":"371a94f3bdcb9b0c1c24","3976":"58fdeb0cf85d4ed43359","4001":"2b26fb10879905eac19f","4006":"e9a9ad4b4ff93eb261ec","4107":"fb41f9b0fea95407e569","4184":"77c542ed45f74a4ff1da","4199":"240a27996d2c598b593b","4237":"ae9e77c6d4f5a70c297a","4270":"b88c3a51198e071f17ad","4444":"4709f7cadeb9d7991537","4731":"3a0d7f2df0c3426a5c6a","4783":"f85a49a4f2f075ee6ec8","4796":"97ae433420b872163aef","4841":"e4dadba18abfe7a54c67","5059":"a695bb341249b07ac6ad","5194":"477ad6fff3fe54e38e5d","5391":"f88d7a8af5bbcd9666c3","5394":"2765cb7635288b957ab4","5646":"abf6d8db13b31b5a5ad5","5754":"d8426153554d79539d4d","5824":"ee2c63636f06bfb2e8aa","5881":"b311feed3ad905adb224","5910":"cec3427f2f098bf491fe","5919":"a74a9df4f9e65ac52246","5934":"1ed0cf595fa8d5cf4f41","6155":"0f935fa8adcb0e6f0636","6214":"33ccf110809a6a5bfca3","6226":"565aef2b578671f4209d","6619":"f8321560a96bdc84499b","6671":"cb9c99536d3d656d1344","6685":"ef79f20926e7ef2e8aea","6725":"55943b61251d1b656353","6727":"8c7d2101f5fbc9bf16c0","6744":"a232089d855f1a94c6e7","7120":"7fd158e1cce07db78f95","7149":"0444d1aa9f69ae84d67f","7171":"33980eadc62e3673564a","7269":"e690f1cc54bf9c993fd9","7270":"7c7e228b898962ebbc3b","7384":"d53cb28587cb394815de","7405":"78560f1d16902fd99efb","7444":"cca11b25fc522a1b03bc","7445":"b34a53667727456132b4","7539":"feb8d4ae0098b14595c9","7592":"2fd799fdfb337ae718d3","7612":"f6f860bec906157be31c","7645":"eb8b6da16d690f2623c5","7801":"32348d8228cec0200113","7897":"abe3c3d4883f31e9e9a3","7922":"743a5abf344a8a3e1764","7941":"2251f008d1a95b7b0556","7997":"e1d247da70ca531e80b6","8011":"47b86eec1d754d4ee3b1","8017":"a482dd924a28bbc868af","8027":"883d2db740d74d9f5576","8060":"4fda29afbd17237d4d12","8083":"0e59dbf3595ea67da4fb","8117":"7b7f5f47f4512147a9b4","8158":"b9fc1eb42bc9c6f60646","8282":"e03f5220d9db5e5c7aea","8289":"40b35f85e3ef2e1d06e1","8354":"4a3f6e56b396b4c8f4f9","8442":"81f339576b8f666f986d","8520":"53fbf65ccd51d2959aab","8646":"dbe225ae37efa1e9d50b","8685":"3f7d57c044179f8cd97c","8838":"2351b6d002c3b295e74e","8849":"f8a74de60ba5dd3f1ded","8979":"1738a4bd0e6ca46c7ffc","9220":"4181006d8c7543128350","9246":"55efeebc81423fef86a2","9250":"1d5673ea7927168a64a3","9260":"51fa395e93b90fefc607","9270":"03b801e860aa08298c00","9528":"f558a92063dec3e3cecd","9564":"82f4d8cdba539a44e525","9573":"b585393c0f8590f126bb","9575":"117dcd12d32064aa85b9","9670":"dc141e703aa501b5fc33","9762":"adab9cc7df1a07c6599a","9773":"0d449dc013ec2ad039e8","9846":"764c2289e40d9dbbf75b","9971":"1c5fc4c2e12612f052cc","9998":"ded089b5c1e0c05b3a49"}[chunkId] + ".app.js";
 /******/ 		};
 /******/ 	})();
 /******/ 	
@@ -148223,6 +148272,7 @@ var TewmViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* impor
 var PayRollViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 3009).then(__webpack_require__.bind(__webpack_require__, 3009)));
 var ExpensesViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 9575).then(__webpack_require__.bind(__webpack_require__, 79575)));
 var RateViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 1531).then(__webpack_require__.bind(__webpack_require__, 71531)));
+var ZaynHQView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8158).then(__webpack_require__.bind(__webpack_require__, 98158)));
 var MarketingViewAdmin = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8083).then(__webpack_require__.bind(__webpack_require__, 58083)));
 var InspectionReportView = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 8979).then(__webpack_require__.bind(__webpack_require__, 28979)));
 var InspectionReportForm = /*#__PURE__*/react.lazy(() => __webpack_require__.e(/* import() */ 2400).then(__webpack_require__.bind(__webpack_require__, 52400)));
@@ -148824,6 +148874,9 @@ function App_App() {
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "rate",
     element: /*#__PURE__*/react.createElement(RateViewAdmin, null)
+  }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
+    path: "ZaynHQ",
+    element: /*#__PURE__*/react.createElement(ZaynHQView, null)
   }), /*#__PURE__*/react.createElement(dist/* Route */.qh, {
     path: "RolePermission",
     element: /*#__PURE__*/react.createElement(RolePermission, null)

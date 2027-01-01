@@ -1,10 +1,39 @@
 const notificationSchema = require('../model/notificationSchema');
 
+const AGENT_DESK_LABELS = Object.freeze({
+  'zayn-chief': 'ZAYN (AI Agent)',
+  'beirut-ops': 'BEIRUT (AI Agent)',
+  'shanghai-supply': 'SHANGHAI (AI Agent)',
+  'zurich-finance': 'ZURICH (AI Agent)',
+  'geneva-legal': 'GENEVA (AI Agent)',
+  'makati-comms': 'MAKATI (AI Agent)',
+  'tokyo-hr': 'TOKYO (AI Agent)',
+  'dubai-projects': 'DUBAI (AI Agent)',
+  'cairo-security': 'CAIRO (AI Agent)',
+  'nairobi-marketing': 'NAIROBI (AI Agent)',
+});
+
+/**
+ * Formats an agent service account ID into a canonical audit label
+ * (e.g. "beirut-ops" -> "BEIRUT (AI Agent)", "shanghai-supply" -> "SHANGHAI (AI Agent)").
+ */
+function formatAgentActorLabel(actorAgentId = '') {
+  const clean = String(actorAgentId || '').trim().toLowerCase();
+  if (!clean) return 'ZAYN (AI Agent)';
+  if (AGENT_DESK_LABELS[clean]) return AGENT_DESK_LABELS[clean];
+  const prefix = clean.split(/[-_\s]+/)[0].toUpperCase();
+  return `${prefix || 'ZAYN'} (AI Agent)`;
+}
+
 /**
  * Resolves the human-readable actor name from an Express request.
- * Identifies Zayn (JWT service user or webhook bridge) as "ZAYN (AI Agent)".
+ * Identifies per-desk AI Agents (Rule 261) and Zayn as "<DESK> (AI Agent)" / "ZAYN (AI Agent)".
  */
 function resolveActorName(req, fallbackName = 'System') {
+  const agentId = (req?.actorAgentId || req?.user?.actorAgentId || req?.body?.actorAgentId || '').toString().trim().toLowerCase();
+  if (agentId && (req?.user?.isAgentServiceAccount || AGENT_DESK_LABELS[agentId])) {
+    return formatAgentActorLabel(agentId);
+  }
   const rawName = (req?.user?.employeeName || req?.user?.userName || '').toString().trim();
   if (rawName) {
     if (rawName.toUpperCase() === 'ZAYN' || rawName.toUpperCase().startsWith('ZAYN ')) {
@@ -46,7 +75,12 @@ async function appendHistoryEntry(docOrId, req, action, details = '', options = 
           ? String(docOrId._id)
           : '';
 
-    const actor = resolveActorName(req, options.actor || 'System');
+    const resolvedAgentId = String(
+      options.actorAgentId || req?.actorAgentId || req?.user?.actorAgentId || req?.body?.actorAgentId || ''
+    ).trim().toLowerCase();
+    const actor = options.actorAgentId
+      ? formatAgentActorLabel(options.actorAgentId)
+      : resolveActorName(req, options.actor || 'System');
     const moduleLabel = options.module ? ` ${options.module}` : '';
     const person = options.person || `${actor} ${action}${moduleLabel}`.trim();
     const reason = (details !== undefined && details !== null ? String(details) : '').trim();
@@ -75,6 +109,8 @@ async function appendHistoryEntry(docOrId, req, action, details = '', options = 
       reason,
       dateNotification: new Date(),
       branchId: branchId === 'ALL' ? 'HQ' : String(branchId || 'HQ'),
+      actorAgentId: resolvedAgentId,
+      userName: actor,
     });
     const saved = await entry.save();
     if (typeof req?.emitToTenant === 'function') {
@@ -390,6 +426,8 @@ async function logPaymentAuditSnapshot({ action, req, before = null, after = nul
 }
 
 module.exports = {
+  AGENT_DESK_LABELS,
+  formatAgentActorLabel,
   resolveActorName,
   appendHistoryEntry,
   upsertOrDedupeFrontendNotification,

@@ -18,6 +18,7 @@ const { toSafeObjectId } = require('../utils/objectIdUtils');
 const { requireAgentScope } = require('../Middleware/agentServiceAuth');
 const { computeBranchBankBalances, computeBankAccountStatement, round2, safeNum, toIsoDay } = require('../utils/bankBalanceUtils');
 const { DEFAULT_TENANT_ID } = require('../utils/tenantContext');
+const { appendHistoryEntry } = require('../utils/historyUtils');
 
 /**
  * 2027 Phase 2 Multi-Agent ERP Endpoints (Rule 260)
@@ -502,6 +503,14 @@ router.post('/maintenance/:id/field-evidence', requireAgentScope('agentAttachFie
       { new: true, strict: false }
     ).lean();
 
+    await appendHistoryEntry(
+      updated,
+      req,
+      'Attached Field Evidence',
+      `${evidenceItems.length} site photo(s) attached to ${updated.serviceName || safeId}${req.body?.technicianName ? ` (Technician: ${req.body.technicianName})` : ''}`,
+      { module: 'MAINTENANCE', actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'beirut-ops', branchId: updated.branchId || 'HQ' }
+    );
+
     return res.json({
       status: 200,
       data: {
@@ -550,6 +559,14 @@ router.patch('/maintenance/:id/request-closure', requireAgentScope('agentAttachF
       },
       { new: true, strict: false }
     ).lean();
+
+    await appendHistoryEntry(
+      updated,
+      req,
+      'Requested Closure',
+      `${updated.serviceName || safeId} moved to Pending Verification for supervisor/office sign-off${partsNotes ? ` — ${partsNotes}` : ''}`,
+      { module: 'MAINTENANCE', actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'beirut-ops', branchId: updated.branchId || 'HQ' }
+    );
 
     return res.json({
       status: 200,
@@ -600,6 +617,14 @@ router.post('/supplier-quotes', requireAgentScope('agentDraftPO'), async (req, r
       notes: String(req.body?.notes || '').trim(),
       actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'human',
     });
+
+    await appendHistoryEntry(
+      created,
+      req,
+      'Recorded Supplier Quote',
+      `Supplier quote from ${supplierName} (${evaluated.items.length} item(s), total ${evaluated.totalAmount}${evaluated.priceVarianceAlert ? ' — >10% price jump flagged' : ''})`,
+      { module: 'SUPPLIER QUOTE', actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'shanghai-supply', branchId }
+    );
 
     return res.json({
       status: 200,
@@ -683,6 +708,14 @@ router.post('/purchaseOrder/from-quote', requireAgentScope('agentDraftPO'), asyn
       await SupplierQuote.findByIdAndUpdate(quoteDoc._id, { $set: { status: 'Converted' } }).catch(() => {});
     }
 
+    await appendHistoryEntry(
+      po,
+      req,
+      'Created Draft',
+      `Draft PO-${String(nextOutNumber).padStart(6, '0')} for ${supplierName} (total ${evaluated.totalAmount}${evaluated.priceVarianceAlert ? ' — WARNING: >10% price jump flagged' : ''})`,
+      { module: 'PURCHASE ORDER', actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'shanghai-supply', branchId }
+    );
+
     return res.json({
       status: 200,
       data: po,
@@ -764,6 +797,14 @@ router.post('/invoice/:id/collection-log', requireAgentScope('agentLogCollection
       notes: String(req.body?.notes || '').trim(),
       actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'human',
     });
+
+    await appendHistoryEntry(
+      log,
+      req,
+      'Logged Collection Touch',
+      `${log.invoiceName || safeId} (${log.customerName || 'Client'}) via ${channel}${log.notes ? ` — ${log.notes}` : ''}`,
+      { module: 'INVOICE COLLECTION', actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'geneva-legal', branchId: log.branchId || 'HQ' }
+    );
 
     return res.json({
       status: 200,
@@ -860,6 +901,13 @@ router.post('/bank-accounts/:id/reconcile-import', requireAgentScope('agentReadF
     if (!statement) return res.status(404).json({ status: 404, message: 'Bank account not found.' });
 
     const comparison = reconcileBankStatementImportPure(statement.entries, externalRows);
+    await appendHistoryEntry(
+      String(safeId),
+      req,
+      'Reconciled Bank Statement',
+      `Read-only import for ${statement.account.name}: ${comparison.matchedCount} matched, ${comparison.unmatchedExternalCount} unmatched external, ${comparison.unmatchedErpCount} unmatched ERP`,
+      { module: 'BANK RECONCILIATION', actorAgentId: req.actorAgentId || req.body?.actorAgentId || 'zurich-finance', branchId: req.body?.branchId || req.query.branchId || 'HQ' }
+    );
     return res.json({
       status: 200,
       data: {
