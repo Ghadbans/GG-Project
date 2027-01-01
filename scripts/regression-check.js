@@ -7037,6 +7037,110 @@ async function runTests() {
     agentAuth.clearIdempotencyCacheForTests();
   }
 
+  // Group 2de: Rule 260 — 2027 Phase 2 Beirut/Shanghai/Zurich/Geneva ERP Endpoints & Guardrails
+  console.log('\n[Group 2de: Rule 260 — 2027 Phase 2 Beirut/Shanghai/Zurich/Geneva ERP Endpoints & Guardrails]');
+  {
+    const phase2 = require('../server/routes/agentPhase2Routes');
+    const phase2Src = fs.readFileSync(path.join(__dirname, '../server/routes/agentPhase2Routes.js'), 'utf8');
+
+    // (a) Beirut SLA Breaches: overdue visitDate + repeat-defect sites
+    const sla = phase2.computeSlaBreachesPure([
+      { _id: 'm1', serviceName: 'M-001401', status: 'Open', visitDate: '2026-12-20', serviceDate: '2026-12-19', customerName: { Customer: 'KREAM CAFE' }, itemDescriptionInfo: 'AC Split' },
+      { _id: 'm2', serviceName: 'M-001402', status: 'Close', visitDate: '2026-12-15', serviceDate: '2026-12-15', customerName: { Customer: 'KREAM CAFE' }, itemDescriptionInfo: 'AC Split' },
+      { _id: 'm3', serviceName: 'M-001403', status: 'Open', visitDate: '2027-01-10', serviceDate: '2027-01-01', customerName: 'OTHER CO', itemDescriptionInfo: 'Generator' },
+    ], { nowIso: '2027-01-01' });
+    assert(
+      sla.overdueCount === 1 && sla.overdueOrders[0].serviceName === 'M-001401' &&
+        sla.repeatDefectCount === 1 && sla.repeatDefectSites[0].customerName === 'KREAM CAFE',
+      `Beirut SLA breaches detect 1 overdue ticket (M-001401) and 1 repeat-defect site (KREAM CAFE)`
+    );
+
+    // (b) Shanghai >10% Price Jump Flag & Reorder Candidates
+    const catById = new Map([['i1', { _id: 'i1', itemName: 'Breaker 63A', itemCostPrice: 100 }]]);
+    const catByName = new Map([['BREAKER 63A', { _id: 'i1', itemName: 'Breaker 63A', itemCostPrice: 100 }]]);
+    const jumpEval = phase2.evaluatePriceVariancePure([{ itemId: 'i1', itemName: 'Breaker 63A', quantity: 2, unitPrice: 115 }], catById, catByName);
+    const normalEval = phase2.evaluatePriceVariancePure([{ itemId: 'i1', itemName: 'Breaker 63A', quantity: 2, unitPrice: 108 }], catById, catByName);
+    assert(
+      jumpEval.priceVarianceAlert === true && jumpEval.items[0].priceVariancePct === 15 &&
+        normalEval.priceVarianceAlert === false && normalEval.items[0].priceVariancePct === 8,
+      'Shanghai price variance evaluator flags >10% jumps (+15% = alert) and passes <=10% (+8% = normal)'
+    );
+
+    const reorders = phase2.computeReorderCandidatesPure(
+      [
+        { _id: 'i1', itemName: 'Breaker 63A', itemQuantity: 2, minStock: 10, itemCostPrice: 100 },
+        { _id: 'i2', itemName: 'Cable 4mm', itemQuantity: 50, minStock: 10, itemCostPrice: 5 },
+      ],
+      [{ status: 'Pending', items: [{ itemName: { _id: 'i1', itemName: 'Breaker 63A' }, itemBuy: 12 }] }]
+    );
+    assert(
+      reorders.length === 1 && reorders[0].itemName === 'Breaker 63A' && reorders[0].openPurchaseDemand === 12,
+      'Shanghai reorder candidates combine below-min-stock items with open PUR- demand'
+    );
+
+    // (c) Zurich/Geneva Actionable A/R Aging (deducts credit, respects cooldown & VIP/opt-out/external boundary)
+    const ar = phase2.computeActionableArAgingPure({
+      nowIso: '2027-01-01',
+      cooldownDays: 7,
+      invoices: [
+        { _id: 'inv1', invoiceName: 'INV-001', invoiceDueDate: '2026-11-15', status: 'Sent', balanceDue: 500, customerName: { _id: 'c1', Customer: 'KREAM CAFE' } },
+        { _id: 'inv2', invoiceName: 'INV-002', invoiceDueDate: '2026-10-01', status: 'Sent', balanceDue: 800, customerName: { _id: 'c2', Customer: 'VIP CLIENT' } },
+      ],
+      customers: [
+        { _id: 'c1', Customer: 'KREAM CAFE', credit: 100, customerCompanyPhone: '+243970000100' },
+        { _id: 'c2', Customer: 'VIP CLIENT', credit: 0, isVip: true },
+      ],
+      collectionLogs: [
+        { invoiceId: 'inv1', customerId: 'c1', createdAt: '2026-12-29T10:00:00Z' }, // 3 days ago -> cooldown active
+      ],
+    });
+    assert(
+      ar.actionableCount === 1 && ar.actionable[0].netBalanceAfterCredit === 400 &&
+        ar.actionable[0].cooldownActive === true && ar.actionable[0].eligibleForAutoDraft === false &&
+        ar.excludedCount === 1 && ar.excluded[0].vipOrDisputed === true,
+      'Actionable A/R aging deducts customer credit, enforces per-client cooldown, and excludes VIP/disputed accounts'
+    );
+
+    // (d) Zurich Reconciliation Exceptions & Strictly Read-Only Bank Statement Import
+    const reconEx = phase2.computeReconciliationExceptionsPure({
+      bankBalances: [{ name: 'SOFI B', liveBalanceUSD: -25, liveBalanceFC: 0 }],
+      expenses: [{ expenseNumber: 55, isAutoBankFee: true, sourceRef: null }],
+      itemPurchases: [{ itemPurchaseNumber: 12, payments: [{ mode: 'Bank Transfer', amount: 150, bankAccountId: '', bankAccountName: '' }] }],
+      invoices: [{ invoiceName: 'INV-99', status: 'Sent', CheckTvA: true, totalInvoice: 200, tax: 0 }],
+      posOrders: [{ status: 'Paid', totalUSD: 350 }],
+    });
+    assert(
+      reconEx.exceptionCount === 4 && reconEx.posTotalUSD === 350,
+      `Reconciliation exceptions detect all 4 anomaly categories (negative bank, unmatched fee, unlinked IP, VAT) + POS total $350`
+    );
+
+    const bankImport = phase2.reconcileBankStatementImportPure(
+      [
+        { id: 'opening', isAnchor: true, runningBalanceUSD: 1000 },
+        { id: 'tx1', isAnchor: false, dateIso: '2026-12-20', ref: 'DEP-0002', type: 'Deposit', direction: 'IN', inUSD: 500, outUSD: 0, feeUSD: 10, deltaUSD: 490 },
+      ],
+      [
+        { date: '2026-12-20', ref: 'EXT-1', amount: 490, direction: 'IN', description: 'Wire in' },
+        { date: '2026-12-22', ref: 'EXT-2', amount: 75, direction: 'OUT', description: 'Unrecorded bank charge' },
+      ]
+    );
+    assert(
+      bankImport.readOnly === true && bankImport.mutationsPerformed === 0 &&
+        bankImport.matchedCount === 1 && bankImport.unmatchedExternalCount === 1 && bankImport.unmatchedErpCount === 0,
+      'Bank statement import reconciliation is strictly read-only (0 mutations) and accurately separates matched vs unmatched rows'
+    );
+
+    // (e) Static route guardrails: Draft-only PO, Pending Verification closure, posViewAllTerminals enforcement
+    assert(
+      phase2Src.includes("AGENT_PO_DRAFT_ONLY") &&
+        phase2Src.includes("status: 'Pending Verification'") &&
+        phase2Src.includes("POS_ALL_TERMINALS_REQUIRED") &&
+        phase2Src.includes("requireAgentScope('agentAttachFieldEvidence')") &&
+        phase2Src.includes("requireAgentScope('agentLogCollection')"),
+      'agentPhase2Routes.js enforces Draft-only PO, Pending Verification closure, posViewAllTerminals, and least-privilege scopes'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

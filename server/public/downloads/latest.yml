@@ -1,8 +1,8 @@
-version: 3.7.158
+version: 3.7.159
 files:
-  - url: Global Gate Setup 3.7.158.exe
-    sha512: tUVLngvIzglgDPi5XPdaXhV/fN2pXIZw7UXuK1R349bKhTXX6JYdnwlvrP9K/fX2O7P7ZsQCzXT+mJD1NJ58lA==
-    size: 88321955
-path: Global Gate Setup 3.7.158.exe
-sha512: tUVLngvIzglgDPi5XPdaXhV/fN2pXIZw7UXuK1R349bKhTXX6JYdnwlvrP9K/fX2O7P7ZsQCzXT+mJD1NJ58lA==
-releaseDate: '2027-01-01T15:59:53.237Z'
+  - url: Global Gate Setup 3.7.159.exe
+    sha512: 1yGRM57lJjYY/43+CYQVXQcdmFgs6Tnn8EgZW6hs8/qrZYzC+BBgvgnV3AE7B2u/BP5/79ShMDdDintu6dB2ww==
+    size: 88321965
+path: Global Gate Setup 3.7.159.exe
+sha512: 1yGRM57lJjYY/43+CYQVXQcdmFgs6Tnn8EgZW6hs8/qrZYzC+BBgvgnV3AE7B2u/BP5/79ShMDdDintu6dB2ww==
+releaseDate: '2027-01-01T16:32:37.997Z'
