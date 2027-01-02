@@ -29,26 +29,114 @@ const FB_PAGE_ACCESS_TOKEN = process.env.FB_PAGE_ACCESS_TOKEN || '';
 
 
 /**
- * Strip meta-instructions, internal AI prompts, and conversational filler
+ * Strip meta-instructions, internal AI prompts, and conversational filler, plus fix common typos
  */
 function sanitizeUserBrief(raw) {
   let s = String(raw || '').trim();
-  s = s.replace(/(?:please\s+)?(?:make|create|design|generate|build|write)\s+(?:me\s+)?(?:a\s+|an\s+)?(?:pro\s*fessional|professional|clean|nice|catchy|good|luxury)?\s*(?:flyer|banner|poster|ad|advertisement|design|promo|video|reel)?\s*(?:for|about|of)?\s*(?:the\s+)?(?:my\s+|our\s+)?/gi, ' ');
+  // Repeatedly strip leading conversational / prompt-instruction prefixes (e.g. "CREATE FOR ME A FLYER FOR ...")
+  const prefixPattern = /^\s*(?:please\s+)?(?:can\s+you\s+)?(?:make|create|design|generate|build|write|prepare|do|give)\s+(?:for\s+me\s+|me\s+|for\s+us\s+|us\s+)?(?:a\s+|an\s+|the\s+)?(?:very\s+)?(?:pro\s*fessional|professional|clean|nice|catchy|good|luxury|beautiful|festive|modern|elegant|simple)?\s*(?:flyer|banner|poster|card|ad|advertisement|design|promo|promotion|video|reel|post|greeting|announcement)\s*(?:for|about|of|saying|with|that\s+says|:|-)?\s*(?:the\s+)?(?:my\s+|our\s+)?/i;
+  for (let i = 0; i < 3; i++) {
+    const next = s.replace(prefixPattern, '').trim();
+    if (next === s) break;
+    s = next;
+  }
+  // Catch residual leading "for me a flyer ..." or "me a flyer ..."
+  s = s.replace(/^\s*(?:for\s+)?me\s+(?:a\s+|an\s+)?(?:flyer|poster|banner|card|video|reel|post)\s*(?:for|about|of|saying|with|:|-)?\s*/i, '');
   s = s.replace(/don'?t\s+use\s+(?:to|too)\s+much\s+text!?/gi, '');
   s = s.replace(/no\s+too\s+much\s+text!?/gi, '');
   s = s.replace(/urgent!?|fast\s+please!?|asap!?|please!?/gi, '');
   s = s.replace(/make\s+it\s+(?:pro|professional|good|clean|luxury)!?/gi, '');
+  // Deterministic spellcheck for common marketing & holiday typos
+  const typoFixes = [
+    [/\bcristmas\b/gi, 'Christmas'],
+    [/\bchirstmas\b/gi, 'Christmas'],
+    [/\bchrismas\b/gi, 'Christmas'],
+    [/\bxmass\b/gi, 'Christmas'],
+    [/\bhapy\b/gi, 'Happy'],
+    [/\bnew\s+yer\b/gi, 'New Year'],
+    [/\bmery\b/gi, 'Merry'],
+    [/\bmaintanance\b/gi, 'Maintenance'],
+    [/\bmaintenace\b/gi, 'Maintenance'],
+    [/\bsollar\b/gi, 'Solar'],
+    [/\bcongratulaton(s)?\b/gi, 'Congratulations'],
+    [/\bpromoton\b/gi, 'Promotion'],
+    [/\bspecial\s+ofer\b/gi, 'Special Offer'],
+  ];
+  for (const [rx, rep] of typoFixes) {
+    s = s.replace(rx, rep);
+  }
   s = s.replace(/[\r\n]+/g, ' ');
   s = s.replace(/\s{2,}/g, ' ');
   return s.trim();
 }
 
 /**
- * Intelligent B2B & Retail Marketing Copy Engine (Universal Products & Services)
+ * Dynamic Campaign Mood / Category Detector (Rule 267)
+ * Distinguishes warm corporate greetings / holidays / announcements from commercial sales promotions.
+ */
+function detectCampaignCategory(rawBrief) {
+  const text = `${String(rawBrief || '')} ${sanitizeUserBrief(rawBrief)}`.toLowerCase();
+  if (
+    /\b(happy\s+new\s+year|new\s+year|merry\s+christmas|christmas|cristmas|noel|noël|bonne\s+ann[eé]e|joyeux\s+no[eë]l|meilleurs\s+v[oœ]ux|season'?s?\s+greeting|happy\s+holiday|eid\s+mubarak|eid\s+al|ramadan\s+kareem|ramadan\s+mubarak|congratulation|f[eé]licitation|independence\s+day|thank\s+you|warm\s+wishes|best\s+wishes|happy\s+easter|joyeuses\s+p[aâ]ques|anniversary|celebration)\b/i.test(text)
+  ) {
+    return 'greeting';
+  }
+  return 'promo';
+}
+
+/**
+ * Intelligent B2B & Retail Marketing Copy Engine (Universal Products, Services & Corporate Greetings)
  */
 function parseMarketingContent(rawBrief, customSlogan = '') {
   const clean = sanitizeUserBrief(rawBrief);
   const lower = `${String(rawBrief || '').toLowerCase()} ${clean.toLowerCase()}`;
+  const campaignCategory = detectCampaignCategory(rawBrief);
+
+  if (campaignCategory === 'greeting') {
+    let headline = clean.split(/[.\n|;]/)[0] || 'SEASON’S GREETINGS & BEST WISHES';
+    if (headline.length > 72) {
+      const trimmed = headline.substring(0, 72);
+      const lastSpace = trimmed.lastIndexOf(' ');
+      headline = lastSpace > 32 ? trimmed.substring(0, lastSpace) : trimmed;
+    }
+    headline = headline.toUpperCase();
+    const subtitle = 'Wishing our valued clients, partners, and community warmth, joy, and continued prosperity.';
+    const finalSlogan = customSlogan ? customSlogan.trim() : 'Thank you for your trust and partnership throughout the year.';
+    const fbCaption =
+      `✨ **${headline}** ✨\n\n` +
+      `${subtitle}\n\n` +
+      `${finalSlogan}\n\n` +
+      `Warm regards from the entire **Global Gate SARL** team in Kolwezi, Lualaba, DR Congo.\n` +
+      `🌐 www.globalgate.sarl | 📞 +243 827 722 222\n\n` +
+      `#GlobalGateSARL #Kolwezi #Lualaba #DRC #SeasonsGreetings #BestWishes`;
+    const igCaption =
+      `✨ ${headline} ✨\n\n` +
+      `${subtitle}\n\n` +
+      `${finalSlogan}\n\n` +
+      `— Global Gate SARL · Kolwezi, DRC\n🌐 www.globalgate.sarl\n\n` +
+      `#GlobalGateSARL #Kolwezi #Lualaba #DRC #SeasonsGreetings #WarmWishes`;
+    const waCaption =
+      `✨ *${headline}* ✨\n\n` +
+      `${subtitle}\n\n` +
+      `${finalSlogan}\n\n` +
+      `Warm regards,\n*Global Gate SARL* — Kolwezi, DRC\n📞 +243 827 722 222 | 🌐 www.globalgate.sarl`;
+
+    return {
+      cleanBrief: clean,
+      campaignCategory: 'greeting',
+      badge: '',
+      headline,
+      subtitle,
+      slogan: finalSlogan,
+      badges: [],
+      caption: fbCaption,
+      captions: {
+        facebook: fbCaption,
+        instagram: igCaption,
+        whatsapp: waCaption,
+      },
+    };
+  }
 
   const isCompanyOverview = /^(?:company|my company|our company|global\s*gate|globalgate|general\s+services)?$/i.test(clean.trim()) ||
     /(?:for|about|of)\s+(?:the\s+)?(?:my|our)\s+company|company\s+flyer|global\s*gate\s+flyer/i.test(String(rawBrief || ''));
@@ -207,6 +295,7 @@ function parseMarketingContent(rawBrief, customSlogan = '') {
 
   return {
     cleanBrief: clean,
+    campaignCategory: 'promo',
     badge,
     headline,
     subtitle,
@@ -403,8 +492,11 @@ function buildNairobiStudioPrompt({
   styleGuide = null,
   creativeDirection = '',
 }) {
-  const layoutLabel = aspect === 'reel' ? 'vertical 9:16 social media reel poster' : 'square 1:1 commercial social media flyer poster';
-  const highlights = (Array.isArray(copyData?.badges) ? copyData.badges : [])
+  const layoutLabel = aspect === 'reel' ? 'vertical 9:16 social media visual' : 'square 1:1 editorial social media visual';
+  const category = copyData?.campaignCategory || detectCampaignCategory(brief);
+  const isGreeting = category === 'greeting';
+  const cleanHeadline = String(copyData?.headline || sanitizeUserBrief(brief) || '').trim();
+  const highlights = (!isGreeting && Array.isArray(copyData?.badges) ? copyData.badges : [])
     .slice(0, 4)
     .map((b) => `${b.title} (${b.sub})`)
     .join(', ');
@@ -420,25 +512,32 @@ function buildNairobiStudioPrompt({
     : (referenceUrl ? `MATCH REFERENCE LINK AESTHETIC & LAYOUT MOOD: ${referenceUrl}` : '');
 
   return [
-    `Create a high-end, bespoke agency-grade ${layoutLabel} designed by Nairobi Studio for GLOBAL GATE SARL (Kolwezi, Lualaba, DR Congo).`,
-    `EXACT CAMPAIGN BRIEF: "${String(brief || copyData?.headline || '').trim()}"`,
+    `Create a high-end, bespoke agency-grade ${layoutLabel}.`,
+    isGreeting
+      ? 'CAMPAIGN MOOD: WARM CORPORATE GREETING / HOLIDAY CELEBRATION CARD (NOT A SALES AD).'
+      : 'CAMPAIGN MOOD: MODERN COMMERCIAL PROMOTION.',
+    `CLEAN SPELLCHECKED HEADLINE TO FEATURE PROMINENTLY: "${cleanHeadline}"`,
+    !isGreeting && copyData?.badge ? `OFFER BADGE: "${copyData.badge}"` : '',
+    copyData?.subtitle ? `SUBTITLE: "${copyData.subtitle}"` : '',
+    !isGreeting && highlights ? `KEY HIGHLIGHTS: ${highlights}` : '',
     creativeDirection ? `USER CREATIVE DIRECTION (FOLLOW STRICTLY): "${String(creativeDirection).trim()}"` : '',
     styleBlock,
-    `HEADLINE TEXT TO FEATURE PROMINENTLY: "${copyData?.headline || ''}"`,
-    `OFFER BADGE: "${copyData?.badge || 'SPECIAL OFFER'}"`,
-    `SUBTITLE / OFFER DETAILS: "${copyData?.subtitle || ''}"`,
-    highlights ? `KEY OFFER HIGHLIGHTS: ${highlights}` : '',
-    realPhotoCount > 0
-      ? `CRITICAL REAL-ASSET RULE: ${realPhotoCount} real uploaded product/site photo(s) are attached. Build the composition directly around those exact real photos with realistic studio lighting, depth, and shadows — NEVER invent fake random stock scenes or replace the real equipment.`
-      : 'Illustrate realistic, crisp commercial photography / 3D editorial artwork matching the EXACT brief subject (do NOT use generic unrelated icons or a 4-box corporate grid).',
-    'BRAND STAMP SAFE ZONE: Keep the bottom 12% of the canvas clean and dark/high-contrast so the official Global Gate SARL logo, Kolwezi, DRC, +243 827 722 222, and www.globalgate.sarl brand stamp composites crisply without overlap.',
-    'Visual direction: Executive modern industrial-commercial aesthetic, ultra-sharp layout, generous breathing room, zero garbled text, zero watermarks.',
+    isGreeting
+      ? 'STRICT GREETING RULES: Do NOT include "SPECIAL OFFER", "KEY OFFER HIGHLIGHTS", "BEST B2B PRICING", "IMMEDIATE AVAILABILITY", prices, sales ribbons, or heavy-equipment/truck/industrial warehouse clichés. Use warm, elegant festive/celebratory editorial artwork with tasteful golden bokeh, refined ornaments/fireworks/light rays, and clean breathing room.'
+      : (realPhotoCount > 0
+          ? `CRITICAL REAL-ASSET RULE: ${realPhotoCount} real uploaded product/site photo(s) are attached. Build the composition directly around those exact real photos with realistic studio lighting, depth, and shadows — NEVER invent fake random stock scenes or replace the real equipment.`
+          : 'Illustrate realistic, crisp commercial photography / 3D editorial artwork matching the EXACT offer subject (do NOT use generic unrelated icons or a 4-box corporate grid).'),
+    'STRICT NO-LOGO RULE: Do NOT draw, invent, or place any company logo, emblem, gear icon, crest, or brand wordmark anywhere on the canvas. Only our application will composite the single official company logo.',
+    'STRICT NO-AGENT-NAME RULE: NEVER print any internal studio name, agent name, "AI", or watermark anywhere on the image.',
+    'STRICT BLANK BOTTOM MARGIN RULE: Leave the bottom 14% of the canvas completely BLANK as a clean solid dark navy (#040714) margin with ZERO text, ZERO phone numbers, ZERO website URLs, ZERO addresses, ZERO company names, and ZERO footer graphics. Our application composites the single official footer bar in that bottom 14% zone automatically.',
+    'Visual quality: Ultra-sharp typography with perfect spelling, balanced composition, generous negative space, zero garbled text.',
   ].filter(Boolean).join('\n');
 }
 
 /**
- * Optional Gemini AI Creative Copywriter — Nairobi Studio (nairobi-marketing)
- * Reuses process.env.GEMINI_API_KEY cleanly; generates tailored per-platform captions for Facebook, Instagram, and WhatsApp.
+ * Optional Gemini AI Creative Copywriter
+ * Always extracts a clean, spellchecked headline from the user brief (stripping "create for me a flyer..." instructions)
+ * and respects dynamic Greeting vs. Promo mood detection.
  */
 async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'universal', { creativeDirection = '', styleGuide = null } = {}) {
   const fallback = parseMarketingContent(rawBrief, customSlogan);
@@ -447,25 +546,36 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
     return fallback;
   }
 
+  const isGreeting = fallback.campaignCategory === 'greeting';
   const prompt = [
-    'You are Nairobi Studio (nairobi-marketing), Creative & Social Marketing Director for GLOBAL GATE SARL in Kolwezi, Lualaba, DR Congo.',
-    `Brief: "${rawBrief}"`,
+    'You are an executive creative copywriter for GLOBAL GATE SARL in Kolwezi, Lualaba, DR Congo.',
+    `Raw User Request: "${rawBrief}"`,
+    `Detected Campaign Category: "${isGreeting ? 'greeting' : 'promo'}"`,
     `Visual Theme: "${theme}"`,
     creativeDirection ? `Creative Direction: "${creativeDirection}"` : '',
     styleGuide?.mood ? `Reference Mood: "${styleGuide.mood}"` : '',
     customSlogan ? `Required Slogan: "${customSlogan}"` : '',
-    'Match the EXACT offer in the brief (never substitute generic company divisions unless the brief explicitly asks for a company overview).',
+    'CRITICAL HEADLINE RULE: Strip ALL instruction phrases ("create for me a flyer", "make a poster", etc.) and automatically fix ALL spelling typos (e.g. "MERRY CRISTMAS" -> "MERRY CHRISTMAS").',
+    isGreeting
+      ? 'CRITICAL GREETING RULE: This is a warm corporate greeting/holiday message. Set badge to "" (empty string) and badges to [] (empty array). NEVER include "SPECIAL OFFER", sales pricing, or industrial sales clichés.'
+      : 'Match the EXACT offer in the brief (never substitute generic company divisions unless the brief explicitly asks for a company overview).',
+    'NEVER mention any internal agent or studio name in the headline, subtitle, or captions.',
     'Return ONLY valid JSON with keys:',
-    '- badge: 2-3 words uppercase (e.g. "AC & SOLAR CARE", "LIMITED OFFER")',
-    '- headline: punchy 4-9 words uppercase, NO ellipsis (...), under 72 chars',
-    '- subtitle: 1 crisp sentence (12-20 words) matching the exact offer',
+    '- campaignCategory: "greeting" or "promo"',
+    isGreeting
+      ? '- badge: "" (empty string)'
+      : '- badge: 2-3 words uppercase (e.g. "AC & SOLAR CARE", "LIMITED OFFER")',
+    '- headline: clean, spellchecked 3-9 words uppercase, NO instruction words ("ME A FLYER"), NO ellipsis (...), under 72 chars',
+    '- subtitle: 1 warm/crisp sentence (12-20 words) matching the exact mood',
     '- slogan: 1 memorable tagline (8-14 words)',
-    '- badges: array of exactly 4 objects { "icon": "<single emoji>", "title": "<2-3 words>", "sub": "<2-4 words>" } strictly tailored to the brief',
-    '- caption: main promotional caption',
+    isGreeting
+      ? '- badges: [] (empty array — no sales highlight boxes on greetings)'
+      : '- badges: array of exactly 4 objects { "icon": "<single emoji>", "title": "<2-3 words>", "sub": "<2-4 words>" } strictly tailored to the brief',
+    '- caption: main social media caption',
     '- captions: object with 3 tailored platform captions:',
-    '   - facebook: engaging post for Facebook Page "GG SARL" with offer highlights, Kolwezi DRC, +243 827 722 222, www.globalgate.sarl, CTA, and hashtags',
-    '   - instagram: crisp visual post for Instagram "@globalgate.sarl" with clean spacing, CTA, and focused hashtags',
-    '   - whatsapp: concise direct broadcast for WhatsApp with *bold* formatting, bullet highlights, and +243 827 722 222 CTA'
+    '   - facebook: engaging post for Facebook Page with Kolwezi DRC, +243 827 722 222, www.globalgate.sarl, and hashtags',
+    '   - instagram: crisp visual post for Instagram with clean spacing and focused hashtags',
+    '   - whatsapp: concise direct message for WhatsApp with *bold* formatting and +243 827 722 222'
   ].filter(Boolean).join('\n');
 
   const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
@@ -481,7 +591,7 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
           signal: controller.signal,
           body: JSON.stringify({
             contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { temperature: 0.75, responseMimeType: 'application/json' },
+            generationConfig: { temperature: 0.6, responseMimeType: 'application/json' },
           }),
         }
       );
@@ -491,14 +601,17 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
       const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (!text) continue;
       const ai = JSON.parse(text);
+      const resolvedCategory = (ai.campaignCategory === 'greeting' || isGreeting) ? 'greeting' : 'promo';
+      const cleanedAiHeadline = sanitizeUserBrief(String(ai.headline || fallback.headline)).toUpperCase().slice(0, 78) || fallback.headline;
       const mainCaption = String(ai.caption || ai.captions?.facebook || fallback.caption);
       return {
         cleanBrief: fallback.cleanBrief,
-        badge: String(ai.badge || fallback.badge).toUpperCase().slice(0, 26),
-        headline: String(ai.headline || fallback.headline).toUpperCase().slice(0, 78),
+        campaignCategory: resolvedCategory,
+        badge: resolvedCategory === 'greeting' ? '' : String(ai.badge || fallback.badge).toUpperCase().slice(0, 26),
+        headline: cleanedAiHeadline,
         subtitle: String(ai.subtitle || fallback.subtitle),
         slogan: customSlogan ? customSlogan.trim() : String(ai.slogan || fallback.slogan),
-        badges: Array.isArray(ai.badges) && ai.badges.length === 4 ? ai.badges : fallback.badges,
+        badges: resolvedCategory === 'greeting' ? [] : (Array.isArray(ai.badges) && ai.badges.length === 4 ? ai.badges : fallback.badges),
         caption: mainCaption,
         captions: {
           facebook: String(ai.captions?.facebook || mainCaption || fallback.captions.facebook),
@@ -1674,6 +1787,8 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.sanitizeUserBrief = sanitizeUserBrief;
+module.exports.detectCampaignCategory = detectCampaignCategory;
 module.exports.parseMarketingContent = parseMarketingContent;
 module.exports.buildNairobiStudioPrompt = buildNairobiStudioPrompt;
 module.exports.generateAICopywriting = generateAICopywriting;

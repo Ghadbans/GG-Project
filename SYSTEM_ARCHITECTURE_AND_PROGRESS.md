@@ -8711,3 +8711,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
   - Wired uploaded video clips through Remotion `<Sequence>` + `<Video>` + animated offer overlays + Brand Stamp end-card (9:16 1080×1920 Reel, zero `localhost:3000` URLs).
   - Preserved the strict two-stage **Preview -> CEO Approval -> Publish** gate.
 - **Regression Coverage:** Added `[Group 2dk: Rule 266]` in `scripts/regression-check.js`.
+
+---
+
+### Rule 267 — Nairobi Studio Prompt & Layout Fixes: Headline Spellcheck, Greeting Mood, Zero Agent Watermark, Single Logo & Clean Brand Stamp (`v3.7.166`)
+- **Headline Extraction & Spellcheck (`server/routes/marketingRoutes.js`):**
+  - Upgraded `sanitizeUserBrief()` to iteratively strip conversational instruction prefixes (`"CREATE FOR ME A FLYER..."`, `"MAKE ME A POSTER..."`) and apply deterministic typo fixes (`CRISTMAS` -> `Christmas`, `HAPY` -> `Happy`, `MAINTANANCE` -> `Maintenance`, etc.) alongside Gemini text extraction (`generateAICopywriting`) before image generation.
+- **Dynamic Mood Detection (`detectCampaignCategory`):**
+  - Automatically classifies holiday/greeting/announcement briefs (New Year, Christmas, Eid, Ramadan, Congratulations, etc.) as `'greeting'`, suppressing `SPECIAL OFFER`, `KEY OFFER HIGHLIGHTS`, `BEST B2B PRICING`, `IMMEDIATE AVAILABILITY`, and heavy-equipment clichés in both copy and image prompts.
+- **Zero Internal Agent Name, Single Official Logo & Single Clean Brand Stamp (`buildNairobiStudioPrompt`, `MarketingFlyerComposition.js`):**
+  - Removed `"Nairobi Studio"` and all footer text (`GLOBAL GATE SARL`, `+243 827 722 222`, `Kolwezi, DRC`, `www.globalgate.sarl`) from the image generation prompt, replacing them with explicit `STRICT NO-LOGO RULE`, `STRICT NO-AGENT-NAME RULE`, and `STRICT BLANK BOTTOM MARGIN RULE` (bottom 14% solid `#040714`).
+  - Made `GlobalGateBrandStamp` opaque (`background: '#040714'`) so only the single official `GG-2 copy.png` logo and clean footer bar appear with zero overlap.
+- **Regression Coverage:** Added `[Group 2dl: Rule 267]` in `scripts/regression-check.js`.

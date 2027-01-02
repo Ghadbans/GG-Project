@@ -9,7 +9,7 @@ function isSafeRemotionAudioSrc(src) {
 /**
  * Automatic Global Gate Brand Stamp (Rule 266)
  * Deterministically locks Global Gate SARL logo, Kolwezi DRC, www.globalgate.sarl & +243 827 722 222
- * onto every Nairobi Studio AI flyer and Video/Reel end-card so branding is always razor-sharp and typo-free.
+ * onto every AI-generated flyer and Video/Reel end-card so branding is always razor-sharp and typo-free.
  */
 export const GlobalGateBrandStamp = ({ brandLogo = null, isReel = false, fullCard = false }) => {
   const logoSrc = brandLogo || defaultGgLogo;
@@ -83,8 +83,8 @@ export const GlobalGateBrandStamp = ({ brandLogo = null, isReel = false, fullCar
         right: 0,
         bottom: 0,
         zIndex: 20,
-        padding: isReel ? '22px 34px' : '16px 28px',
-        background: 'linear-gradient(180deg, rgba(4,7,20,0.78) 0%, rgba(4,7,20,0.96) 100%)',
+        padding: isReel ? '22px 34px' : '18px 28px',
+        background: '#040714',
         borderTop: '2.5px solid #f59e0b',
         display: 'flex',
         alignItems: 'center',
@@ -253,23 +253,25 @@ export const StudioFlyerView = ({
               fontFamily: "'Segoe UI', 'Inter', Arial, sans-serif",
             }}
           >
-            <div
-              style={{
-                display: 'inline-block',
-                padding: '8px 20px',
-                borderRadius: 999,
-                backgroundColor: 'rgba(15,23,42,0.85)',
-                border: '2px solid #f59e0b',
-                color: '#fbbf24',
-                fontWeight: 900,
-                fontSize: 18,
-                letterSpacing: '1.5px',
-                textTransform: 'uppercase',
-                marginBottom: 14,
-              }}
-            >
-              {String(badge || 'SPECIAL OFFER').toUpperCase()}
-            </div>
+            {badge ? (
+              <div
+                style={{
+                  display: 'inline-block',
+                  padding: '8px 20px',
+                  borderRadius: 999,
+                  backgroundColor: 'rgba(15,23,42,0.85)',
+                  border: '2px solid #f59e0b',
+                  color: '#fbbf24',
+                  fontWeight: 900,
+                  fontSize: 18,
+                  letterSpacing: '1.5px',
+                  textTransform: 'uppercase',
+                  marginBottom: 14,
+                }}
+              >
+                {String(badge).toUpperCase()}
+              </div>
+            ) : null}
             <div
               style={{
                 background: 'linear-gradient(135deg, rgba(4,7,20,0.82), rgba(15,23,42,0.72))',
@@ -298,7 +300,7 @@ export const StudioFlyerView = ({
     );
   }
 
-  // Rule 265 / 266: When Nairobi Studio AI Design mode supplies a custom generated poster,
+  // Rule 265 / 266: When AI Design mode supplies a custom generated poster,
   // render it full-bleed with subtle Ken Burns motion + Automatic Global Gate Brand Stamp.
   if (designMode === 'nairobi_ai' && aiFlyerImage && typeof aiFlyerImage === 'string') {
     const zoomScale = interpolate(frame, [0, 150], [1.0, 1.04], {
@@ -321,7 +323,7 @@ export const StudioFlyerView = ({
       >
         <img
           src={aiFlyerImage}
-          alt={headline || 'Nairobi Studio AI Flyer'}
+          alt={headline || 'Promotional Flyer'}
           style={{
             width: '100%',
             height: '100%',

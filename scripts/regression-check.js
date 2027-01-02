@@ -7350,10 +7350,9 @@ async function runTests() {
         Boolean(parsed265.captions?.instagram) &&
         Boolean(parsed265.captions?.whatsapp) &&
         parsed265.captions.whatsapp.includes('+243 827 722 222') &&
-        prompt265.includes('GLOBAL GATE SARL') &&
-        prompt265.includes('Kolwezi, DRC') &&
-        prompt265.includes('+243 827 722 222'),
-      'Nairobi Studio generates tailored Facebook/Instagram/WhatsApp captions & branded art-direction prompts for the exact offer'
+        prompt265.includes('STRICT NO-LOGO RULE') &&
+        prompt265.includes('STRICT BLANK BOTTOM MARGIN RULE'),
+      'Nairobi Studio generates tailored Facebook/Instagram/WhatsApp captions & clean art-direction prompts for the exact offer'
     );
     assert(
       mktRouteSrc265.includes('process.env.GEMINI_API_KEY') &&
@@ -7403,8 +7402,8 @@ async function runTests() {
     assert(
       refPrompt266.includes('3 real uploaded product/site photo(s)') &&
         refPrompt266.includes('bold gold accents using my real AC unit photos') &&
-        refPrompt266.includes('www.globalgate.sarl') &&
-        refPrompt266.includes('+243 827 722 222'),
+        refPrompt266.includes('STRICT BLANK BOTTOM MARGIN RULE') &&
+        refPrompt266.includes('STRICT NO-LOGO RULE'),
       'Nairobi Studio art-direction prompt enforces real uploaded photos, creative direction, and Brand Stamp safe zone'
     );
     assert(
@@ -7424,6 +7423,47 @@ async function runTests() {
         mktViewSrc266.includes('Multi-Image & Video Uploader') &&
         mktViewSrc266.includes('video/mp4,video/quicktime,video/webm'),
       'MarketingViewAdmin.js exposes Multi-Image & Video Uploader, Reference Link URL, and Creative Direction inputs'
+    );
+  }
+
+  // Group 2dl: Rule 267 — Nairobi Studio Prompt & Layout Bug Fixes (Headline Spellcheck, Greeting Mood, No Agent Name, Single Brand Stamp & Single Logo)
+  console.log('\n[Group 2dl: Rule 267 — Nairobi Studio Headline Spellcheck, Greeting Mood & Clean Brand Stamp]');
+  {
+    const mkt267 = require('../server/routes/marketingRoutes');
+    const compSrc267 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js'), 'utf8');
+
+    const cleaned267 = mkt267.sanitizeUserBrief('CREATE FOR ME A FLYER HAPPY NEW YEAR AND MERRY CRISTMAS');
+    assert(
+      cleaned267.toUpperCase() === 'HAPPY NEW YEAR AND MERRY CHRISTMAS' &&
+        !/ME A FLYER|CRISTMAS/i.test(cleaned267),
+      `sanitizeUserBrief strips "CREATE FOR ME A FLYER" and spellchecks "CRISTMAS" -> "${cleaned267}"`
+    );
+
+    const greetingCopy267 = mkt267.parseMarketingContent('CREATE FOR ME A FLYER HAPPY NEW YEAR AND MERRY CRISTMAS');
+    const greetingPrompt267 = mkt267.buildNairobiStudioPrompt({
+      brief: 'CREATE FOR ME A FLYER HAPPY NEW YEAR AND MERRY CRISTMAS',
+      copyData: greetingCopy267,
+      aspect: 'square',
+    });
+    assert(
+      greetingCopy267.campaignCategory === 'greeting' &&
+        greetingCopy267.badge === '' &&
+        greetingCopy267.badges.length === 0 &&
+        greetingCopy267.headline === 'HAPPY NEW YEAR AND MERRY CHRISTMAS',
+      'Greeting briefs suppress SPECIAL OFFER and sales highlight boxes while producing a clean spellchecked headline'
+    );
+    assert(
+      !/NAIROBI\s+STUDIO/i.test(greetingPrompt267) &&
+        !greetingPrompt267.includes('+243 827 722 222') &&
+        !greetingPrompt267.includes('www.globalgate.sarl') &&
+        !greetingPrompt267.includes('GLOBAL GATE SARL') &&
+        greetingPrompt267.includes('STRICT NO-LOGO RULE') &&
+        greetingPrompt267.includes('STRICT BLANK BOTTOM MARGIN RULE'),
+      'Image prompt excludes internal "Nairobi Studio" name, phone/website/company footer text, and enforces single logo + blank bottom 14% margin'
+    );
+    assert(
+      compSrc267.includes("background: '#040714'") && !/NAIROBI\s+STUDIO/i.test(compSrc267),
+      'GlobalGateBrandStamp renders an opaque #040714 footer bar with zero internal agent-name watermark'
     );
   }
 
