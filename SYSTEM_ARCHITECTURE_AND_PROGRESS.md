@@ -8723,3 +8723,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
   - Removed `"Nairobi Studio"` and all footer text (`GLOBAL GATE SARL`, `+243 827 722 222`, `Kolwezi, DRC`, `www.globalgate.sarl`) from the image generation prompt, replacing them with explicit `STRICT NO-LOGO RULE`, `STRICT NO-AGENT-NAME RULE`, and `STRICT BLANK BOTTOM MARGIN RULE` (bottom 14% solid `#040714`).
   - Made `GlobalGateBrandStamp` opaque (`background: '#040714'`) so only the single official `GG-2 copy.png` logo and clean footer bar appear with zero overlap.
 - **Regression Coverage:** Added `[Group 2dl: Rule 267]` in `scripts/regression-check.js`.
+
+---
+
+### Rule 268 — Before → After Beat-Drop Showcase 9:16 Reels & Custom Background Music Uploader (`v3.7.167`)
+- **Custom Background Music Uploader (`MarketingViewAdmin.js`, `MarketingFlyerComposition.js`, `main.js`):**
+  - Added optional **Upload Background Music (`.mp3`, `.wav`, `.m4a`)** control reading files cleanly as `data:audio/...;base64` URIs (zero `localhost:3000` fetches; falls back to inlined `studio-bgm.wav` if omitted).
+  - Enforced `volume={0}` + `muted` on all `<Video>` elements so original clip audio never clashes with the uploaded music track.
+- **Before → After Beat-Drop Showcase Pacing (`1080×1920` 9:16):**
+  - Added **Reel Style** toggle (`Standard Promo` vs. `Beat-Drop Showcase`) and **Beat-Drop Offset (sec)** input (default `4.0s`).
+  - Expanded uploader to up to **8** photos or video clips, each with **Before / After / None** label chips and optional **Start (s) / End (s)** trim controls for extracting 1–4s highlights from longer walkthrough videos.
+  - Added `computeBeatDropTimeline()` in `MarketingFlyerComposition.js` and synchronized `export-marketing-mp4` in `main.js`: Intro Hook (0 → Beat-Drop Offset) with slow zoom-in (`1.0 → 1.15`), fast `~1.0s` full-bleed showcase cuts (`objectFit: 'cover'`) with zero text clutter, and a clean 2s opaque `GlobalGateBrandStamp` end-card.
+- **Regression Coverage:** Added `[Group 2dm: Rule 268]` in `scripts/regression-check.js`.

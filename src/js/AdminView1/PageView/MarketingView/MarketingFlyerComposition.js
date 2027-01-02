@@ -7,6 +7,84 @@ function isSafeRemotionAudioSrc(src) {
 }
 
 /**
+ * Pure timeline builder for "Before -> After Beat-Drop Showcase" 9:16 Reels (Rule 268).
+ * - Intro Hook (0 -> beatDropOffsetSec, default 4.0s): First clip/photo with slow zoom-in (1.0 -> 1.15).
+ * - Fast Showcase Cuts (~1.0s each starting right at beatDropOffsetSec): Remaining up to 7 clips/photos.
+ * - Clean End-Card (last 2.0s = 60 frames): Opaque GlobalGateBrandStamp full card.
+ */
+export function computeBeatDropTimeline({ mediaItems = [], beatDropOffsetSec = 4.0, fps = 30 } = {}) {
+  const safeFps = Math.max(15, Number(fps) || 30);
+  const validItems = (Array.isArray(mediaItems) ? mediaItems : [])
+    .filter((item) => item && typeof (item.src || item.dataUrl || item) === 'string' && (item.src || item.dataUrl || item).length > 10)
+    .slice(0, 8);
+
+  const offsetSec = Math.max(1.0, Math.min(12.0, Number(beatDropOffsetSec) || 4.0));
+  const beatDropFrames = Math.round(offsetSec * safeFps);
+  const endCardDuration = Math.round(2.0 * safeFps); // 2.0s clean end-card (60 frames at 30fps)
+
+  if (validItems.length === 0) {
+    return {
+      segments: [],
+      beatDropFrames,
+      endCardFrom: 0,
+      endCardDuration,
+      totalDurationInFrames: endCardDuration,
+    };
+  }
+
+  const segments = [];
+  let cursor = 0;
+
+  validItems.forEach((raw, idx) => {
+    const src = typeof raw === 'string' ? raw : (raw.src || raw.dataUrl);
+    const isVideo = typeof raw === 'object'
+      ? (raw.type === 'video' || /^data:video\//i.test(src) || /\.(mp4|mov|webm)(\?|$)/i.test(raw.name || ''))
+      : /^data:video\//i.test(src);
+    const labelRaw = typeof raw === 'object' ? String(raw.label || 'None').trim() : 'None';
+    const label = (labelRaw === 'Before' || labelRaw === 'After') ? labelRaw : 'None';
+    const startSec = typeof raw === 'object' && raw.startSec !== '' && raw.startSec !== undefined && raw.startSec !== null
+      ? Math.max(0, Number(raw.startSec) || 0)
+      : 0;
+    const endSec = typeof raw === 'object' && raw.endSec !== '' && raw.endSec !== undefined && raw.endSec !== null
+      ? Math.max(0, Number(raw.endSec) || 0)
+      : 0;
+
+    let durFrames;
+    if (idx === 0) {
+      durFrames = beatDropFrames;
+    } else if (endSec > startSec) {
+      durFrames = Math.max(Math.round(0.5 * safeFps), Math.min(Math.round(4.0 * safeFps), Math.round((endSec - startSec) * safeFps)));
+    } else {
+      durFrames = Math.round(1.0 * safeFps); // Fast ~1.0s beat-drop showcase cut
+    }
+
+    const startFrom = Math.round(startSec * safeFps);
+    const endAt = endSec > startSec ? Math.round(endSec * safeFps) : undefined;
+
+    segments.push({
+      index: idx,
+      role: idx === 0 ? 'intro_hook' : 'beat_cut',
+      type: isVideo ? 'video' : 'image',
+      src,
+      label,
+      from: cursor,
+      durationInFrames: durFrames,
+      startFrom,
+      endAt,
+    });
+    cursor += durFrames;
+  });
+
+  return {
+    segments,
+    beatDropFrames,
+    endCardFrom: cursor,
+    endCardDuration,
+    totalDurationInFrames: cursor + endCardDuration,
+  };
+}
+
+/**
  * Automatic Global Gate Brand Stamp (Rule 266)
  * Deterministically locks Global Gate SARL logo, Kolwezi DRC, www.globalgate.sarl & +243 827 722 222
  * onto every AI-generated flyer and Video/Reel end-card so branding is always razor-sharp and typo-free.
@@ -206,6 +284,9 @@ export const StudioFlyerView = ({
   productImage = null,
   aiFlyerImage = null,
   videoClips = [],
+  showcaseMedia = [],
+  reelStyle = 'standard',
+  beatDropOffsetSec = 4.0,
   brandLogo = null,
   designMode = 'studio',
   theme = 'universal',
@@ -216,7 +297,87 @@ export const StudioFlyerView = ({
   const palette = THEME_PALETTES[theme] || THEME_PALETTES.universal;
   const isReel = aspect === 'reel';
 
-  // Rule 266: Video / Reel Mode — compose uploaded video clips with dynamic text overlays,
+  // Rule 268: Before -> After Beat-Drop Showcase 9:16 Reel Mode
+  // Intro Hook (0 -> beatDropOffsetSec) slow zoom 1.0 -> 1.15, Fast ~1.0s full-bleed cuts with zero text clutter, Clean 2s Brand Stamp End-Card.
+  const combinedShowcase = Array.isArray(showcaseMedia) && showcaseMedia.length > 0
+    ? showcaseMedia
+    : (reelStyle === 'beat_drop' && Array.isArray(videoClips) ? videoClips : []);
+  if (reelStyle === 'beat_drop' && combinedShowcase.length > 0) {
+    const timeline = computeBeatDropTimeline({ mediaItems: combinedShowcase, beatDropOffsetSec, fps });
+    return (
+      <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', backgroundColor: '#040714', overflow: 'hidden' }}>
+        {timeline.segments.map((seg) => {
+          const localFrame = Math.max(0, frame - seg.from);
+          const scale = seg.role === 'intro_hook'
+            ? interpolate(localFrame, [0, seg.durationInFrames], [1.0, 1.15], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+            : interpolate(localFrame, [0, Math.min(10, seg.durationInFrames)], [1.06, 1.0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          return (
+            <Sequence key={seg.index} from={seg.from} durationInFrames={seg.durationInFrames}>
+              <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', backgroundColor: '#040714' }}>
+                {seg.type === 'video' ? (
+                  <Video
+                    src={seg.src}
+                    volume={0}
+                    muted
+                    startFrom={seg.startFrom || 0}
+                    {...(seg.endAt ? { endAt: seg.endAt } : {})}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      transform: `scale(${scale})`,
+                      transformOrigin: 'center center',
+                    }}
+                  />
+                ) : (
+                  <img
+                    src={seg.src}
+                    alt={seg.label !== 'None' ? seg.label : 'Showcase Frame'}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      transform: `scale(${scale})`,
+                      transformOrigin: 'center center',
+                    }}
+                  />
+                )}
+                {seg.label !== 'None' && (
+                  <div
+                    style={{
+                      position: 'absolute',
+                      top: 52,
+                      left: 40,
+                      zIndex: 15,
+                      padding: '10px 24px',
+                      borderRadius: 999,
+                      backgroundColor: seg.label === 'Before' ? 'rgba(15,23,42,0.82)' : 'rgba(245,158,11,0.92)',
+                      color: seg.label === 'Before' ? '#f8fafc' : '#0f172a',
+                      border: seg.label === 'Before' ? '2px solid rgba(255,255,255,0.45)' : '2px solid #fef3c7',
+                      fontFamily: "'Segoe UI', 'Inter', Arial, sans-serif",
+                      fontSize: 22,
+                      fontWeight: 900,
+                      letterSpacing: '2px',
+                      textTransform: 'uppercase',
+                      boxShadow: '0 8px 24px rgba(0,0,0,0.4)',
+                    }}
+                  >
+                    {seg.label}
+                  </div>
+                )}
+              </div>
+            </Sequence>
+          );
+        })}
+
+        <Sequence from={timeline.endCardFrom} durationInFrames={timeline.endCardDuration}>
+          <GlobalGateBrandStamp brandLogo={brandLogo} isReel={true} fullCard={true} />
+        </Sequence>
+      </div>
+    );
+  }
+
+  // Rule 266: Standard Video / Reel Mode — compose uploaded video clips with dynamic text overlays,
   // smooth transitions, and an automatic Global Gate Brand Stamp end-card (9:16 Reel).
   const safeVideoClips = Array.isArray(videoClips)
     ? videoClips.filter((v) => typeof (v?.src || v?.dataUrl || v) === 'string' && (v?.src || v?.dataUrl || v).length > 10)
@@ -229,11 +390,16 @@ export const StudioFlyerView = ({
       <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', backgroundColor: '#040714', overflow: 'hidden' }}>
         {safeVideoClips.map((clip, idx) => {
           const clipSrc = typeof clip === 'string' ? clip : (clip.src || clip.dataUrl);
+          const startFrom = typeof clip === 'object' && Number(clip.startSec) > 0 ? Math.round(Number(clip.startSec) * fps) : 0;
+          const endAt = typeof clip === 'object' && Number(clip.endSec) > Number(clip.startSec || 0) ? Math.round(Number(clip.endSec) * fps) : undefined;
           return (
             <Sequence key={idx} from={idx * clipFrames} durationInFrames={clipFrames}>
               <Video
                 src={clipSrc}
+                volume={0}
                 muted
+                startFrom={startFrom}
+                {...(endAt ? { endAt } : {})}
                 style={{ width: '100%', height: '100%', objectFit: 'cover' }}
               />
             </Sequence>

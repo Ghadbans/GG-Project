@@ -5523,17 +5523,87 @@ function isSafeRemotionAudioSrc(src) {
 }
 
 /**
+ * Pure timeline builder for "Before -> After Beat-Drop Showcase" 9:16 Reels (Rule 268).
+ * - Intro Hook (0 -> beatDropOffsetSec, default 4.0s): First clip/photo with slow zoom-in (1.0 -> 1.15).
+ * - Fast Showcase Cuts (~1.0s each starting right at beatDropOffsetSec): Remaining up to 7 clips/photos.
+ * - Clean End-Card (last 2.0s = 60 frames): Opaque GlobalGateBrandStamp full card.
+ */
+function computeBeatDropTimeline() {
+  var _ref = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {},
+    _ref$mediaItems = _ref.mediaItems,
+    mediaItems = _ref$mediaItems === void 0 ? [] : _ref$mediaItems,
+    _ref$beatDropOffsetSe = _ref.beatDropOffsetSec,
+    beatDropOffsetSec = _ref$beatDropOffsetSe === void 0 ? 4.0 : _ref$beatDropOffsetSe,
+    _ref$fps = _ref.fps,
+    fps = _ref$fps === void 0 ? 30 : _ref$fps;
+  var safeFps = Math.max(15, Number(fps) || 30);
+  var validItems = (Array.isArray(mediaItems) ? mediaItems : []).filter(item => item && typeof (item.src || item.dataUrl || item) === 'string' && (item.src || item.dataUrl || item).length > 10).slice(0, 8);
+  var offsetSec = Math.max(1.0, Math.min(12.0, Number(beatDropOffsetSec) || 4.0));
+  var beatDropFrames = Math.round(offsetSec * safeFps);
+  var endCardDuration = Math.round(2.0 * safeFps); // 2.0s clean end-card (60 frames at 30fps)
+
+  if (validItems.length === 0) {
+    return {
+      segments: [],
+      beatDropFrames,
+      endCardFrom: 0,
+      endCardDuration,
+      totalDurationInFrames: endCardDuration
+    };
+  }
+  var segments = [];
+  var cursor = 0;
+  validItems.forEach((raw, idx) => {
+    var src = typeof raw === 'string' ? raw : raw.src || raw.dataUrl;
+    var isVideo = typeof raw === 'object' ? raw.type === 'video' || /^data:video\//i.test(src) || /\.(mp4|mov|webm)(\?|$)/i.test(raw.name || '') : /^data:video\//i.test(src);
+    var labelRaw = typeof raw === 'object' ? String(raw.label || 'None').trim() : 'None';
+    var label = labelRaw === 'Before' || labelRaw === 'After' ? labelRaw : 'None';
+    var startSec = typeof raw === 'object' && raw.startSec !== '' && raw.startSec !== undefined && raw.startSec !== null ? Math.max(0, Number(raw.startSec) || 0) : 0;
+    var endSec = typeof raw === 'object' && raw.endSec !== '' && raw.endSec !== undefined && raw.endSec !== null ? Math.max(0, Number(raw.endSec) || 0) : 0;
+    var durFrames;
+    if (idx === 0) {
+      durFrames = beatDropFrames;
+    } else if (endSec > startSec) {
+      durFrames = Math.max(Math.round(0.5 * safeFps), Math.min(Math.round(4.0 * safeFps), Math.round((endSec - startSec) * safeFps)));
+    } else {
+      durFrames = Math.round(1.0 * safeFps); // Fast ~1.0s beat-drop showcase cut
+    }
+    var startFrom = Math.round(startSec * safeFps);
+    var endAt = endSec > startSec ? Math.round(endSec * safeFps) : undefined;
+    segments.push({
+      index: idx,
+      role: idx === 0 ? 'intro_hook' : 'beat_cut',
+      type: isVideo ? 'video' : 'image',
+      src,
+      label,
+      from: cursor,
+      durationInFrames: durFrames,
+      startFrom,
+      endAt
+    });
+    cursor += durFrames;
+  });
+  return {
+    segments,
+    beatDropFrames,
+    endCardFrom: cursor,
+    endCardDuration,
+    totalDurationInFrames: cursor + endCardDuration
+  };
+}
+
+/**
  * Automatic Global Gate Brand Stamp (Rule 266)
  * Deterministically locks Global Gate SARL logo, Kolwezi DRC, www.globalgate.sarl & +243 827 722 222
  * onto every AI-generated flyer and Video/Reel end-card so branding is always razor-sharp and typo-free.
  */
-var GlobalGateBrandStamp = _ref => {
-  var _ref$brandLogo = _ref.brandLogo,
-    brandLogo = _ref$brandLogo === void 0 ? null : _ref$brandLogo,
-    _ref$isReel = _ref.isReel,
-    isReel = _ref$isReel === void 0 ? false : _ref$isReel,
-    _ref$fullCard = _ref.fullCard,
-    fullCard = _ref$fullCard === void 0 ? false : _ref$fullCard;
+var GlobalGateBrandStamp = _ref2 => {
+  var _ref2$brandLogo = _ref2.brandLogo,
+    brandLogo = _ref2$brandLogo === void 0 ? null : _ref2$brandLogo,
+    _ref2$isReel = _ref2.isReel,
+    isReel = _ref2$isReel === void 0 ? false : _ref2$isReel,
+    _ref2$fullCard = _ref2.fullCard,
+    fullCard = _ref2$fullCard === void 0 ? false : _ref2$fullCard;
   var logoSrc = brandLogo || (GG_2_copy_default());
   if (fullCard) {
     return /*#__PURE__*/react.createElement("div", {
@@ -5744,39 +5814,138 @@ var THEME_PALETTES = {
     textMuted: '#d1fae5'
   }
 };
-var StudioFlyerView = _ref2 => {
-  var _ref2$badge = _ref2.badge,
-    badge = _ref2$badge === void 0 ? 'SPECIAL OFFER' : _ref2$badge,
-    _ref2$headline = _ref2.headline,
-    headline = _ref2$headline === void 0 ? 'GLOBAL GATE COMMERCIAL OFFER' : _ref2$headline,
-    _ref2$subtitle = _ref2.subtitle,
-    subtitle = _ref2$subtitle === void 0 ? 'Turnkey engineering, solar, construction & security equipment in Kolwezi.' : _ref2$subtitle,
-    _ref2$slogan = _ref2.slogan,
-    slogan = _ref2$slogan === void 0 ? 'Quality equipment, rapid installation, and trusted support across Lualaba.' : _ref2$slogan,
-    _ref2$badges = _ref2.badges,
-    badges = _ref2$badges === void 0 ? [] : _ref2$badges,
-    _ref2$productImage = _ref2.productImage,
-    productImage = _ref2$productImage === void 0 ? null : _ref2$productImage,
-    _ref2$aiFlyerImage = _ref2.aiFlyerImage,
-    aiFlyerImage = _ref2$aiFlyerImage === void 0 ? null : _ref2$aiFlyerImage,
-    _ref2$videoClips = _ref2.videoClips,
-    videoClips = _ref2$videoClips === void 0 ? [] : _ref2$videoClips,
-    _ref2$brandLogo = _ref2.brandLogo,
-    brandLogo = _ref2$brandLogo === void 0 ? null : _ref2$brandLogo,
-    _ref2$designMode = _ref2.designMode,
-    designMode = _ref2$designMode === void 0 ? 'studio' : _ref2$designMode,
-    _ref2$theme = _ref2.theme,
-    theme = _ref2$theme === void 0 ? 'universal' : _ref2$theme,
-    _ref2$aspect = _ref2.aspect,
-    aspect = _ref2$aspect === void 0 ? 'square' : _ref2$aspect,
-    _ref2$frame = _ref2.frame,
-    frame = _ref2$frame === void 0 ? 120 : _ref2$frame,
-    _ref2$fps = _ref2.fps,
-    fps = _ref2$fps === void 0 ? 30 : _ref2$fps;
+var StudioFlyerView = _ref3 => {
+  var _ref3$badge = _ref3.badge,
+    badge = _ref3$badge === void 0 ? 'SPECIAL OFFER' : _ref3$badge,
+    _ref3$headline = _ref3.headline,
+    headline = _ref3$headline === void 0 ? 'GLOBAL GATE COMMERCIAL OFFER' : _ref3$headline,
+    _ref3$subtitle = _ref3.subtitle,
+    subtitle = _ref3$subtitle === void 0 ? 'Turnkey engineering, solar, construction & security equipment in Kolwezi.' : _ref3$subtitle,
+    _ref3$slogan = _ref3.slogan,
+    slogan = _ref3$slogan === void 0 ? 'Quality equipment, rapid installation, and trusted support across Lualaba.' : _ref3$slogan,
+    _ref3$badges = _ref3.badges,
+    badges = _ref3$badges === void 0 ? [] : _ref3$badges,
+    _ref3$productImage = _ref3.productImage,
+    productImage = _ref3$productImage === void 0 ? null : _ref3$productImage,
+    _ref3$aiFlyerImage = _ref3.aiFlyerImage,
+    aiFlyerImage = _ref3$aiFlyerImage === void 0 ? null : _ref3$aiFlyerImage,
+    _ref3$videoClips = _ref3.videoClips,
+    videoClips = _ref3$videoClips === void 0 ? [] : _ref3$videoClips,
+    _ref3$showcaseMedia = _ref3.showcaseMedia,
+    showcaseMedia = _ref3$showcaseMedia === void 0 ? [] : _ref3$showcaseMedia,
+    _ref3$reelStyle = _ref3.reelStyle,
+    reelStyle = _ref3$reelStyle === void 0 ? 'standard' : _ref3$reelStyle,
+    _ref3$beatDropOffsetS = _ref3.beatDropOffsetSec,
+    beatDropOffsetSec = _ref3$beatDropOffsetS === void 0 ? 4.0 : _ref3$beatDropOffsetS,
+    _ref3$brandLogo = _ref3.brandLogo,
+    brandLogo = _ref3$brandLogo === void 0 ? null : _ref3$brandLogo,
+    _ref3$designMode = _ref3.designMode,
+    designMode = _ref3$designMode === void 0 ? 'studio' : _ref3$designMode,
+    _ref3$theme = _ref3.theme,
+    theme = _ref3$theme === void 0 ? 'universal' : _ref3$theme,
+    _ref3$aspect = _ref3.aspect,
+    aspect = _ref3$aspect === void 0 ? 'square' : _ref3$aspect,
+    _ref3$frame = _ref3.frame,
+    frame = _ref3$frame === void 0 ? 120 : _ref3$frame,
+    _ref3$fps = _ref3.fps,
+    fps = _ref3$fps === void 0 ? 30 : _ref3$fps;
   var palette = THEME_PALETTES[theme] || THEME_PALETTES.universal;
   var isReel = aspect === 'reel';
 
-  // Rule 266: Video / Reel Mode — compose uploaded video clips with dynamic text overlays,
+  // Rule 268: Before -> After Beat-Drop Showcase 9:16 Reel Mode
+  // Intro Hook (0 -> beatDropOffsetSec) slow zoom 1.0 -> 1.15, Fast ~1.0s full-bleed cuts with zero text clutter, Clean 2s Brand Stamp End-Card.
+  var combinedShowcase = Array.isArray(showcaseMedia) && showcaseMedia.length > 0 ? showcaseMedia : reelStyle === 'beat_drop' && Array.isArray(videoClips) ? videoClips : [];
+  if (reelStyle === 'beat_drop' && combinedShowcase.length > 0) {
+    var timeline = computeBeatDropTimeline({
+      mediaItems: combinedShowcase,
+      beatDropOffsetSec,
+      fps
+    });
+    return /*#__PURE__*/react.createElement("div", {
+      style: {
+        position: 'absolute',
+        inset: 0,
+        width: '100%',
+        height: '100%',
+        backgroundColor: '#040714',
+        overflow: 'hidden'
+      }
+    }, timeline.segments.map(seg => {
+      var localFrame = Math.max(0, frame - seg.from);
+      var scale = seg.role === 'intro_hook' ? (0,esm/* interpolate */.GW)(localFrame, [0, seg.durationInFrames], [1.0, 1.15], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+      }) : (0,esm/* interpolate */.GW)(localFrame, [0, Math.min(10, seg.durationInFrames)], [1.06, 1.0], {
+        extrapolateLeft: 'clamp',
+        extrapolateRight: 'clamp'
+      });
+      return /*#__PURE__*/react.createElement(esm/* Sequence */.gd, {
+        key: seg.index,
+        from: seg.from,
+        durationInFrames: seg.durationInFrames
+      }, /*#__PURE__*/react.createElement("div", {
+        style: {
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          overflow: 'hidden',
+          backgroundColor: '#040714'
+        }
+      }, seg.type === 'video' ? /*#__PURE__*/react.createElement(esm/* Video */.Ce, _extends({
+        src: seg.src,
+        volume: 0,
+        muted: true,
+        startFrom: seg.startFrom || 0
+      }, seg.endAt ? {
+        endAt: seg.endAt
+      } : {}, {
+        style: {
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform: "scale(".concat(scale, ")"),
+          transformOrigin: 'center center'
+        }
+      })) : /*#__PURE__*/react.createElement("img", {
+        src: seg.src,
+        alt: seg.label !== 'None' ? seg.label : 'Showcase Frame',
+        style: {
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          transform: "scale(".concat(scale, ")"),
+          transformOrigin: 'center center'
+        }
+      }), seg.label !== 'None' && /*#__PURE__*/react.createElement("div", {
+        style: {
+          position: 'absolute',
+          top: 52,
+          left: 40,
+          zIndex: 15,
+          padding: '10px 24px',
+          borderRadius: 999,
+          backgroundColor: seg.label === 'Before' ? 'rgba(15,23,42,0.82)' : 'rgba(245,158,11,0.92)',
+          color: seg.label === 'Before' ? '#f8fafc' : '#0f172a',
+          border: seg.label === 'Before' ? '2px solid rgba(255,255,255,0.45)' : '2px solid #fef3c7',
+          fontFamily: "'Segoe UI', 'Inter', Arial, sans-serif",
+          fontSize: 22,
+          fontWeight: 900,
+          letterSpacing: '2px',
+          textTransform: 'uppercase',
+          boxShadow: '0 8px 24px rgba(0,0,0,0.4)'
+        }
+      }, seg.label)));
+    }), /*#__PURE__*/react.createElement(esm/* Sequence */.gd, {
+      from: timeline.endCardFrom,
+      durationInFrames: timeline.endCardDuration
+    }, /*#__PURE__*/react.createElement(GlobalGateBrandStamp, {
+      brandLogo: brandLogo,
+      isReel: true,
+      fullCard: true
+    })));
+  }
+
+  // Rule 266: Standard Video / Reel Mode — compose uploaded video clips with dynamic text overlays,
   // smooth transitions, and an automatic Global Gate Brand Stamp end-card (9:16 Reel).
   var safeVideoClips = Array.isArray(videoClips) ? videoClips.filter(v => typeof ((v === null || v === void 0 ? void 0 : v.src) || (v === null || v === void 0 ? void 0 : v.dataUrl) || v) === 'string' && ((v === null || v === void 0 ? void 0 : v.src) || (v === null || v === void 0 ? void 0 : v.dataUrl) || v).length > 10) : [];
   if (safeVideoClips.length > 0) {
@@ -5797,19 +5966,26 @@ var StudioFlyerView = _ref2 => {
       }
     }, safeVideoClips.map((clip, idx) => {
       var clipSrc = typeof clip === 'string' ? clip : clip.src || clip.dataUrl;
+      var startFrom = typeof clip === 'object' && Number(clip.startSec) > 0 ? Math.round(Number(clip.startSec) * fps) : 0;
+      var endAt = typeof clip === 'object' && Number(clip.endSec) > Number(clip.startSec || 0) ? Math.round(Number(clip.endSec) * fps) : undefined;
       return /*#__PURE__*/react.createElement(esm/* Sequence */.gd, {
         key: idx,
         from: idx * clipFrames,
         durationInFrames: clipFrames
-      }, /*#__PURE__*/react.createElement(esm/* Video */.Ce, {
+      }, /*#__PURE__*/react.createElement(esm/* Video */.Ce, _extends({
         src: clipSrc,
+        volume: 0,
         muted: true,
+        startFrom: startFrom
+      }, endAt ? {
+        endAt
+      } : {}, {
         style: {
           width: '100%',
           height: '100%',
           objectFit: 'cover'
         }
-      }));
+      })));
     }), frame < totalClipsFrames && /*#__PURE__*/react.createElement("div", {
       style: {
         position: 'absolute',
@@ -6578,75 +6754,91 @@ function MarketingViewAdmin() {
   var _useState1 = (0,react.useState)([]),
     _useState10 = _slicedToArray(_useState1, 2),
     uploadedImages = _useState10[0],
-    setUploadedImages = _useState10[1]; // Multi-photo references for Nairobi Studio
+    setUploadedImages = _useState10[1]; // Multi-photo references
   var _useState11 = (0,react.useState)([]),
     _useState12 = _slicedToArray(_useState11, 2),
     uploadedVideos = _useState12[0],
-    setUploadedVideos = _useState12[1]; // Short video clips (.mp4/.mov/.webm) for 9:16 Reel pipeline
-  var _useState13 = (0,react.useState)(''),
+    setUploadedVideos = _useState12[1]; // Short video clips (.mp4/.mov/.webm)
+  var _useState13 = (0,react.useState)([]),
     _useState14 = _slicedToArray(_useState13, 2),
-    referenceUrl = _useState14[0],
-    setReferenceUrl = _useState14[1];
-  var _useState15 = (0,react.useState)(''),
+    showcaseMedia = _useState14[0],
+    setShowcaseMedia = _useState14[1]; // Unified ordered up to 8 photos/videos with Before/After label + trim
+  var _useState15 = (0,react.useState)('standard'),
     _useState16 = _slicedToArray(_useState15, 2),
-    creativeDirection = _useState16[0],
-    setCreativeDirection = _useState16[1];
-  var _useState17 = (0,react.useState)('universal'),
+    reelStyle = _useState16[0],
+    setReelStyle = _useState16[1]; // 'standard' | 'beat_drop'
+  var _useState17 = (0,react.useState)('4.0'),
     _useState18 = _slicedToArray(_useState17, 2),
-    theme = _useState18[0],
-    setTheme = _useState18[1]; // 'universal' | 'villa' | 'corporate' | 'industrial' | 'solar'
-  var _useState19 = (0,react.useState)('nairobi_ai'),
+    beatDropOffsetSec = _useState18[0],
+    setBeatDropOffsetSec = _useState18[1];
+  var _useState19 = (0,react.useState)(null),
     _useState20 = _slicedToArray(_useState19, 2),
-    designMode = _useState20[0],
-    setDesignMode = _useState20[1]; // 'nairobi_ai' | 'studio'
-  var _useState21 = (0,react.useState)('square'),
+    customAudio = _useState20[0],
+    setCustomAudio = _useState20[1]; // { name, dataUrl } (.mp3/.wav/.m4a)
+  var _useState21 = (0,react.useState)(''),
     _useState22 = _slicedToArray(_useState21, 2),
-    flyerAspect = _useState22[0],
-    setFlyerAspect = _useState22[1]; // 'square' | 'reel'
-  var _useState23 = (0,react.useState)(false),
+    referenceUrl = _useState22[0],
+    setReferenceUrl = _useState22[1];
+  var _useState23 = (0,react.useState)(''),
     _useState24 = _slicedToArray(_useState23, 2),
-    exportingMp4 = _useState24[0],
-    setExportingMp4 = _useState24[1];
-  var stillContainerRef = (0,react.useRef)(null);
-  var _useState25 = (0,react.useState)(''),
+    creativeDirection = _useState24[0],
+    setCreativeDirection = _useState24[1];
+  var _useState25 = (0,react.useState)('universal'),
     _useState26 = _slicedToArray(_useState25, 2),
-    customSlogan = _useState26[0],
-    setCustomSlogan = _useState26[1];
-  var _useState27 = (0,react.useState)(false),
+    theme = _useState26[0],
+    setTheme = _useState26[1]; // 'universal' | 'villa' | 'corporate' | 'industrial' | 'solar'
+  var _useState27 = (0,react.useState)('nairobi_ai'),
     _useState28 = _slicedToArray(_useState27, 2),
-    isFullFlyer = _useState28[0],
-    setIsFullFlyer = _useState28[1];
-  var _useState29 = (0,react.useState)({
+    designMode = _useState28[0],
+    setDesignMode = _useState28[1]; // 'nairobi_ai' | 'studio'
+  var _useState29 = (0,react.useState)('square'),
+    _useState30 = _slicedToArray(_useState29, 2),
+    flyerAspect = _useState30[0],
+    setFlyerAspect = _useState30[1]; // 'square' | 'reel'
+  var _useState31 = (0,react.useState)(false),
+    _useState32 = _slicedToArray(_useState31, 2),
+    exportingMp4 = _useState32[0],
+    setExportingMp4 = _useState32[1];
+  var stillContainerRef = (0,react.useRef)(null);
+  var _useState33 = (0,react.useState)(''),
+    _useState34 = _slicedToArray(_useState33, 2),
+    customSlogan = _useState34[0],
+    setCustomSlogan = _useState34[1];
+  var _useState35 = (0,react.useState)(false),
+    _useState36 = _slicedToArray(_useState35, 2),
+    isFullFlyer = _useState36[0],
+    setIsFullFlyer = _useState36[1];
+  var _useState37 = (0,react.useState)({
       facebook: true,
       whatsapp: true,
       instagram: true
     }),
-    _useState30 = _slicedToArray(_useState29, 2),
-    targetPlatforms = _useState30[0],
-    setTargetPlatforms = _useState30[1];
-  var _useState31 = (0,react.useState)(false),
-    _useState32 = _slicedToArray(_useState31, 2),
-    previewGenerated = _useState32[0],
-    setPreviewGenerated = _useState32[1];
-  var _useState33 = (0,react.useState)(false),
-    _useState34 = _slicedToArray(_useState33, 2),
-    loadingPreview = _useState34[0],
-    setLoadingPreview = _useState34[1];
-  var _useState35 = (0,react.useState)(false),
-    _useState36 = _slicedToArray(_useState35, 2),
-    loadingPublish = _useState36[0],
-    setLoadingPublish = _useState36[1];
-  var _useState37 = (0,react.useState)(null),
     _useState38 = _slicedToArray(_useState37, 2),
-    result = _useState38[0],
-    setResult = _useState38[1];
-  var _useState39 = (0,react.useState)(''),
+    targetPlatforms = _useState38[0],
+    setTargetPlatforms = _useState38[1];
+  var _useState39 = (0,react.useState)(false),
     _useState40 = _slicedToArray(_useState39, 2),
-    errorMessage = _useState40[0],
-    setErrorMessage = _useState40[1];
+    previewGenerated = _useState40[0],
+    setPreviewGenerated = _useState40[1];
+  var _useState41 = (0,react.useState)(false),
+    _useState42 = _slicedToArray(_useState41, 2),
+    loadingPreview = _useState42[0],
+    setLoadingPreview = _useState42[1];
+  var _useState43 = (0,react.useState)(false),
+    _useState44 = _slicedToArray(_useState43, 2),
+    loadingPublish = _useState44[0],
+    setLoadingPublish = _useState44[1];
+  var _useState45 = (0,react.useState)(null),
+    _useState46 = _slicedToArray(_useState45, 2),
+    result = _useState46[0],
+    setResult = _useState46[1];
+  var _useState47 = (0,react.useState)(''),
+    _useState48 = _slicedToArray(_useState47, 2),
+    errorMessage = _useState48[0],
+    setErrorMessage = _useState48[1];
 
   // Rule 229 (SaaS Phase 2A): Per-tenant social, WhatsApp & SMTP integrations (never falls back to GG credentials for other tenants)
-  var _useState41 = (0,react.useState)({
+  var _useState49 = (0,react.useState)({
       tenantId: '',
       isDefaultTenant: false,
       facebook: {
@@ -6680,26 +6872,26 @@ function MarketingViewAdmin() {
       },
       oauthConfigured: false
     }),
-    _useState42 = _slicedToArray(_useState41, 2),
-    integrations = _useState42[0],
-    setIntegrations = _useState42[1];
-  var _useState43 = (0,react.useState)(false),
-    _useState44 = _slicedToArray(_useState43, 2),
-    connectModalOpen = _useState44[0],
-    setConnectModalOpen = _useState44[1];
-  var _useState45 = (0,react.useState)('oauth'),
-    _useState46 = _slicedToArray(_useState45, 2),
-    connectTab = _useState46[0],
-    setConnectTab = _useState46[1]; // 'oauth' | 'manual'
-  var _useState47 = (0,react.useState)(false),
-    _useState48 = _slicedToArray(_useState47, 2),
-    savingIntegration = _useState48[0],
-    setSavingIntegration = _useState48[1];
-  var _useState49 = (0,react.useState)(false),
     _useState50 = _slicedToArray(_useState49, 2),
-    startingOAuth = _useState50[0],
-    setStartingOAuth = _useState50[1];
-  var _useState51 = (0,react.useState)({
+    integrations = _useState50[0],
+    setIntegrations = _useState50[1];
+  var _useState51 = (0,react.useState)(false),
+    _useState52 = _slicedToArray(_useState51, 2),
+    connectModalOpen = _useState52[0],
+    setConnectModalOpen = _useState52[1];
+  var _useState53 = (0,react.useState)('oauth'),
+    _useState54 = _slicedToArray(_useState53, 2),
+    connectTab = _useState54[0],
+    setConnectTab = _useState54[1]; // 'oauth' | 'manual'
+  var _useState55 = (0,react.useState)(false),
+    _useState56 = _slicedToArray(_useState55, 2),
+    savingIntegration = _useState56[0],
+    setSavingIntegration = _useState56[1];
+  var _useState57 = (0,react.useState)(false),
+    _useState58 = _slicedToArray(_useState57, 2),
+    startingOAuth = _useState58[0],
+    setStartingOAuth = _useState58[1];
+  var _useState59 = (0,react.useState)({
       facebookPageId: '',
       facebookPageName: '',
       instagramUserId: '',
@@ -6716,68 +6908,68 @@ function MarketingViewAdmin() {
       smtpFromEmail: '',
       smtpReplyToEmail: ''
     }),
-    _useState52 = _slicedToArray(_useState51, 2),
-    manualForm = _useState52[0],
-    setManualForm = _useState52[1];
+    _useState60 = _slicedToArray(_useState59, 2),
+    manualForm = _useState60[0],
+    setManualForm = _useState60[1];
 
   // WhatsApp recipients (saved customer selection list)
   var selfWhatsappNumber = (integrations === null || integrations === void 0 || (_integrations$whatsap = integrations.whatsapp) === null || _integrations$whatsap === void 0 ? void 0 : _integrations$whatsap.senderPhone) || '';
-  var _useState53 = (0,react.useState)([]),
-    _useState54 = _slicedToArray(_useState53, 2),
-    customers = _useState54[0],
-    setCustomers = _useState54[1];
-  var _useState55 = (0,react.useState)([]),
-    _useState56 = _slicedToArray(_useState55, 2),
-    savedRecipientIds = _useState56[0],
-    setSavedRecipientIds = _useState56[1];
-  var _useState57 = (0,react.useState)(true),
-    _useState58 = _slicedToArray(_useState57, 2),
-    includeSavedList = _useState58[0],
-    setIncludeSavedList = _useState58[1];
-  var _useState59 = (0,react.useState)(false),
-    _useState60 = _slicedToArray(_useState59, 2),
-    pickerOpen = _useState60[0],
-    setPickerOpen = _useState60[1];
   var _useState61 = (0,react.useState)([]),
     _useState62 = _slicedToArray(_useState61, 2),
-    pickerSelection = _useState62[0],
-    setPickerSelection = _useState62[1];
-  var _useState63 = (0,react.useState)(''),
+    customers = _useState62[0],
+    setCustomers = _useState62[1];
+  var _useState63 = (0,react.useState)([]),
     _useState64 = _slicedToArray(_useState63, 2),
-    pickerSearch = _useState64[0],
-    setPickerSearch = _useState64[1];
-  var _useState65 = (0,react.useState)('withPhone'),
+    savedRecipientIds = _useState64[0],
+    setSavedRecipientIds = _useState64[1];
+  var _useState65 = (0,react.useState)(true),
     _useState66 = _slicedToArray(_useState65, 2),
-    pickerTab = _useState66[0],
-    setPickerTab = _useState66[1]; // 'withPhone' | 'all' | 'selected'
+    includeSavedList = _useState66[0],
+    setIncludeSavedList = _useState66[1];
   var _useState67 = (0,react.useState)(false),
     _useState68 = _slicedToArray(_useState67, 2),
-    savingList = _useState68[0],
-    setSavingList = _useState68[1];
-  var _useState69 = (0,react.useState)(false),
+    pickerOpen = _useState68[0],
+    setPickerOpen = _useState68[1];
+  var _useState69 = (0,react.useState)([]),
     _useState70 = _slicedToArray(_useState69, 2),
-    refreshingCustomers = _useState70[0],
-    setRefreshingCustomers = _useState70[1];
+    pickerSelection = _useState70[0],
+    setPickerSelection = _useState70[1];
+  var _useState71 = (0,react.useState)(''),
+    _useState72 = _slicedToArray(_useState71, 2),
+    pickerSearch = _useState72[0],
+    setPickerSearch = _useState72[1];
+  var _useState73 = (0,react.useState)('withPhone'),
+    _useState74 = _slicedToArray(_useState73, 2),
+    pickerTab = _useState74[0],
+    setPickerTab = _useState74[1]; // 'withPhone' | 'all' | 'selected'
+  var _useState75 = (0,react.useState)(false),
+    _useState76 = _slicedToArray(_useState75, 2),
+    savingList = _useState76[0],
+    setSavingList = _useState76[1];
+  var _useState77 = (0,react.useState)(false),
+    _useState78 = _slicedToArray(_useState77, 2),
+    refreshingCustomers = _useState78[0],
+    setRefreshingCustomers = _useState78[1];
 
   // 24/7 Cloud WhatsApp Master status (Shared with Invoice module)
-  var _useState71 = (0,react.useState)({
+  var _useState79 = (0,react.useState)({
       status: 'DISCONNECTED',
       phone: '',
       name: '',
       qrCode: null,
       isReady: false
     }),
-    _useState72 = _slicedToArray(_useState71, 2),
-    cloudWaStatus = _useState72[0],
-    setCloudWaStatus = _useState72[1];
-  var _useState73 = (0,react.useState)(false),
-    _useState74 = _slicedToArray(_useState73, 2),
-    openCloudQrDialog = _useState74[0],
-    setOpenCloudQrDialog = _useState74[1];
-  var _useState75 = (0,react.useState)(false),
-    _useState76 = _slicedToArray(_useState75, 2),
-    reconnectingCloudWa = _useState76[0],
-    setReconnectingCloudWa = _useState76[1];
+    _useState80 = _slicedToArray(_useState79, 2),
+    cloudWaStatus = _useState80[0],
+    setCloudWaStatus = _useState80[1];
+  var _useState81 = (0,react.useState)(false),
+    _useState82 = _slicedToArray(_useState81, 2),
+    openCloudQrDialog = _useState82[0],
+    setOpenCloudQrDialog = _useState82[1];
+  var _useState83 = (0,react.useState)(false),
+    _useState84 = _slicedToArray(_useState83, 2),
+    reconnectingCloudWa = _useState84[0],
+    setReconnectingCloudWa = _useState84[1];
   var fetchIntegrations = /*#__PURE__*/function () {
     var _ref3 = _asyncToGenerator(function* () {
       try {
@@ -7166,14 +7358,14 @@ function MarketingViewAdmin() {
   };
 
   // Access Permission Verification
-  var _useState77 = (0,react.useState)(true),
-    _useState78 = _slicedToArray(_useState77, 2),
-    hasAccess = _useState78[0],
-    setHasAccess = _useState78[1];
-  var _useState79 = (0,react.useState)(true),
-    _useState80 = _slicedToArray(_useState79, 2),
-    loadingPermission = _useState80[0],
-    setLoadingPermission = _useState80[1];
+  var _useState85 = (0,react.useState)(true),
+    _useState86 = _slicedToArray(_useState85, 2),
+    hasAccess = _useState86[0],
+    setHasAccess = _useState86[1];
+  var _useState87 = (0,react.useState)(true),
+    _useState88 = _slicedToArray(_useState87, 2),
+    loadingPermission = _useState88[0],
+    setLoadingPermission = _useState88[1];
   (0,react.useEffect)(() => {
     var storesUserId = localStorage.getItem('user');
     var fetchUserAndAccess = /*#__PURE__*/function () {
@@ -7871,7 +8063,141 @@ function MarketingViewAdmin() {
     sx: {
       mb: 2.5
     }
+  }, !isFullFlyer && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      mb: 2,
+      p: 1.5,
+      bgcolor: '#f8fafc',
+      borderRadius: 2,
+      border: '1px solid #e2e8f0'
+    }
   }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      flexWrap: 'wrap',
+      mb: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "body2",
+    sx: {
+      fontWeight: 700,
+      color: '#1e293b'
+    }
+  }, "\uD83C\uDFAC Reel Style:"), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "Standard Promo",
+    size: "small",
+    clickable: true,
+    onClick: () => setReelStyle('standard'),
+    sx: {
+      fontWeight: 700,
+      bgcolor: reelStyle === 'standard' ? '#0f172a' : '#e2e8f0',
+      color: reelStyle === 'standard' ? '#ffffff' : '#334155'
+    }
+  }), /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    label: "\uD83D\uDD25 Beat-Drop Showcase (Before \u2192 After)",
+    size: "small",
+    clickable: true,
+    onClick: () => {
+      setReelStyle('beat_drop');
+      setFlyerAspect('reel');
+    },
+    sx: {
+      fontWeight: 700,
+      bgcolor: reelStyle === 'beat_drop' ? '#d97706' : '#e2e8f0',
+      color: reelStyle === 'beat_drop' ? '#ffffff' : '#334155'
+    }
+  })), reelStyle === 'beat_drop' && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.5,
+      flexWrap: 'wrap',
+      mt: 1
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    type: "number",
+    label: "Beat-Drop Offset (sec)",
+    value: beatDropOffsetSec,
+    onChange: e => setBeatDropOffsetSec(e.target.value),
+    inputProps: {
+      min: 1,
+      max: 12,
+      step: 0.5
+    },
+    sx: {
+      width: 175,
+      bgcolor: '#ffffff'
+    }
+  }), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#475569',
+      flex: 1
+    }
+  }, "Intro hook (Clip 1, slow zoom 1.0\u21921.15) plays until the beat drop, then fast ~1.0s full-bleed cuts through your After clips/photos + clean 2s Brand Stamp end-card.")), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1,
+      flexWrap: 'wrap',
+      mt: 1.5,
+      pt: 1.25,
+      borderTop: '1px dashed #cbd5e1'
+    }
+  }, /*#__PURE__*/react.createElement(Button/* default */.A, {
+    component: "label",
+    size: "small",
+    variant: "outlined",
+    disabled: loadingPreview || loadingPublish,
+    sx: {
+      textTransform: 'none',
+      fontWeight: 700,
+      borderColor: '#6366f1',
+      color: '#4338ca'
+    }
+  }, "\uD83C\uDFB5 Upload Background Music (.mp3 / .wav / .m4a)", /*#__PURE__*/react.createElement("input", {
+    type: "file",
+    accept: "audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,.mp3,.wav,.m4a",
+    style: {
+      display: 'none'
+    },
+    onChange: e => {
+      var _e$target$files2;
+      var file = (_e$target$files2 = e.target.files) === null || _e$target$files2 === void 0 ? void 0 : _e$target$files2[0];
+      if (!file) return;
+      if (file.size > 15 * 1024 * 1024) {
+        react_toastify_esm/* toast */.oR.warning('Audio file exceeds 15MB limit.');
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = () => {
+        setCustomAudio({
+          name: file.name,
+          dataUrl: reader.result
+        });
+        react_toastify_esm/* toast */.oR.success("\uD83C\uDFB5 Background track loaded: ".concat(file.name));
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+  })), customAudio ? /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    size: "small",
+    label: "\uD83C\uDFB5 ".concat(customAudio.name),
+    onDelete: () => setCustomAudio(null),
+    sx: {
+      bgcolor: '#eef2ff',
+      color: '#3730a3',
+      fontWeight: 700
+    }
+  }) : /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#64748b'
+    }
+  }, "Original audio on uploaded videos is automatically muted (volume=0)."))), /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       alignItems: 'center',
@@ -7884,7 +8210,7 @@ function MarketingViewAdmin() {
       fontWeight: 600,
       color: '#475569'
     }
-  }, isFullFlyer ? 'Ready-Made Flyer Graphic *' : 'Multi-Image & Video Uploader (Product/Site Photos & Short Reel Clips)'), (productImage || uploadedImages.length > 0 || uploadedVideos.length > 0) && /*#__PURE__*/react.createElement(Button/* default */.A, {
+  }, isFullFlyer ? 'Ready-Made Flyer Graphic *' : 'Multi-Image & Video Uploader (Up to 8 Photos/Clips with Before/After Labels & Trim)'), (productImage || uploadedImages.length > 0 || uploadedVideos.length > 0 || showcaseMedia.length > 0) && /*#__PURE__*/react.createElement(Button/* default */.A, {
     size: "small",
     color: "error",
     startIcon: /*#__PURE__*/react.createElement(DeleteOutline/* default */.A, null),
@@ -7892,6 +8218,7 @@ function MarketingViewAdmin() {
       handleRemoveImage();
       setUploadedImages([]);
       setUploadedVideos([]);
+      setShowcaseMedia([]);
     },
     disabled: loadingPreview || loadingPublish,
     sx: {
@@ -7932,32 +8259,46 @@ function MarketingViewAdmin() {
       }
       files.forEach(file => {
         var isVid = /^video\//i.test(file.type) || /\.(mp4|mov|webm)$/i.test(file.name);
-        var maxBytes = isVid ? 25 * 1024 * 1024 : 15 * 1024 * 1024;
+        var maxBytes = isVid ? 40 * 1024 * 1024 : 15 * 1024 * 1024;
         if (file.size > maxBytes) {
-          react_toastify_esm/* toast */.oR.warning("".concat(file.name, " exceeds ").concat(isVid ? '25MB' : '15MB', " limit."));
+          react_toastify_esm/* toast */.oR.warning("".concat(file.name, " exceeds ").concat(isVid ? '40MB' : '15MB', " limit."));
           return;
         }
         var reader = new FileReader();
         reader.onload = () => {
           var dataUrl = reader.result;
+          var newId = "".concat(Date.now(), "-").concat(Math.random());
+          setShowcaseMedia(prev => {
+            if (prev.length >= 8) return prev;
+            var defaultLabel = prev.length === 0 ? 'Before' : 'After';
+            return [...prev, {
+              id: newId,
+              type: isVid ? 'video' : 'image',
+              name: file.name,
+              dataUrl,
+              mimeType: file.type,
+              label: defaultLabel,
+              startSec: '',
+              endSec: ''
+            }].slice(0, 8);
+          });
           if (isVid) {
-            setUploadedVideos(prev => {
-              var next = [...prev, {
-                id: "".concat(Date.now(), "-").concat(Math.random()),
-                name: file.name,
-                dataUrl,
-                mimeType: file.type
-              }].slice(0, 4);
-              return next;
-            });
+            setUploadedVideos(prev => [...prev, {
+              id: newId,
+              name: file.name,
+              dataUrl,
+              mimeType: file.type,
+              startSec: '',
+              endSec: ''
+            }].slice(0, 8));
             setFlyerAspect('reel');
           } else {
             setUploadedImages(prev => {
               var next = [...prev, {
-                id: "".concat(Date.now(), "-").concat(Math.random()),
+                id: newId,
                 name: file.name,
                 dataUrl
-              }].slice(0, 6);
+              }].slice(0, 8);
               if (!productImage) {
                 setProductImage(dataUrl);
                 setProductImageName(file.name);
@@ -7985,24 +8326,167 @@ function MarketingViewAdmin() {
       fontWeight: 600,
       color: '#334155'
     }
-  }, isFullFlyer ? 'Click or Drag to Upload Finished Flyer' : 'Click to Upload Multiple Photos (.png/.jpg/.webp) or Video Clips (.mp4/.mov/.webm)'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
+  }, isFullFlyer ? 'Click or Drag to Upload Finished Flyer' : 'Click to Upload up to 8 Photos (.png/.jpg/.webp) or Video Clips (.mp4/.mov/.webm)'), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "caption",
     sx: {
       color: '#94a3b8'
     }
-  }, isFullFlyer ? 'Full-size 1080x1080 flyer image (PNG, JPG, WEBP)' : 'Up to 6 real product/site photos (Nairobi builds around your real photos) or up to 4 short clips for 9:16 Reels')), (uploadedImages.length > 0 || isFullFlyer && productImage) && /*#__PURE__*/react.createElement(Box/* default */.A, {
+  }, isFullFlyer ? 'Full-size 1080x1080 flyer image (PNG, JPG, WEBP)' : 'Tag each clip as Before / After / None and optionally trim Start/End seconds for Beat-Drop Reels')), !isFullFlyer && showcaseMedia.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      flexDirection: 'column',
+      gap: 1,
+      mt: 1.5
+    }
+  }, showcaseMedia.map((item, idx) => /*#__PURE__*/react.createElement(Box/* default */.A, {
+    key: item.id,
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 1.25,
+      p: 1,
+      borderRadius: 1.5,
+      border: '1px solid #cbd5e1',
+      bgcolor: '#ffffff',
+      flexWrap: 'wrap'
+    }
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      width: 48,
+      height: 48,
+      borderRadius: 1,
+      overflow: 'hidden',
+      bgcolor: '#0f172a',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0
+    }
+  }, item.type === 'video' ? /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      color: '#fbbf24',
+      fontWeight: 800
+    }
+  }, "VID #", idx + 1) : /*#__PURE__*/react.createElement("img", {
+    src: (0,imageSrcUtils/* normalizeImageSrc */.Xv)(item.dataUrl),
+    alt: item.name,
+    style: {
+      width: '100%',
+      height: '100%',
+      objectFit: 'cover'
+    }
+  })), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      minWidth: 110,
+      flex: 1
+    }
+  }, /*#__PURE__*/react.createElement(Typography/* default */.A, {
+    variant: "caption",
+    sx: {
+      fontWeight: 700,
+      color: '#0f172a',
+      display: 'block'
+    },
+    noWrap: true
+  }, idx === 0 && reelStyle === 'beat_drop' ? '🎯 Hook · ' : "#".concat(idx + 1, " \xB7 "), item.name), /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      gap: 0.5,
+      mt: 0.5
+    }
+  }, ['Before', 'After', 'None'].map(lbl => /*#__PURE__*/react.createElement(Chip/* default */.A, {
+    key: lbl,
+    size: "small",
+    label: lbl,
+    clickable: true,
+    onClick: () => {
+      setShowcaseMedia(prev => prev.map(m => m.id === item.id ? _objectSpread(_objectSpread({}, m), {}, {
+        label: lbl
+      }) : m));
+    },
+    sx: {
+      height: 20,
+      fontSize: '10.5px',
+      fontWeight: 700,
+      bgcolor: item.label === lbl ? lbl === 'After' ? '#f59e0b' : '#1e293b' : '#f1f5f9',
+      color: item.label === lbl ? '#ffffff' : '#475569'
+    }
+  })))), item.type === 'video' && /*#__PURE__*/react.createElement(Box/* default */.A, {
+    sx: {
+      display: 'flex',
+      alignItems: 'center',
+      gap: 0.75
+    }
+  }, /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    type: "number",
+    label: "Start (s)",
+    value: item.startSec,
+    onChange: e => {
+      var val = e.target.value;
+      setShowcaseMedia(prev => prev.map(m => m.id === item.id ? _objectSpread(_objectSpread({}, m), {}, {
+        startSec: val
+      }) : m));
+      setUploadedVideos(prev => prev.map(v => v.id === item.id ? _objectSpread(_objectSpread({}, v), {}, {
+        startSec: val
+      }) : v));
+    },
+    inputProps: {
+      min: 0,
+      step: 0.5
+    },
+    sx: {
+      width: 82
+    }
+  }), /*#__PURE__*/react.createElement(TextField/* default */.A, {
+    size: "small",
+    type: "number",
+    label: "End (s)",
+    value: item.endSec,
+    onChange: e => {
+      var val = e.target.value;
+      setShowcaseMedia(prev => prev.map(m => m.id === item.id ? _objectSpread(_objectSpread({}, m), {}, {
+        endSec: val
+      }) : m));
+      setUploadedVideos(prev => prev.map(v => v.id === item.id ? _objectSpread(_objectSpread({}, v), {}, {
+        endSec: val
+      }) : v));
+    },
+    inputProps: {
+      min: 0,
+      step: 0.5
+    },
+    sx: {
+      width: 82
+    }
+  })), /*#__PURE__*/react.createElement(IconButton/* default */.A, {
+    size: "small",
+    onClick: () => {
+      setShowcaseMedia(prev => prev.filter(x => x.id !== item.id));
+      setUploadedVideos(prev => prev.filter(x => x.id !== item.id));
+      setUploadedImages(prev => {
+        var _next$, _next$2;
+        var next = prev.filter(x => x.id !== item.id);
+        setProductImage(((_next$ = next[0]) === null || _next$ === void 0 ? void 0 : _next$.dataUrl) || null);
+        setProductImageName(((_next$2 = next[0]) === null || _next$2 === void 0 ? void 0 : _next$2.name) || '');
+        return next;
+      });
+      setPreviewGenerated(false);
+    },
+    sx: {
+      color: '#dc2626'
+    }
+  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
+    fontSize: "small"
+  }))))), isFullFlyer && productImage && /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       display: 'flex',
       flexWrap: 'wrap',
       gap: 1,
       mt: 1.25
     }
-  }, (isFullFlyer && productImage ? [{
-    id: 'full',
-    name: productImageName || 'Flyer',
-    dataUrl: productImage
-  }] : uploadedImages).map(img => /*#__PURE__*/react.createElement(Box/* default */.A, {
-    key: img.id,
+  }, /*#__PURE__*/react.createElement(Box/* default */.A, {
     sx: {
       position: 'relative',
       width: 68,
@@ -8013,59 +8497,12 @@ function MarketingViewAdmin() {
       bgcolor: '#ffffff'
     }
   }, /*#__PURE__*/react.createElement("img", {
-    src: (0,imageSrcUtils/* normalizeImageSrc */.Xv)(img.dataUrl),
-    alt: img.name,
+    src: (0,imageSrcUtils/* normalizeImageSrc */.Xv)(productImage),
+    alt: productImageName || 'Flyer',
     style: {
       width: '100%',
       height: '100%',
       objectFit: 'cover'
-    }
-  }), !isFullFlyer && /*#__PURE__*/react.createElement(IconButton/* default */.A, {
-    size: "small",
-    onClick: () => {
-      setUploadedImages(prev => {
-        var _next$, _next$2;
-        var next = prev.filter(x => x.id !== img.id);
-        setProductImage(((_next$ = next[0]) === null || _next$ === void 0 ? void 0 : _next$.dataUrl) || null);
-        setProductImageName(((_next$2 = next[0]) === null || _next$2 === void 0 ? void 0 : _next$2.name) || '');
-        return next;
-      });
-      setPreviewGenerated(false);
-    },
-    sx: {
-      position: 'absolute',
-      top: 2,
-      right: 2,
-      p: 0.25,
-      bgcolor: 'rgba(15,23,42,0.75)',
-      color: '#ffffff',
-      '&:hover': {
-        bgcolor: '#dc2626'
-      }
-    }
-  }, /*#__PURE__*/react.createElement(Close/* default */.A, {
-    sx: {
-      fontSize: 12
-    }
-  }))))), uploadedVideos.length > 0 && /*#__PURE__*/react.createElement(Box/* default */.A, {
-    sx: {
-      display: 'flex',
-      flexWrap: 'wrap',
-      gap: 1,
-      mt: 1.25
-    }
-  }, uploadedVideos.map(vid => /*#__PURE__*/react.createElement(Chip/* default */.A, {
-    key: vid.id,
-    size: "small",
-    label: "\uD83C\uDFAC ".concat(vid.name),
-    onDelete: () => {
-      setUploadedVideos(prev => prev.filter(x => x.id !== vid.id));
-      setPreviewGenerated(false);
-    },
-    sx: {
-      bgcolor: '#ede9fe',
-      color: '#5b21b6',
-      fontWeight: 700
     }
   })))), /*#__PURE__*/react.createElement(Typography/* default */.A, {
     variant: "subtitle2",
@@ -9512,13 +9949,21 @@ function MarketingViewAdmin() {
       productImage: productImage || ((_uploadedImages$4 = uploadedImages[0]) === null || _uploadedImages$4 === void 0 ? void 0 : _uploadedImages$4.dataUrl) || null,
       aiFlyerImage: result.designMode === 'nairobi_ai' ? result.flyerBase64 || null : null,
       videoClips: uploadedVideos,
+      showcaseMedia,
+      reelStyle,
+      beatDropOffsetSec: Number(beatDropOffsetSec) || 4.0,
+      audioSrc: (customAudio === null || customAudio === void 0 ? void 0 : customAudio.dataUrl) || null,
       designMode: result.designMode || 'studio',
       theme,
-      aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect
+      aspect: reelStyle === 'beat_drop' || uploadedVideos.length > 0 ? 'reel' : flyerAspect
     },
-    durationInFrames: uploadedVideos.length > 0 ? Math.min(450, uploadedVideos.length * 90 + 60) : 150,
+    durationInFrames: reelStyle === 'beat_drop' && showcaseMedia.length > 0 ? computeBeatDropTimeline({
+      mediaItems: showcaseMedia,
+      beatDropOffsetSec: Number(beatDropOffsetSec) || 4.0,
+      fps: 30
+    }).totalDurationInFrames : uploadedVideos.length > 0 ? Math.min(450, uploadedVideos.length * 90 + 60) : 150,
     compositionWidth: 1080,
-    compositionHeight: flyerAspect === 'reel' || uploadedVideos.length > 0 ? 1920 : 1080,
+    compositionHeight: flyerAspect === 'reel' || reelStyle === 'beat_drop' || uploadedVideos.length > 0 ? 1920 : 1080,
     fps: 30,
     controls: true,
     loop: true,
@@ -9582,9 +10027,13 @@ function MarketingViewAdmin() {
           productImage: productImage || ((_uploadedImages$5 = uploadedImages[0]) === null || _uploadedImages$5 === void 0 ? void 0 : _uploadedImages$5.dataUrl) || null,
           aiFlyerImage: result.designMode === 'nairobi_ai' ? result.flyerBase64 || null : null,
           videoClips: uploadedVideos,
+          showcaseMedia,
+          reelStyle,
+          beatDropOffsetSec: Number(beatDropOffsetSec) || 4.0,
+          customAudioSrc: (customAudio === null || customAudio === void 0 ? void 0 : customAudio.dataUrl) || null,
           designMode: result.designMode || 'studio',
           theme,
-          aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect
+          aspect: reelStyle === 'beat_drop' || uploadedVideos.length > 0 ? 'reel' : flyerAspect
         });
         if (res !== null && res !== void 0 && res.success) {
           react_toastify_esm/* toast */.oR.success("\uD83C\uDFAC MP4 saved to ".concat(res.filePath));

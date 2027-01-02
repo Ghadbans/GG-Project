@@ -7467,6 +7467,39 @@ async function runTests() {
     );
   }
 
+  // Group 2dm: Rule 268 — Before -> After Beat-Drop Showcase 9:16 Reels & Custom Audio Track Uploader
+  console.log('\n[Group 2dm: Rule 268 — Before -> After Beat-Drop Showcase 9:16 Reels & Custom Audio]');
+  {
+    const compSrc268 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js'), 'utf8');
+    const mktViewSrc268 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js'), 'utf8');
+    const mainJsSrc268 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+
+    assert(
+      compSrc268.includes('export function computeBeatDropTimeline') &&
+        compSrc268.includes('volume={0}') &&
+        compSrc268.includes('[1.0, 1.15]') &&
+        compSrc268.includes("reelStyle === 'beat_drop'") &&
+        compSrc268.includes('fullCard={true}'),
+      'MarketingFlyerComposition.js implements computeBeatDropTimeline, mutes uploaded video audio (volume={0}), zooms intro hook 1.0->1.15, and ends with opaque GlobalGateBrandStamp'
+    );
+    assert(
+      mktViewSrc268.includes('Beat-Drop Showcase') &&
+        mktViewSrc268.includes('Beat-Drop Offset (sec)') &&
+        mktViewSrc268.includes('Upload Background Music (.mp3 / .wav / .m4a)') &&
+        mktViewSrc268.includes('Start (s)') &&
+        mktViewSrc268.includes('End (s)') &&
+        mktViewSrc268.includes("['Before', 'After', 'None']"),
+      'MarketingViewAdmin.js exposes Reel Style toggle, Beat-Drop Offset, custom audio uploader (.mp3/.wav/.m4a), up to 8 Before/After items, and Start/End clip trim inputs'
+    );
+    assert(
+      mainJsSrc268.includes('payload.customAudioSrc') &&
+        mainJsSrc268.includes("reelStyle === 'beat_drop'") &&
+        mainJsSrc268.includes('showcaseMedia') &&
+        !mainJsSrc268.includes('localhost:3000'),
+      'main.js forwards customAudioSrc, reelStyle, beatDropOffsetSec & showcaseMedia into 9:16 GlobalGateVerticalReel with zero localhost:3000 fetches'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { normalizeImageSrc } from '../../../utils/imageSrcUtils';
 import { Player } from '@remotion/player';
 import { toPng } from 'html-to-image';
-import { MarketingFlyerComposition, MarketingFlyerStill } from './MarketingFlyerComposition';
+import { MarketingFlyerComposition, MarketingFlyerStill, computeBeatDropTimeline } from './MarketingFlyerComposition';
 import '../../view.css';
 import {
   Box,
@@ -127,8 +127,12 @@ function MarketingViewAdmin() {
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [productImage, setProductImage] = useState(null);
   const [productImageName, setProductImageName] = useState('');
-  const [uploadedImages, setUploadedImages] = useState([]); // Multi-photo references for Nairobi Studio
-  const [uploadedVideos, setUploadedVideos] = useState([]); // Short video clips (.mp4/.mov/.webm) for 9:16 Reel pipeline
+  const [uploadedImages, setUploadedImages] = useState([]); // Multi-photo references
+  const [uploadedVideos, setUploadedVideos] = useState([]); // Short video clips (.mp4/.mov/.webm)
+  const [showcaseMedia, setShowcaseMedia] = useState([]); // Unified ordered up to 8 photos/videos with Before/After label + trim
+  const [reelStyle, setReelStyle] = useState('standard'); // 'standard' | 'beat_drop'
+  const [beatDropOffsetSec, setBeatDropOffsetSec] = useState('4.0');
+  const [customAudio, setCustomAudio] = useState(null); // { name, dataUrl } (.mp3/.wav/.m4a)
   const [referenceUrl, setReferenceUrl] = useState('');
   const [creativeDirection, setCreativeDirection] = useState('');
   const [theme, setTheme] = useState('universal'); // 'universal' | 'villa' | 'corporate' | 'industrial' | 'solar'
@@ -1115,15 +1119,112 @@ function MarketingViewAdmin() {
                       )}
                     </Box>
 
-                    {/* Multi-Asset Photo & Video Uploader (Optional) */}
+                    {/* Multi-Asset Photo & Video Uploader (Up to 8 Photos/Clips + Beat-Drop Showcase Controls + Custom Audio) */}
                     <Box sx={{ mb: 2.5 }}>
+                      {!isFullFlyer && (
+                        <Box sx={{ mb: 2, p: 1.5, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0' }}>
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mb: 1 }}>
+                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#1e293b' }}>
+                              🎬 Reel Style:
+                            </Typography>
+                            <Chip
+                              label="Standard Promo"
+                              size="small"
+                              clickable
+                              onClick={() => setReelStyle('standard')}
+                              sx={{
+                                fontWeight: 700,
+                                bgcolor: reelStyle === 'standard' ? '#0f172a' : '#e2e8f0',
+                                color: reelStyle === 'standard' ? '#ffffff' : '#334155',
+                              }}
+                            />
+                            <Chip
+                              label="🔥 Beat-Drop Showcase (Before → After)"
+                              size="small"
+                              clickable
+                              onClick={() => {
+                                setReelStyle('beat_drop');
+                                setFlyerAspect('reel');
+                              }}
+                              sx={{
+                                fontWeight: 700,
+                                bgcolor: reelStyle === 'beat_drop' ? '#d97706' : '#e2e8f0',
+                                color: reelStyle === 'beat_drop' ? '#ffffff' : '#334155',
+                              }}
+                            />
+                          </Box>
+
+                          {reelStyle === 'beat_drop' && (
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap', mt: 1 }}>
+                              <TextField
+                                size="small"
+                                type="number"
+                                label="Beat-Drop Offset (sec)"
+                                value={beatDropOffsetSec}
+                                onChange={(e) => setBeatDropOffsetSec(e.target.value)}
+                                inputProps={{ min: 1, max: 12, step: 0.5 }}
+                                sx={{ width: 175, bgcolor: '#ffffff' }}
+                              />
+                              <Typography variant="caption" sx={{ color: '#475569', flex: 1 }}>
+                                Intro hook (Clip 1, slow zoom 1.0→1.15) plays until the beat drop, then fast ~1.0s full-bleed cuts through your After clips/photos + clean 2s Brand Stamp end-card.
+                              </Typography>
+                            </Box>
+                          )}
+
+                          {/* Optional Background Music Upload (.mp3, .wav, .m4a) */}
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mt: 1.5, pt: 1.25, borderTop: '1px dashed #cbd5e1' }}>
+                            <Button
+                              component="label"
+                              size="small"
+                              variant="outlined"
+                              disabled={loadingPreview || loadingPublish}
+                              sx={{ textTransform: 'none', fontWeight: 700, borderColor: '#6366f1', color: '#4338ca' }}
+                            >
+                              🎵 Upload Background Music (.mp3 / .wav / .m4a)
+                              <input
+                                type="file"
+                                accept="audio/mpeg,audio/mp3,audio/wav,audio/x-wav,audio/mp4,audio/x-m4a,.mp3,.wav,.m4a"
+                                style={{ display: 'none' }}
+                                onChange={(e) => {
+                                  const file = e.target.files?.[0];
+                                  if (!file) return;
+                                  if (file.size > 15 * 1024 * 1024) {
+                                    toast.warning('Audio file exceeds 15MB limit.');
+                                    return;
+                                  }
+                                  const reader = new FileReader();
+                                  reader.onload = () => {
+                                    setCustomAudio({ name: file.name, dataUrl: reader.result });
+                                    toast.success(`🎵 Background track loaded: ${file.name}`);
+                                  };
+                                  reader.readAsDataURL(file);
+                                  e.target.value = '';
+                                }}
+                              />
+                            </Button>
+                            {customAudio ? (
+                              <Chip
+                                size="small"
+                                label={`🎵 ${customAudio.name}`}
+                                onDelete={() => setCustomAudio(null)}
+                                sx={{ bgcolor: '#eef2ff', color: '#3730a3', fontWeight: 700 }}
+                              />
+                            ) : (
+                              <Typography variant="caption" sx={{ color: '#64748b' }}>
+                                Original audio on uploaded videos is automatically muted (volume=0).
+                              </Typography>
+                            )}
+                          </Box>
+                        </Box>
+                      )}
+
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569' }}>
                           {isFullFlyer
                             ? 'Ready-Made Flyer Graphic *'
-                            : 'Multi-Image & Video Uploader (Product/Site Photos & Short Reel Clips)'}
+                            : 'Multi-Image & Video Uploader (Up to 8 Photos/Clips with Before/After Labels & Trim)'}
                         </Typography>
-                        {(productImage || uploadedImages.length > 0 || uploadedVideos.length > 0) && (
+                        {(productImage || uploadedImages.length > 0 || uploadedVideos.length > 0 || showcaseMedia.length > 0) && (
                           <Button
                             size="small"
                             color="error"
@@ -1132,6 +1233,7 @@ function MarketingViewAdmin() {
                               handleRemoveImage();
                               setUploadedImages([]);
                               setUploadedVideos([]);
+                              setShowcaseMedia([]);
                             }}
                             disabled={loadingPreview || loadingPublish}
                             sx={{ textTransform: 'none', py: 0 }}
@@ -1173,23 +1275,38 @@ function MarketingViewAdmin() {
                             }
                             files.forEach((file) => {
                               const isVid = /^video\//i.test(file.type) || /\.(mp4|mov|webm)$/i.test(file.name);
-                              const maxBytes = isVid ? 25 * 1024 * 1024 : 15 * 1024 * 1024;
+                              const maxBytes = isVid ? 40 * 1024 * 1024 : 15 * 1024 * 1024;
                               if (file.size > maxBytes) {
-                                toast.warning(`${file.name} exceeds ${isVid ? '25MB' : '15MB'} limit.`);
+                                toast.warning(`${file.name} exceeds ${isVid ? '40MB' : '15MB'} limit.`);
                                 return;
                               }
                               const reader = new FileReader();
                               reader.onload = () => {
                                 const dataUrl = reader.result;
+                                const newId = `${Date.now()}-${Math.random()}`;
+                                setShowcaseMedia((prev) => {
+                                  if (prev.length >= 8) return prev;
+                                  const defaultLabel = prev.length === 0 ? 'Before' : 'After';
+                                  return [
+                                    ...prev,
+                                    {
+                                      id: newId,
+                                      type: isVid ? 'video' : 'image',
+                                      name: file.name,
+                                      dataUrl,
+                                      mimeType: file.type,
+                                      label: defaultLabel,
+                                      startSec: '',
+                                      endSec: '',
+                                    },
+                                  ].slice(0, 8);
+                                });
                                 if (isVid) {
-                                  setUploadedVideos((prev) => {
-                                    const next = [...prev, { id: `${Date.now()}-${Math.random()}`, name: file.name, dataUrl, mimeType: file.type }].slice(0, 4);
-                                    return next;
-                                  });
+                                  setUploadedVideos((prev) => [...prev, { id: newId, name: file.name, dataUrl, mimeType: file.type, startSec: '', endSec: '' }].slice(0, 8));
                                   setFlyerAspect('reel');
                                 } else {
                                   setUploadedImages((prev) => {
-                                    const next = [...prev, { id: `${Date.now()}-${Math.random()}`, name: file.name, dataUrl }].slice(0, 6);
+                                    const next = [...prev, { id: newId, name: file.name, dataUrl }].slice(0, 8);
                                     if (!productImage) {
                                       setProductImage(dataUrl);
                                       setProductImageName(file.name);
@@ -1210,82 +1327,157 @@ function MarketingViewAdmin() {
                         <Typography variant="body2" sx={{ fontWeight: 600, color: '#334155' }}>
                           {isFullFlyer
                             ? 'Click or Drag to Upload Finished Flyer'
-                            : 'Click to Upload Multiple Photos (.png/.jpg/.webp) or Video Clips (.mp4/.mov/.webm)'}
+                            : 'Click to Upload up to 8 Photos (.png/.jpg/.webp) or Video Clips (.mp4/.mov/.webm)'}
                         </Typography>
                         <Typography variant="caption" sx={{ color: '#94a3b8' }}>
                           {isFullFlyer
                             ? 'Full-size 1080x1080 flyer image (PNG, JPG, WEBP)'
-                            : 'Up to 6 real product/site photos (Nairobi builds around your real photos) or up to 4 short clips for 9:16 Reels'}
+                            : 'Tag each clip as Before / After / None and optionally trim Start/End seconds for Beat-Drop Reels'}
                         </Typography>
                       </Box>
 
-                      {(uploadedImages.length > 0 || (isFullFlyer && productImage)) && (
-                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.25 }}>
-                          {(isFullFlyer && productImage
-                            ? [{ id: 'full', name: productImageName || 'Flyer', dataUrl: productImage }]
-                            : uploadedImages
-                          ).map((img) => (
+                      {!isFullFlyer && showcaseMedia.length > 0 && (
+                        <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1, mt: 1.5 }}>
+                          {showcaseMedia.map((item, idx) => (
                             <Box
-                              key={img.id}
+                              key={item.id}
                               sx={{
-                                position: 'relative',
-                                width: 68,
-                                height: 68,
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 1.25,
+                                p: 1,
                                 borderRadius: 1.5,
                                 border: '1px solid #cbd5e1',
-                                overflow: 'hidden',
                                 bgcolor: '#ffffff',
+                                flexWrap: 'wrap',
                               }}
                             >
-                              <img
-                                src={normalizeImageSrc(img.dataUrl)}
-                                alt={img.name}
-                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                              />
-                              {!isFullFlyer && (
-                                <IconButton
-                                  size="small"
-                                  onClick={() => {
-                                    setUploadedImages((prev) => {
-                                      const next = prev.filter((x) => x.id !== img.id);
-                                      setProductImage(next[0]?.dataUrl || null);
-                                      setProductImageName(next[0]?.name || '');
-                                      return next;
-                                    });
-                                    setPreviewGenerated(false);
-                                  }}
-                                  sx={{
-                                    position: 'absolute',
-                                    top: 2,
-                                    right: 2,
-                                    p: 0.25,
-                                    bgcolor: 'rgba(15,23,42,0.75)',
-                                    color: '#ffffff',
-                                    '&:hover': { bgcolor: '#dc2626' },
-                                  }}
-                                >
-                                  <CloseIcon sx={{ fontSize: 12 }} />
-                                </IconButton>
+                              <Box
+                                sx={{
+                                  width: 48,
+                                  height: 48,
+                                  borderRadius: 1,
+                                  overflow: 'hidden',
+                                  bgcolor: '#0f172a',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'center',
+                                  flexShrink: 0,
+                                }}
+                              >
+                                {item.type === 'video' ? (
+                                  <Typography variant="caption" sx={{ color: '#fbbf24', fontWeight: 800 }}>
+                                    VID #{idx + 1}
+                                  </Typography>
+                                ) : (
+                                  <img
+                                    src={normalizeImageSrc(item.dataUrl)}
+                                    alt={item.name}
+                                    style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                  />
+                                )}
+                              </Box>
+
+                              <Box sx={{ minWidth: 110, flex: 1 }}>
+                                <Typography variant="caption" sx={{ fontWeight: 700, color: '#0f172a', display: 'block' }} noWrap>
+                                  {idx === 0 && reelStyle === 'beat_drop' ? '🎯 Hook · ' : `#${idx + 1} · `}{item.name}
+                                </Typography>
+                                <Box sx={{ display: 'flex', gap: 0.5, mt: 0.5 }}>
+                                  {['Before', 'After', 'None'].map((lbl) => (
+                                    <Chip
+                                      key={lbl}
+                                      size="small"
+                                      label={lbl}
+                                      clickable
+                                      onClick={() => {
+                                        setShowcaseMedia((prev) =>
+                                          prev.map((m) => (m.id === item.id ? { ...m, label: lbl } : m))
+                                        );
+                                      }}
+                                      sx={{
+                                        height: 20,
+                                        fontSize: '10.5px',
+                                        fontWeight: 700,
+                                        bgcolor: item.label === lbl ? (lbl === 'After' ? '#f59e0b' : '#1e293b') : '#f1f5f9',
+                                        color: item.label === lbl ? '#ffffff' : '#475569',
+                                      }}
+                                    />
+                                  ))}
+                                </Box>
+                              </Box>
+
+                              {item.type === 'video' && (
+                                <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
+                                  <TextField
+                                    size="small"
+                                    type="number"
+                                    label="Start (s)"
+                                    value={item.startSec}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      setShowcaseMedia((prev) => prev.map((m) => (m.id === item.id ? { ...m, startSec: val } : m)));
+                                      setUploadedVideos((prev) => prev.map((v) => (v.id === item.id ? { ...v, startSec: val } : v)));
+                                    }}
+                                    inputProps={{ min: 0, step: 0.5 }}
+                                    sx={{ width: 82 }}
+                                  />
+                                  <TextField
+                                    size="small"
+                                    type="number"
+                                    label="End (s)"
+                                    value={item.endSec}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      setShowcaseMedia((prev) => prev.map((m) => (m.id === item.id ? { ...m, endSec: val } : m)));
+                                      setUploadedVideos((prev) => prev.map((v) => (v.id === item.id ? { ...v, endSec: val } : v)));
+                                    }}
+                                    inputProps={{ min: 0, step: 0.5 }}
+                                    sx={{ width: 82 }}
+                                  />
+                                </Box>
                               )}
+
+                              <IconButton
+                                size="small"
+                                onClick={() => {
+                                  setShowcaseMedia((prev) => prev.filter((x) => x.id !== item.id));
+                                  setUploadedVideos((prev) => prev.filter((x) => x.id !== item.id));
+                                  setUploadedImages((prev) => {
+                                    const next = prev.filter((x) => x.id !== item.id);
+                                    setProductImage(next[0]?.dataUrl || null);
+                                    setProductImageName(next[0]?.name || '');
+                                    return next;
+                                  });
+                                  setPreviewGenerated(false);
+                                }}
+                                sx={{ color: '#dc2626' }}
+                              >
+                                <CloseIcon fontSize="small" />
+                              </IconButton>
                             </Box>
                           ))}
                         </Box>
                       )}
 
-                      {uploadedVideos.length > 0 && (
+                      {isFullFlyer && productImage && (
                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.25 }}>
-                          {uploadedVideos.map((vid) => (
-                            <Chip
-                              key={vid.id}
-                              size="small"
-                              label={`🎬 ${vid.name}`}
-                              onDelete={() => {
-                                setUploadedVideos((prev) => prev.filter((x) => x.id !== vid.id));
-                                setPreviewGenerated(false);
-                              }}
-                              sx={{ bgcolor: '#ede9fe', color: '#5b21b6', fontWeight: 700 }}
+                          <Box
+                            sx={{
+                              position: 'relative',
+                              width: 68,
+                              height: 68,
+                              borderRadius: 1.5,
+                              border: '1px solid #cbd5e1',
+                              overflow: 'hidden',
+                              bgcolor: '#ffffff',
+                            }}
+                          >
+                            <img
+                              src={normalizeImageSrc(productImage)}
+                              alt={productImageName || 'Flyer'}
+                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                             />
-                          ))}
+                          </Box>
                         </Box>
                       )}
                     </Box>
@@ -2188,13 +2380,21 @@ function MarketingViewAdmin() {
                                     productImage: productImage || uploadedImages[0]?.dataUrl || null,
                                     aiFlyerImage: result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null,
                                     videoClips: uploadedVideos,
+                                    showcaseMedia,
+                                    reelStyle,
+                                    beatDropOffsetSec: Number(beatDropOffsetSec) || 4.0,
+                                    audioSrc: customAudio?.dataUrl || null,
                                     designMode: result.designMode || 'studio',
                                     theme,
-                                    aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect,
+                                    aspect: (reelStyle === 'beat_drop' || uploadedVideos.length > 0) ? 'reel' : flyerAspect,
                                   }}
-                                  durationInFrames={uploadedVideos.length > 0 ? Math.min(450, uploadedVideos.length * 90 + 60) : 150}
+                                  durationInFrames={
+                                    reelStyle === 'beat_drop' && showcaseMedia.length > 0
+                                      ? computeBeatDropTimeline({ mediaItems: showcaseMedia, beatDropOffsetSec: Number(beatDropOffsetSec) || 4.0, fps: 30 }).totalDurationInFrames
+                                      : (uploadedVideos.length > 0 ? Math.min(450, uploadedVideos.length * 90 + 60) : 150)
+                                  }
                                   compositionWidth={1080}
-                                  compositionHeight={(flyerAspect === 'reel' || uploadedVideos.length > 0) ? 1920 : 1080}
+                                  compositionHeight={(flyerAspect === 'reel' || reelStyle === 'beat_drop' || uploadedVideos.length > 0) ? 1920 : 1080}
                                   fps={30}
                                   controls
                                   loop
@@ -2253,9 +2453,13 @@ function MarketingViewAdmin() {
                                         productImage: productImage || uploadedImages[0]?.dataUrl || null,
                                         aiFlyerImage: result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null,
                                         videoClips: uploadedVideos,
+                                        showcaseMedia,
+                                        reelStyle,
+                                        beatDropOffsetSec: Number(beatDropOffsetSec) || 4.0,
+                                        customAudioSrc: customAudio?.dataUrl || null,
                                         designMode: result.designMode || 'studio',
                                         theme,
-                                        aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect,
+                                        aspect: (reelStyle === 'beat_drop' || uploadedVideos.length > 0) ? 'reel' : flyerAspect,
                                       });
                                       if (res?.success) {
                                         toast.success(`🎬 MP4 saved to ${res.filePath}`);

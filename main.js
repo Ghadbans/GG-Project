@@ -1217,19 +1217,23 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       });
     }
 
-    // Rule 265: Inline local studio-bgm.wav as a data:audio/wav URI (or skip audio cleanly if absent)
-    // so Remotion never attempts http://localhost:3000/*.wav fetches that fail with ECONNREFUSED ::1:3000.
+    // Rule 265 / 268: Use custom uploaded audio (data:audio/...;base64) first, or inline local studio-bgm.wav
+    // so Remotion never attempts localhost HTTP audio fetches that fail with ECONNREFUSED.
     let inlineAudioSrc = null;
-    try {
-      const bgmPath = path.join(projectRoot, 'src', 'remotion', 'studio-bgm.wav');
-      if (fs.existsSync(bgmPath)) {
-        const bgmBuf = fs.readFileSync(bgmPath);
-        if (bgmBuf && bgmBuf.length > 0 && bgmBuf.length <= 2 * 1024 * 1024) {
-          inlineAudioSrc = `data:audio/wav;base64,${bgmBuf.toString('base64')}`;
+    if (typeof payload.customAudioSrc === 'string' && /^data:audio\/[a-z0-9.+-]+;base64,/i.test(payload.customAudioSrc.trim())) {
+      inlineAudioSrc = payload.customAudioSrc.trim();
+    } else {
+      try {
+        const bgmPath = path.join(projectRoot, 'src', 'remotion', 'studio-bgm.wav');
+        if (fs.existsSync(bgmPath)) {
+          const bgmBuf = fs.readFileSync(bgmPath);
+          if (bgmBuf && bgmBuf.length > 0 && bgmBuf.length <= 2 * 1024 * 1024) {
+            inlineAudioSrc = `data:audio/wav;base64,${bgmBuf.toString('base64')}`;
+          }
         }
+      } catch (_) {
+        inlineAudioSrc = null;
       }
-    } catch (_) {
-      inlineAudioSrc = null;
     }
 
     let inlineBrandLogo = payload.brandLogo || null;
@@ -1242,11 +1246,18 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       } catch (_) {}
     }
 
+    const reelStyle = payload.reelStyle === 'beat_drop' ? 'beat_drop' : 'standard';
+    const beatDropOffsetSec = Math.max(1.0, Math.min(12.0, Number(payload.beatDropOffsetSec) || 4.0));
+    const showcaseMedia = Array.isArray(payload.showcaseMedia)
+      ? payload.showcaseMedia.filter((m) => m && typeof (m.dataUrl || m.src || m) === 'string').slice(0, 8)
+      : [];
     const videoClips = Array.isArray(payload.videoClips)
-      ? payload.videoClips.filter((v) => v && typeof (v.dataUrl || v.src || v) === 'string').slice(0, 4)
+      ? payload.videoClips.filter((v) => v && typeof (v.dataUrl || v.src || v) === 'string').slice(0, 8)
       : [];
 
-    const compositionId = (aspect === 'reel' || videoClips.length > 0) ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';
+    const isBeatDrop = reelStyle === 'beat_drop' && showcaseMedia.length > 0;
+    const forceReel = aspect === 'reel' || isBeatDrop || videoClips.length > 0;
+    const compositionId = forceReel ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';
     const inputProps = {
       badge: payload.badge || 'SPECIAL OFFER',
       headline: payload.headline || 'GLOBAL GATE OFFER',
@@ -1256,11 +1267,14 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       productImage: payload.productImage || null,
       aiFlyerImage: payload.aiFlyerImage || null,
       videoClips,
+      showcaseMedia,
+      reelStyle,
+      beatDropOffsetSec,
       brandLogo: inlineBrandLogo,
       designMode: payload.designMode || 'studio',
       audioSrc: inlineAudioSrc,
       theme: payload.theme || 'universal',
-      aspect: videoClips.length > 0 ? 'reel' : aspect,
+      aspect: forceReel ? 'reel' : aspect,
     };
 
     const composition = await selectComposition({
@@ -1269,9 +1283,23 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       inputProps,
     });
 
-    const dynamicDuration = videoClips.length > 0
-      ? Math.min(450, videoClips.length * 90 + 60)
-      : composition.durationInFrames;
+    let dynamicDuration = composition.durationInFrames;
+    if (isBeatDrop) {
+      const fpsVal = composition.fps || 30;
+      const hookFrames = Math.round(beatDropOffsetSec * fpsVal);
+      let afterFrames = 0;
+      for (let i = 1; i < showcaseMedia.length; i++) {
+        const it = showcaseMedia[i];
+        const s = Math.max(0, Number(it?.startSec) || 0);
+        const e = Math.max(0, Number(it?.endSec) || 0);
+        afterFrames += (e > s)
+          ? Math.max(Math.round(0.5 * fpsVal), Math.min(Math.round(4.0 * fpsVal), Math.round((e - s) * fpsVal)))
+          : Math.round(1.0 * fpsVal);
+      }
+      dynamicDuration = Math.min(900, hookFrames + afterFrames + Math.round(2.0 * fpsVal));
+    } else if (videoClips.length > 0) {
+      dynamicDuration = Math.min(450, videoClips.length * 90 + 60);
+    }
 
     await renderMedia({
       composition: { ...composition, durationInFrames: dynamicDuration },
