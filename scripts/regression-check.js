@@ -7366,6 +7366,67 @@ async function runTests() {
     );
   }
 
+  // Group 2dk: Rule 266 — Reference-Driven Nairobi Studio (Multi-Asset, Video Reels, Nano Banana Models & Brand Stamp)
+  console.log('\n[Group 2dk: Rule 266 — Reference-Driven Nairobi Studio, Video Reels & Global Gate Brand Stamp]');
+  {
+    const mktRoute266 = require('../server/routes/marketingRoutes');
+    const mktRouteSrc266 = fs.readFileSync(path.join(__dirname, '../server/routes/marketingRoutes.js'), 'utf8');
+    const compSrc266 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js'), 'utf8');
+    const mktViewSrc266 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js'), 'utf8');
+    const mainJsSrc266 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+
+    assert(
+      mktRoute266.isSafeExternalReferenceUrl('https://example.com/promo') === true &&
+        mktRoute266.isSafeExternalReferenceUrl('http://localhost:3000/secret') === false &&
+        mktRoute266.isSafeExternalReferenceUrl('http://127.0.0.1/admin') === false &&
+        mktRoute266.isSafeExternalReferenceUrl('http://169.254.169.254/latest') === false &&
+        mktRoute266.isSafeExternalReferenceUrl('file:///etc/passwd') === false,
+      'extractReferenceStyleFromUrl SSRF guard allows public HTTPS URLs and blocks loopback/private/file URLs'
+    );
+    assert(
+      Array.isArray(mktRoute266.NAIROBI_IMAGE_MODELS) &&
+        mktRoute266.NAIROBI_IMAGE_MODELS.includes('gemini-nano-banana-3') &&
+        mktRoute266.NAIROBI_IMAGE_MODELS.includes('gemini-nano-banana-2.1') &&
+        mktRoute266.NAIROBI_IMAGE_MODELS.includes('gemini-3.1-flash-lite-image') &&
+        !mktRouteSrc266.includes('imagen-3.0-generate-002'),
+      'Nairobi Studio uses current Nano Banana / Gemini native generateContent image models (legacy Imagen removed)'
+    );
+
+    const refPrompt266 = mktRoute266.buildNairobiStudioPrompt({
+      brief: 'AC & Solar Preventive Maintenance',
+      copyData: mktRoute266.parseMarketingContent('AC & Solar Preventive Maintenance'),
+      aspect: 'square',
+      productImageCount: 3,
+      referenceUrl: 'https://example.com/style',
+      creativeDirection: 'bold gold accents using my real AC unit photos',
+    });
+    assert(
+      refPrompt266.includes('3 real uploaded product/site photo(s)') &&
+        refPrompt266.includes('bold gold accents using my real AC unit photos') &&
+        refPrompt266.includes('www.globalgate.sarl') &&
+        refPrompt266.includes('+243 827 722 222'),
+      'Nairobi Studio art-direction prompt enforces real uploaded photos, creative direction, and Brand Stamp safe zone'
+    );
+    assert(
+      compSrc266.includes('GlobalGateBrandStamp') &&
+        compSrc266.includes('www.globalgate.sarl') &&
+        compSrc266.includes('+243 827 722 222') &&
+        compSrc266.includes('Kolwezi, DRC') &&
+        compSrc266.includes('<Sequence') &&
+        compSrc266.includes('<Video') &&
+        mainJsSrc266.includes('videoClips') &&
+        mainJsSrc266.includes('brandLogo'),
+      'MarketingFlyerComposition & main.js lock GlobalGateBrandStamp (logo + Kolwezi DRC + phone + website) and wire 9:16 Video/Reel clips'
+    );
+    assert(
+      mktViewSrc266.includes('Reference Link URL') &&
+        mktViewSrc266.includes('Creative Direction') &&
+        mktViewSrc266.includes('Multi-Image & Video Uploader') &&
+        mktViewSrc266.includes('video/mp4,video/quicktime,video/webm'),
+      'MarketingViewAdmin.js exposes Multi-Image & Video Uploader, Reference Link URL, and Creative Direction inputs'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

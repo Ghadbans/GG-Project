@@ -8695,3 +8695,19 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
   - Reused existing `process.env.GEMINI_API_KEY` (no new paid services or hardcoded keys) to generate tailored per-platform captions for **Facebook Page (`GG SARL`)**, **Instagram (`@globalgate.sarl`)**, and **WhatsApp**, plus bespoke AI visual flyers via Gemini Native Image Generation (`gemini-2.5-flash-image-preview` / `gemini-2.0-flash-exp-image-generation`) -> Imagen 3 (`imagen-3.0-generate-002`) -> tailored offer-specific vector fallback (branded with Global Gate SARL, Kolwezi DRC, `+243 827 722 222`), bypassing the static `TURNKEY ENGINEERING & SUPPLY` 4-box fallback when AI mode is selected.
   - Preserved the two-stage **Preview -> CEO Approval -> Publish** gate strictly (`previewOnly` never dispatches externally).
 - **Regression Coverage:** Added `[Group 2dj: Rule 265]` in `scripts/regression-check.js`.
+
+---
+
+### Rule 266 — Reference-Driven Nairobi Studio Creative Engine, Multi-Asset & Video Reels, Nano Banana Models & Automatic Global Gate Brand Stamp (`v3.7.165`)
+- **Multi-Asset UI & Creative Inputs (`MarketingViewAdmin.js`):**
+  - Replaced single-image input with a **Multi-Image & Video Uploader** accepting up to 6 real product/site photos (`.png/.jpg/.webp`) and up to 4 short video clips (`.mp4/.mov/.webm`, automatically switching aspect to 9:16 Reel).
+  - Added **Reference Link URL** (paste any URL/post/landing page to extract layout, color palette, lighting & typography) and **Creative Direction** box.
+- **Style Extraction & Nano Banana / Gemini Native Image Generation (`server/routes/marketingRoutes.js`):**
+  - Added SSRF-safe `extractReferenceStyleFromUrl()` (blocking localhost/private/link-local/file URLs) that extracts HTML metadata, hex palette, and optional `og:image` style reference via `process.env.GEMINI_API_KEY`.
+  - Updated `NAIROBI_IMAGE_MODELS` to use current Nano Banana / Gemini native `:generateContent` models (`gemini-nano-banana-3`, `gemini-nano-banana-2.1`, `gemini-3.1-flash-lite-image`, `gemini-2.5-flash-image-preview`, `gemini-2.0-flash-exp-image-generation`), removing shut-down legacy Imagen models.
+  - Passes all uploaded real product/site photos as `inlineData` parts so Nairobi builds the design around the user's actual equipment/site photos.
+- **Automatic Global Gate Brand Stamp & 9:16 Video Reels (`MarketingFlyerComposition.js`, `main.js`):**
+  - Added deterministic `GlobalGateBrandStamp` compositing the official Global Gate SARL logo (`GG-2 copy.png`), `GLOBAL GATE SARL`, `Kolwezi, DRC`, `+243 827 722 222`, and `www.globalgate.sarl` onto every Nairobi Studio AI flyer (burned into published PNGs via `stillContainerRef`) and every Video/Reel end-card (zero AI text typos).
+  - Wired uploaded video clips through Remotion `<Sequence>` + `<Video>` + animated offer overlays + Brand Stamp end-card (9:16 1080×1920 Reel, zero `localhost:3000` URLs).
+  - Preserved the strict two-stage **Preview -> CEO Approval -> Publish** gate.
+- **Regression Coverage:** Added `[Group 2dk: Rule 266]` in `scripts/regression-check.js`.

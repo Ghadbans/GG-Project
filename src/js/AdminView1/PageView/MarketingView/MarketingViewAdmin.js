@@ -127,6 +127,10 @@ function MarketingViewAdmin() {
   const [whatsappNumber, setWhatsappNumber] = useState('');
   const [productImage, setProductImage] = useState(null);
   const [productImageName, setProductImageName] = useState('');
+  const [uploadedImages, setUploadedImages] = useState([]); // Multi-photo references for Nairobi Studio
+  const [uploadedVideos, setUploadedVideos] = useState([]); // Short video clips (.mp4/.mov/.webm) for 9:16 Reel pipeline
+  const [referenceUrl, setReferenceUrl] = useState('');
+  const [creativeDirection, setCreativeDirection] = useState('');
   const [theme, setTheme] = useState('universal'); // 'universal' | 'villa' | 'corporate' | 'industrial' | 'solar'
   const [designMode, setDesignMode] = useState('nairobi_ai'); // 'nairobi_ai' | 'studio'
   const [flyerAspect, setFlyerAspect] = useState('square'); // 'square' | 'reel'
@@ -653,10 +657,14 @@ function MarketingViewAdmin() {
     const payload = {
       brief: brief.trim(),
       whatsappNumber: buildWhatsappNumbers(),
-      productImage: productImage || null,
+      productImage: productImage || uploadedImages[0]?.dataUrl || null,
+      productImages: uploadedImages.map((img) => img.dataUrl),
+      hasVideoClips: uploadedVideos.length > 0,
+      referenceUrl: referenceUrl.trim(),
+      creativeDirection: creativeDirection.trim(),
       theme,
       designMode: isFullFlyer ? 'studio' : designMode,
-      aspect: flyerAspect,
+      aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect,
       isFullFlyer,
       previewOnly: true,
       customSlogan: customSlogan.trim(),
@@ -744,13 +752,10 @@ function MarketingViewAdmin() {
     setLoadingPublish(true);
     setErrorMessage('');
 
-    let exportFlyerImage = result?.flyerBase64 || productImage || null;
-    const hasRasterAiFlyer =
-      result?.designMode === 'nairobi_ai' &&
-      typeof result?.flyerBase64 === 'string' &&
-      /^data:image\/(png|jpe?g|webp);base64,/i.test(result.flyerBase64);
-
-    if (!isFullFlyer && !hasRasterAiFlyer && stillContainerRef.current) {
+    let exportFlyerImage = result?.flyerBase64 || productImage || uploadedImages[0]?.dataUrl || null;
+    // Rule 266: Capture stillContainerRef (which includes the locked Global Gate Brand Stamp overlay)
+    // for both Nairobi Studio AI flyers and Classic Studio flyers so branding is always razor-sharp and typo-free.
+    if (!isFullFlyer && stillContainerRef.current) {
       try {
         exportFlyerImage = await toPng(stillContainerRef.current, {
           width: 1080,
@@ -772,8 +777,11 @@ function MarketingViewAdmin() {
     const payload = {
       brief: brief.trim(),
       whatsappNumber: buildWhatsappNumbers(),
-      productImage: productImage || null,
+      productImage: productImage || uploadedImages[0]?.dataUrl || null,
+      productImages: uploadedImages.map((img) => img.dataUrl),
       flyerImage: exportFlyerImage,
+      referenceUrl: referenceUrl.trim(),
+      creativeDirection: creativeDirection.trim(),
       theme,
       designMode: isFullFlyer ? 'studio' : (result?.designMode || designMode),
       aspect: flyerAspect,
@@ -1067,99 +1075,217 @@ function MarketingViewAdmin() {
                               setResult(null);
                             }}
                             helperText="Overrides the default banner text. If left blank, the AI will generate a tailored commercial slogan."
-                            sx={{ mb: 1 }}
+                            sx={{ mb: 1.5 }}
                           />
+
+                          {designMode === 'nairobi_ai' && (
+                            <Box sx={{ display: 'flex', flexDirection: 'column', gap: 1.5 }}>
+                              <TextField
+                                fullWidth
+                                size="small"
+                                label="Reference Link URL (Optional — Match Layout, Palette & Mood)"
+                                placeholder="https://... (paste any post, ad, or landing page URL for Nairobi Studio to match)"
+                                value={referenceUrl}
+                                onChange={(e) => {
+                                  setReferenceUrl(e.target.value);
+                                  setPreviewGenerated(false);
+                                  setResult(null);
+                                }}
+                                disabled={loadingPreview || loadingPublish}
+                                InputProps={{ startAdornment: <LinkIcon sx={{ color: '#64748b', mr: 1, fontSize: 18 }} /> }}
+                              />
+                              <TextField
+                                fullWidth
+                                size="small"
+                                multiline
+                                rows={2}
+                                label="Creative Direction (Optional — Style Instructions for Nairobi Studio)"
+                                placeholder='e.g. "Make it look like this link using my AC unit photos, bold gold accents, and promo badge"'
+                                value={creativeDirection}
+                                onChange={(e) => {
+                                  setCreativeDirection(e.target.value);
+                                  setPreviewGenerated(false);
+                                  setResult(null);
+                                }}
+                                disabled={loadingPreview || loadingPublish}
+                              />
+                            </Box>
+                          )}
                         </Box>
                       )}
                     </Box>
 
-                    {/* Product Photo Uploader (Optional) */}
+                    {/* Multi-Asset Photo & Video Uploader (Optional) */}
                     <Box sx={{ mb: 2.5 }}>
                       <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 1 }}>
                         <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569' }}>
-                          {isFullFlyer ? 'Ready-Made Flyer Graphic *' : 'Product / Equipment / Service Photo (Embedded on Studio Showcase Pedestal)'}
+                          {isFullFlyer
+                            ? 'Ready-Made Flyer Graphic *'
+                            : 'Multi-Image & Video Uploader (Product/Site Photos & Short Reel Clips)'}
                         </Typography>
-                        {productImage && (
+                        {(productImage || uploadedImages.length > 0 || uploadedVideos.length > 0) && (
                           <Button
                             size="small"
                             color="error"
                             startIcon={<DeleteOutlineIcon />}
-                            onClick={handleRemoveImage}
+                            onClick={() => {
+                              handleRemoveImage();
+                              setUploadedImages([]);
+                              setUploadedVideos([]);
+                            }}
                             disabled={loadingPreview || loadingPublish}
                             sx={{ textTransform: 'none', py: 0 }}
                           >
-                            Remove Photo
+                            Clear Media
                           </Button>
                         )}
                       </Box>
-                      {!productImage ? (
-                        <Box
-                          component="label"
-                          sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            border: '2px dashed #cbd5e1',
-                            borderRadius: 2,
-                            p: 2.5,
-                            cursor: 'pointer',
-                            backgroundColor: '#f8fafc',
-                            transition: 'all 0.2s ease',
-                            '&:hover': {
-                              borderColor: '#30368a',
-                              backgroundColor: '#f1f5f9'
+                      <Box
+                        component="label"
+                        sx={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          border: '2px dashed #cbd5e1',
+                          borderRadius: 2,
+                          p: 2,
+                          cursor: 'pointer',
+                          backgroundColor: '#f8fafc',
+                          transition: 'all 0.2s ease',
+                          '&:hover': {
+                            borderColor: '#4f46e5',
+                            backgroundColor: '#f1f5f9'
+                          }
+                        }}
+                      >
+                        <input
+                          type="file"
+                          multiple={!isFullFlyer}
+                          accept={isFullFlyer ? 'image/*' : 'image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm'}
+                          style={{ display: 'none' }}
+                          onChange={(e) => {
+                            const files = Array.from(e.target.files || []);
+                            if (files.length === 0) return;
+                            if (isFullFlyer) {
+                              handleImageUpload(e);
+                              return;
                             }
+                            files.forEach((file) => {
+                              const isVid = /^video\//i.test(file.type) || /\.(mp4|mov|webm)$/i.test(file.name);
+                              const maxBytes = isVid ? 25 * 1024 * 1024 : 15 * 1024 * 1024;
+                              if (file.size > maxBytes) {
+                                toast.warning(`${file.name} exceeds ${isVid ? '25MB' : '15MB'} limit.`);
+                                return;
+                              }
+                              const reader = new FileReader();
+                              reader.onload = () => {
+                                const dataUrl = reader.result;
+                                if (isVid) {
+                                  setUploadedVideos((prev) => {
+                                    const next = [...prev, { id: `${Date.now()}-${Math.random()}`, name: file.name, dataUrl, mimeType: file.type }].slice(0, 4);
+                                    return next;
+                                  });
+                                  setFlyerAspect('reel');
+                                } else {
+                                  setUploadedImages((prev) => {
+                                    const next = [...prev, { id: `${Date.now()}-${Math.random()}`, name: file.name, dataUrl }].slice(0, 6);
+                                    if (!productImage) {
+                                      setProductImage(dataUrl);
+                                      setProductImageName(file.name);
+                                    }
+                                    return next;
+                                  });
+                                }
+                                setPreviewGenerated(false);
+                                setResult(null);
+                              };
+                              reader.readAsDataURL(file);
+                            });
+                            e.target.value = '';
                           }}
-                        >
-                          <input
-                            type="file"
-                            accept="image/*"
-                            style={{ display: 'none' }}
-                            onChange={handleImageUpload}
-                            disabled={loadingPreview || loadingPublish}
-                          />
-                          <CloudUploadIcon sx={{ fontSize: 36, color: '#64748b', mb: 0.5 }} />
-                          <Typography variant="body2" sx={{ fontWeight: 600, color: '#334155' }}>
-                            {isFullFlyer ? 'Click or Drag to Upload Finished Flyer' : 'Click or Drag to Upload Product Photo'}
-                          </Typography>
-                          <Typography variant="caption" sx={{ color: '#94a3b8' }}>
-                            {isFullFlyer ? 'Full-size 1080x1080 flyer image (PNG, JPG, WEBP)' : 'PNG, JPG, WEBP up to 15MB (Rendered with 3D pedestal & drop shadow)'}
-                          </Typography>
+                          disabled={loadingPreview || loadingPublish}
+                        />
+                        <CloudUploadIcon sx={{ fontSize: 32, color: '#64748b', mb: 0.5 }} />
+                        <Typography variant="body2" sx={{ fontWeight: 600, color: '#334155' }}>
+                          {isFullFlyer
+                            ? 'Click or Drag to Upload Finished Flyer'
+                            : 'Click to Upload Multiple Photos (.png/.jpg/.webp) or Video Clips (.mp4/.mov/.webm)'}
+                        </Typography>
+                        <Typography variant="caption" sx={{ color: '#94a3b8' }}>
+                          {isFullFlyer
+                            ? 'Full-size 1080x1080 flyer image (PNG, JPG, WEBP)'
+                            : 'Up to 6 real product/site photos (Nairobi builds around your real photos) or up to 4 short clips for 9:16 Reels'}
+                        </Typography>
+                      </Box>
+
+                      {(uploadedImages.length > 0 || (isFullFlyer && productImage)) && (
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.25 }}>
+                          {(isFullFlyer && productImage
+                            ? [{ id: 'full', name: productImageName || 'Flyer', dataUrl: productImage }]
+                            : uploadedImages
+                          ).map((img) => (
+                            <Box
+                              key={img.id}
+                              sx={{
+                                position: 'relative',
+                                width: 68,
+                                height: 68,
+                                borderRadius: 1.5,
+                                border: '1px solid #cbd5e1',
+                                overflow: 'hidden',
+                                bgcolor: '#ffffff',
+                              }}
+                            >
+                              <img
+                                src={normalizeImageSrc(img.dataUrl)}
+                                alt={img.name}
+                                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                              />
+                              {!isFullFlyer && (
+                                <IconButton
+                                  size="small"
+                                  onClick={() => {
+                                    setUploadedImages((prev) => {
+                                      const next = prev.filter((x) => x.id !== img.id);
+                                      setProductImage(next[0]?.dataUrl || null);
+                                      setProductImageName(next[0]?.name || '');
+                                      return next;
+                                    });
+                                    setPreviewGenerated(false);
+                                  }}
+                                  sx={{
+                                    position: 'absolute',
+                                    top: 2,
+                                    right: 2,
+                                    p: 0.25,
+                                    bgcolor: 'rgba(15,23,42,0.75)',
+                                    color: '#ffffff',
+                                    '&:hover': { bgcolor: '#dc2626' },
+                                  }}
+                                >
+                                  <CloseIcon sx={{ fontSize: 12 }} />
+                                </IconButton>
+                              )}
+                            </Box>
+                          ))}
                         </Box>
-                      ) : (
-                        <Box
-                          sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: 2,
-                            p: 1.5,
-                            border: '1px solid #e2e8f0',
-                            borderRadius: 2,
-                            backgroundColor: '#f8fafc'
-                          }}
-                        >
-                          <Box
-                            component="img"
-                            src={normalizeImageSrc(productImage)}
-                            alt="Product Thumbnail"
-                            sx={{
-                              width: 60,
-                              height: 60,
-                              objectFit: 'contain',
-                              borderRadius: 1.5,
-                              border: '1px solid #cbd5e1',
-                              backgroundColor: '#ffffff'
-                            }}
-                          />
-                          <Box sx={{ flexGrow: 1, overflow: 'hidden' }}>
-                            <Typography variant="body2" sx={{ fontWeight: 600, color: '#1e293b' }} noWrap>
-                              {productImageName || 'Selected Image'}
-                            </Typography>
-                            <Typography variant="caption" sx={{ color: '#10b981', fontWeight: 600, display: 'flex', alignItems: 'center', gap: 0.5 }}>
-                              <CheckCircleIcon sx={{ fontSize: 14 }} /> {isFullFlyer ? 'Ready for direct full-bleed broadcast' : 'Ready for studio showcase composition'}
-                            </Typography>
-                          </Box>
+                      )}
+
+                      {uploadedVideos.length > 0 && (
+                        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mt: 1.25 }}>
+                          {uploadedVideos.map((vid) => (
+                            <Chip
+                              key={vid.id}
+                              size="small"
+                              label={`🎬 ${vid.name}`}
+                              onDelete={() => {
+                                setUploadedVideos((prev) => prev.filter((x) => x.id !== vid.id));
+                                setPreviewGenerated(false);
+                              }}
+                              sx={{ bgcolor: '#ede9fe', color: '#5b21b6', fontWeight: 700 }}
+                            />
+                          ))}
                         </Box>
                       )}
                     </Box>
@@ -2059,15 +2185,16 @@ function MarketingViewAdmin() {
                                     subtitle: result.copy?.details || '',
                                     slogan: result.copy?.slogan || customSlogan || '',
                                     badges: result.copy?.badges || [],
-                                    productImage: productImage || null,
+                                    productImage: productImage || uploadedImages[0]?.dataUrl || null,
                                     aiFlyerImage: result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null,
+                                    videoClips: uploadedVideos,
                                     designMode: result.designMode || 'studio',
                                     theme,
-                                    aspect: flyerAspect,
+                                    aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect,
                                   }}
-                                  durationInFrames={150}
+                                  durationInFrames={uploadedVideos.length > 0 ? Math.min(450, uploadedVideos.length * 90 + 60) : 150}
                                   compositionWidth={1080}
-                                  compositionHeight={flyerAspect === 'reel' ? 1920 : 1080}
+                                  compositionHeight={(flyerAspect === 'reel' || uploadedVideos.length > 0) ? 1920 : 1080}
                                   fps={30}
                                   controls
                                   loop
@@ -2123,11 +2250,12 @@ function MarketingViewAdmin() {
                                         subtitle: result.copy?.details || '',
                                         slogan: result.copy?.slogan || customSlogan || '',
                                         badges: result.copy?.badges || [],
-                                        productImage: productImage || null,
+                                        productImage: productImage || uploadedImages[0]?.dataUrl || null,
                                         aiFlyerImage: result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null,
+                                        videoClips: uploadedVideos,
                                         designMode: result.designMode || 'studio',
                                         theme,
-                                        aspect: flyerAspect,
+                                        aspect: uploadedVideos.length > 0 ? 'reel' : flyerAspect,
                                       });
                                       if (res?.success) {
                                         toast.success(`🎬 MP4 saved to ${res.filePath}`);

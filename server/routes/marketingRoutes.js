@@ -217,32 +217,230 @@ function parseMarketingContent(rawBrief, customSlogan = '') {
   };
 }
 
-function buildNairobiStudioPrompt({ brief, copyData, aspect = 'square', hasProductImage = false }) {
+const NAIROBI_IMAGE_MODELS = [
+  'gemini-nano-banana-3',
+  'gemini-nano-banana-2.1',
+  'gemini-3.1-flash-lite-image',
+  'gemini-2.5-flash-image-preview',
+  'gemini-2.0-flash-exp-image-generation',
+];
+
+function isSafeExternalReferenceUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (!['https:', 'http:'].includes(parsed.protocol)) return false;
+    const host = String(parsed.hostname || '').toLowerCase();
+    if (!host || host === 'localhost' || host === '::1' || host === '0.0.0.0') return false;
+    if (/^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[0-1])\.)/.test(host)) return false;
+    if (host.endsWith('.local') || host.endsWith('.internal')) return false;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/**
+ * SSRF-safe Reference Link style extractor: fetches page metadata, hex color tokens & og:image,
+ * then asks Gemini (using existing GEMINI_API_KEY) to summarize layout, palette, lighting & hierarchy.
+ */
+async function extractReferenceStyleFromUrl(referenceUrl, creativeDirection = '') {
+  if (!isSafeExternalReferenceUrl(referenceUrl)) {
+    return null;
+  }
+  const cleanUrl = referenceUrl.trim();
+  let pageTitle = '';
+  let pageDescription = '';
+  let ogImageUrl = '';
+  let paletteHexes = [];
+  let styleImageInlineData = null;
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    const resp = await fetch(cleanUrl, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; GlobalGateNairobiStudio/1.0)',
+        Accept: 'text/html,application/xhtml+xml,image/*',
+      },
+    });
+    clearTimeout(timer);
+    if (resp.ok) {
+      const contentType = String(resp.headers.get('content-type') || '').toLowerCase();
+      if (contentType.startsWith('image/')) {
+        const arrBuf = await resp.arrayBuffer();
+        if (arrBuf.byteLength > 0 && arrBuf.byteLength <= 3 * 1024 * 1024) {
+          const mime = contentType.split(';')[0].trim();
+          styleImageInlineData = { mimeType: mime, data: Buffer.from(arrBuf).toString('base64') };
+        }
+        pageTitle = cleanUrl.split('/').pop() || 'Reference Image';
+      } else {
+        const html = (await resp.text()).slice(0, 120000);
+        const titleM = html.match(/<title[^>]*>([^<]{1,180})<\/title>/i);
+        const ogTitleM = html.match(/<meta[^>]+property=["']og:title["'][^>]+content=["']([^"']{1,200})["']/i);
+        const ogDescM = html.match(/<meta[^>]+(?:property=["']og:description["']|name=["']description["'])[^>]+content=["']([^"']{1,300})["']/i);
+        const ogImgM = html.match(/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']{1,500})["']/i);
+        const themeColorM = html.match(/<meta[^>]+name=["']theme-color["'][^>]+content=["']([^"']{1,40})["']/i);
+
+        pageTitle = String(ogTitleM?.[1] || titleM?.[1] || '').trim();
+        pageDescription = String(ogDescM?.[1] || '').trim();
+        ogImageUrl = String(ogImgM?.[1] || '').trim();
+
+        const hexMatches = html.match(/#[0-9a-fA-F]{6}\b/g) || [];
+        const freq = new Map();
+        for (const hx of hexMatches) {
+          const k = hx.toLowerCase();
+          if (k === '#ffffff' || k === '#000000') continue;
+          freq.set(k, (freq.get(k) || 0) + 1);
+        }
+        paletteHexes = [...freq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([k]) => k);
+        if (themeColorM?.[1] && /^#[0-9a-fA-F]{3,6}$/.test(themeColorM[1].trim())) {
+          paletteHexes.unshift(themeColorM[1].trim().toLowerCase());
+        }
+        paletteHexes = [...new Set(paletteHexes)].slice(0, 6);
+
+        if (ogImageUrl && isSafeExternalReferenceUrl(ogImageUrl)) {
+          try {
+            const imgCtrl = new AbortController();
+            const imgTimer = setTimeout(() => imgCtrl.abort(), 5000);
+            const imgResp = await fetch(ogImageUrl, { signal: imgCtrl.signal });
+            clearTimeout(imgTimer);
+            if (imgResp.ok) {
+              const imgCt = String(imgResp.headers.get('content-type') || '').toLowerCase();
+              if (imgCt.startsWith('image/')) {
+                const buf = await imgResp.arrayBuffer();
+                if (buf.byteLength > 0 && buf.byteLength <= 2.5 * 1024 * 1024) {
+                  styleImageInlineData = { mimeType: imgCt.split(';')[0].trim(), data: Buffer.from(buf).toString('base64') };
+                }
+              }
+            }
+          } catch (_) {}
+        }
+      }
+    }
+  } catch (_) {}
+
+  const fallbackGuide = {
+    referenceUrl: cleanUrl,
+    referenceTitle: pageTitle || cleanUrl,
+    colorPalette: paletteHexes.length > 0 ? paletteHexes : ['#0f172a', '#f59e0b', '#ffffff'],
+    layout: 'Bold editorial hero focal point with clean high-contrast typography and generous breathing room',
+    lighting: 'Crisp studio editorial lighting with subtle ambient highlights',
+    typography: 'Bold geometric sans-serif headline paired with clean uppercase micro-labels',
+    mood: creativeDirection ? `Matched to reference & direction: ${creativeDirection.slice(0, 140)}` : 'Modern executive commercial aesthetic',
+    hasReferenceVisual: Boolean(styleImageInlineData),
+    styleImageInlineData,
+  };
+
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey || typeof fetch !== 'function') {
+    return fallbackGuide;
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    const parts = [
+      {
+        text: [
+          'Analyze this marketing reference URL/visual and extract its design language (NEVER copy brand names or watermarks from the reference).',
+          `Reference URL: ${cleanUrl}`,
+          pageTitle ? `Page Title: ${pageTitle}` : '',
+          pageDescription ? `Page Description: ${pageDescription}` : '',
+          paletteHexes.length > 0 ? `Detected Hex Palette: ${paletteHexes.join(', ')}` : '',
+          creativeDirection ? `User Creative Direction: ${creativeDirection}` : '',
+          'Return ONLY valid JSON with keys: layout, colorPalette (array of 3-5 hex strings), lighting, typography, mood, visualHierarchy.',
+        ].filter(Boolean).join('\n'),
+      },
+    ];
+    if (styleImageInlineData) {
+      parts.push({ inlineData: styleImageInlineData });
+    }
+    const resp = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          contents: [{ parts }],
+          generationConfig: { temperature: 0.4, responseMimeType: 'application/json' },
+        }),
+      }
+    );
+    clearTimeout(timer);
+    if (resp.ok) {
+      const json = await resp.json();
+      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) {
+        const parsed = JSON.parse(text);
+        return {
+          ...fallbackGuide,
+          layout: String(parsed.layout || fallbackGuide.layout),
+          colorPalette: Array.isArray(parsed.colorPalette) && parsed.colorPalette.length > 0 ? parsed.colorPalette.slice(0, 6) : fallbackGuide.colorPalette,
+          lighting: String(parsed.lighting || fallbackGuide.lighting),
+          typography: String(parsed.typography || fallbackGuide.typography),
+          mood: String(parsed.mood || fallbackGuide.mood),
+          visualHierarchy: String(parsed.visualHierarchy || ''),
+        };
+      }
+    }
+  } catch (_) {}
+
+  return fallbackGuide;
+}
+
+function buildNairobiStudioPrompt({
+  brief,
+  copyData,
+  aspect = 'square',
+  hasProductImage = false,
+  productImageCount = 0,
+  referenceUrl = '',
+  styleGuide = null,
+  creativeDirection = '',
+}) {
   const layoutLabel = aspect === 'reel' ? 'vertical 9:16 social media reel poster' : 'square 1:1 commercial social media flyer poster';
   const highlights = (Array.isArray(copyData?.badges) ? copyData.badges : [])
     .slice(0, 4)
     .map((b) => `${b.title} (${b.sub})`)
     .join(', ');
+  const realPhotoCount = productImageCount || (hasProductImage ? 1 : 0);
+  const styleBlock = styleGuide
+    ? [
+        `REFERENCE STYLE EXTRACTED FROM ${styleGuide.referenceUrl || referenceUrl}:`,
+        `- Layout: ${styleGuide.layout}`,
+        `- Color Harmony: ${(styleGuide.colorPalette || []).join(', ')}`,
+        `- Lighting: ${styleGuide.lighting}`,
+        `- Typography & Mood: ${styleGuide.typography} | ${styleGuide.mood}`,
+      ].join('\n')
+    : (referenceUrl ? `MATCH REFERENCE LINK AESTHETIC & LAYOUT MOOD: ${referenceUrl}` : '');
+
   return [
     `Create a high-end, bespoke agency-grade ${layoutLabel} designed by Nairobi Studio for GLOBAL GATE SARL (Kolwezi, Lualaba, DR Congo).`,
     `EXACT CAMPAIGN BRIEF: "${String(brief || copyData?.headline || '').trim()}"`,
+    creativeDirection ? `USER CREATIVE DIRECTION (FOLLOW STRICTLY): "${String(creativeDirection).trim()}"` : '',
+    styleBlock,
     `HEADLINE TEXT TO FEATURE PROMINENTLY: "${copyData?.headline || ''}"`,
     `OFFER BADGE: "${copyData?.badge || 'SPECIAL OFFER'}"`,
     `SUBTITLE / OFFER DETAILS: "${copyData?.subtitle || ''}"`,
     highlights ? `KEY OFFER HIGHLIGHTS: ${highlights}` : '',
-    `BRANDING & CONTACT FOOTER (MUST BE CLEANLY INTEGRATED): "GLOBAL GATE SARL" | "Kolwezi, DRC" | "+243 827 722 222"`,
-    hasProductImage
-      ? 'Incorporate the provided product/service photo naturally as the hero visual centerpiece with realistic studio lighting.'
+    realPhotoCount > 0
+      ? `CRITICAL REAL-ASSET RULE: ${realPhotoCount} real uploaded product/site photo(s) are attached. Build the composition directly around those exact real photos with realistic studio lighting, depth, and shadows — NEVER invent fake random stock scenes or replace the real equipment.`
       : 'Illustrate realistic, crisp commercial photography / 3D editorial artwork matching the EXACT brief subject (do NOT use generic unrelated icons or a 4-box corporate grid).',
-    'Visual direction: Executive modern industrial-commercial aesthetic using deep navy (#0f172a), crisp white typography, and warm amber-gold (#f59e0b) accents. Ultra-sharp layout, generous breathing room, zero garbled text, zero watermarks.',
+    'BRAND STAMP SAFE ZONE: Keep the bottom 12% of the canvas clean and dark/high-contrast so the official Global Gate SARL logo, Kolwezi, DRC, +243 827 722 222, and www.globalgate.sarl brand stamp composites crisply without overlap.',
+    'Visual direction: Executive modern industrial-commercial aesthetic, ultra-sharp layout, generous breathing room, zero garbled text, zero watermarks.',
   ].filter(Boolean).join('\n');
 }
 
 /**
  * Optional Gemini AI Creative Copywriter — Nairobi Studio (nairobi-marketing)
- * Reuses process.env.GEMINI_API_KEY cleanly; generates tailored per-platform captions for Facebook (GG SARL), Instagram (@globalgate.sarl), and WhatsApp.
+ * Reuses process.env.GEMINI_API_KEY cleanly; generates tailored per-platform captions for Facebook, Instagram, and WhatsApp.
  */
-async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'universal') {
+async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'universal', { creativeDirection = '', styleGuide = null } = {}) {
   const fallback = parseMarketingContent(rawBrief, customSlogan);
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey || typeof fetch !== 'function') {
@@ -253,6 +451,8 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
     'You are Nairobi Studio (nairobi-marketing), Creative & Social Marketing Director for GLOBAL GATE SARL in Kolwezi, Lualaba, DR Congo.',
     `Brief: "${rawBrief}"`,
     `Visual Theme: "${theme}"`,
+    creativeDirection ? `Creative Direction: "${creativeDirection}"` : '',
+    styleGuide?.mood ? `Reference Mood: "${styleGuide.mood}"` : '',
     customSlogan ? `Required Slogan: "${customSlogan}"` : '',
     'Match the EXACT offer in the brief (never substitute generic company divisions unless the brief explicitly asks for a company overview).',
     'Return ONLY valid JSON with keys:',
@@ -263,7 +463,7 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
     '- badges: array of exactly 4 objects { "icon": "<single emoji>", "title": "<2-3 words>", "sub": "<2-4 words>" } strictly tailored to the brief',
     '- caption: main promotional caption',
     '- captions: object with 3 tailored platform captions:',
-    '   - facebook: engaging post for Facebook Page "GG SARL" with offer highlights, Kolwezi DRC, +243 827 722 222, CTA, and hashtags',
+    '   - facebook: engaging post for Facebook Page "GG SARL" with offer highlights, Kolwezi DRC, +243 827 722 222, www.globalgate.sarl, CTA, and hashtags',
     '   - instagram: crisp visual post for Instagram "@globalgate.sarl" with clean spacing, CTA, and focused hashtags',
     '   - whatsapp: concise direct broadcast for WhatsApp with *bold* formatting, bullet highlights, and +243 827 722 222 CTA'
   ].filter(Boolean).join('\n');
@@ -314,33 +514,60 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
 }
 
 /**
- * Nairobi Studio AI Image Generator (reuses existing process.env.GEMINI_API_KEY via Gemini Native Image / Imagen 3)
- * Falls back cleanly to a tailored offer-specific SVG poster (never the static 4-box template).
+ * Nairobi Studio AI Image Generator (reuses existing process.env.GEMINI_API_KEY via native generateContent
+ * with current Nano Banana / Gemini image models — legacy Imagen models removed).
+ * Passes up to 6 real uploaded product/site photos + optional reference style image.
  */
-async function generateNairobiStudioImage({ brief, copyData, aspect = 'square', productImage = null }) {
+async function generateNairobiStudioImage({
+  brief,
+  copyData,
+  aspect = 'square',
+  productImage = null,
+  productImages = [],
+  referenceUrl = '',
+  styleGuide = null,
+  creativeDirection = '',
+}) {
   const apiKey = process.env.GEMINI_API_KEY;
+  const rawImages = [];
+  if (Array.isArray(productImages) && productImages.length > 0) {
+    for (const img of productImages.slice(0, 6)) {
+      if (typeof img === 'string' && /^data:image\/(png|jpe?g|webp);base64,/i.test(img.trim())) {
+        rawImages.push(img.trim());
+      }
+    }
+  } else if (typeof productImage === 'string' && /^data:image\/(png|jpe?g|webp);base64,/i.test(productImage.trim())) {
+    rawImages.push(productImage.trim());
+  }
+
   const visualPrompt = buildNairobiStudioPrompt({
     brief,
     copyData,
     aspect,
-    hasProductImage: Boolean(productImage && /^data:image\/(png|jpe?g|webp);base64,/i.test(productImage)),
+    hasProductImage: rawImages.length > 0,
+    productImageCount: rawImages.length,
+    referenceUrl,
+    styleGuide,
+    creativeDirection,
   });
 
   if (apiKey && typeof fetch === 'function') {
-    // Tier 1: Gemini Native Image Generation (supports optional productImage reference)
-    const imageModels = ['gemini-2.5-flash-image-preview', 'gemini-2.0-flash-exp-image-generation'];
     const baseParts = [{ text: visualPrompt }];
-    if (productImage && typeof productImage === 'string') {
-      const m = productImage.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=]+)$/i);
+    for (const dataUrl of rawImages) {
+      const m = dataUrl.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=]+)$/i);
       if (m) {
         baseParts.push({ inlineData: { mimeType: m[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : m[1].toLowerCase(), data: m[2] } });
       }
     }
+    if (styleGuide?.styleImageInlineData?.data) {
+      baseParts.push({ text: 'STYLE REFERENCE IMAGE (match its visual layout, lighting, and color harmony ONLY — do not copy its brand or text):' });
+      baseParts.push({ inlineData: styleGuide.styleImageInlineData });
+    }
 
-    for (const model of imageModels) {
+    for (const model of NAIROBI_IMAGE_MODELS) {
       try {
         const controller = new AbortController();
-        const timer = setTimeout(() => controller.abort(), 35000);
+        const timer = setTimeout(() => controller.abort(), 40000);
         const resp = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
           {
@@ -364,62 +591,24 @@ async function generateNairobiStudioImage({ brief, copyData, aspect = 'square', 
             flyerBase64: `data:${mime};base64,${imgPart.inlineData.data}`,
             aiImageSource: 'gemini_image',
             aiImageModel: model,
-            aiImageNote: `Custom AI flyer generated by Nairobi Studio (${model}).`,
+            aiImageNote: `Custom AI flyer generated by Nairobi Studio (${model})${rawImages.length > 0 ? ` using ${rawImages.length} real photo(s)` : ''}${referenceUrl ? ' + reference link style' : ''}.`,
             visualPrompt,
           };
         }
       } catch (_err) {
-        // Continue to next image model
+        // Continue to next Nano Banana / Gemini image model
       }
-    }
-
-    // Tier 2: Google Imagen 3 via same GEMINI_API_KEY
-    try {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 30000);
-      const resp = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            instances: [{ prompt: visualPrompt }],
-            parameters: {
-              sampleCount: 1,
-              aspectRatio: aspect === 'reel' ? '9:16' : '1:1',
-            },
-          }),
-        }
-      );
-      clearTimeout(timer);
-      if (resp.ok) {
-        const json = await resp.json();
-        const b64 = json?.predictions?.[0]?.bytesBase64Encoded;
-        const mime = json?.predictions?.[0]?.mimeType || 'image/png';
-        if (b64) {
-          return {
-            flyerBase64: `data:${mime};base64,${b64}`,
-            aiImageSource: 'imagen_3',
-            aiImageModel: 'imagen-3.0-generate-002',
-            aiImageNote: 'Custom AI flyer generated by Nairobi Studio (Imagen 3).',
-            visualPrompt,
-          };
-        }
-      }
-    } catch (_err) {
-      // Fall through to tailored vector fallback
     }
   }
 
-  // Tier 3: Tailored offer-specific SVG poster (uses actual brief copy/highlights — never the static 4-division template)
-  const fallbackSvg = generateSvgFlyerBase64(copyData, '', copyData?.badge || 'SPECIAL OFFER', productImage, 'universal', false, copyData?.slogan || '');
+  // Tailored offer-specific SVG poster fallback (incorporates real uploaded photo if provided; never the static 4-division template)
+  const fallbackSvg = generateSvgFlyerBase64(copyData, '', copyData?.badge || 'SPECIAL OFFER', rawImages[0] || productImage, 'universal', false, copyData?.slogan || '');
   return {
     flyerBase64: fallbackSvg,
     aiImageSource: 'tailored_vector_fallback',
     aiImageModel: 'nairobi-vector-fallback',
     aiImageNote: apiKey
-      ? 'Gemini image model was temporarily unavailable; rendered tailored offer poster with Nairobi Studio copy.'
+      ? 'Gemini / Nano Banana image model was temporarily unavailable; rendered tailored offer poster with Nairobi Studio copy.'
       : 'GEMINI_API_KEY not configured on server; rendered tailored offer poster with Nairobi Studio copy.',
     visualPrompt,
   };
@@ -972,6 +1161,7 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
     whatsappNumber,
     platforms = {},
     productImage = null,
+    productImages = [],
     flyerImage = null,
     previewOnly = false,
     theme = 'universal',
@@ -979,6 +1169,9 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
     customSlogan = '',
     designMode = 'studio',
     aspect = 'square',
+    referenceUrl = '',
+    creativeDirection = '',
+    hasVideoClips = false,
     captions: clientCaptions = null,
   } = req.body;
 
@@ -1162,19 +1355,31 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 }
 
   // Strategy 3: Cloud / Remote environment (24/7 Cloud WhatsApp Master on Railway + Nairobi Studio AI Design)
-  console.log(`[Marketing] Running via Cloud Platform engine (designMode=${isNairobiAiMode ? 'nairobi_ai' : 'studio'})...`);
+  console.log(`[Marketing] Running via Cloud Platform engine (designMode=${isNairobiAiMode ? 'nairobi_ai' : 'studio'}, hasVideo=${Boolean(hasVideoClips)})...`);
   try {
-    const copyData = await generateAICopywriting(brief, customSlogan, theme);
+    const styleGuide = isNairobiAiMode && previewOnly && referenceUrl
+      ? await extractReferenceStyleFromUrl(referenceUrl, creativeDirection)
+      : null;
+    const copyData = await generateAICopywriting(brief, customSlogan, theme, { creativeDirection, styleGuide });
     let flyerBase64 = null;
     let aiImageMeta = null;
 
     if (isNairobiAiMode && previewOnly) {
-      aiImageMeta = await generateNairobiStudioImage({ brief, copyData, aspect, productImage });
+      aiImageMeta = await generateNairobiStudioImage({
+        brief,
+        copyData,
+        aspect: hasVideoClips ? 'reel' : aspect,
+        productImage,
+        productImages,
+        referenceUrl,
+        styleGuide,
+        creativeDirection,
+      });
       flyerBase64 = aiImageMeta.flyerBase64;
     } else if (isNairobiAiMode && flyerImage && typeof flyerImage === 'string' && /^data:image\//i.test(flyerImage)) {
       flyerBase64 = flyerImage;
     } else {
-      flyerBase64 = generateSvgFlyerBase64(copyData, '', copyData.badge, productImage, theme, isFullFlyer, customSlogan);
+      flyerBase64 = generateSvgFlyerBase64(copyData, '', copyData.badge, (Array.isArray(productImages) && productImages[0]) || productImage, theme, isFullFlyer, customSlogan);
     }
 
     const caption = copyData.caption;
@@ -1197,11 +1402,25 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 
     // IF PREVIEW ONLY: DO NOT DISPATCH TO SOCIAL MEDIA PLATFORMS (Strict Two-Stage CEO Approval Gate)
     if (previewOnly) {
+      const publicStyleGuide = styleGuide
+        ? {
+            referenceUrl: styleGuide.referenceUrl,
+            referenceTitle: styleGuide.referenceTitle,
+            colorPalette: styleGuide.colorPalette,
+            layout: styleGuide.layout,
+            lighting: styleGuide.lighting,
+            typography: styleGuide.typography,
+            mood: styleGuide.mood,
+            hasReferenceVisual: styleGuide.hasReferenceVisual,
+          }
+        : null;
       return res.json({
         success: true,
         previewOnly: true,
         designMode: isNairobiAiMode ? 'nairobi_ai' : 'studio',
         actorAgentId: isNairobiAiMode ? 'nairobi-marketing' : null,
+        videoReelMode: Boolean(hasVideoClips),
+        styleGuide: publicStyleGuide,
         aiImageSource: aiImageMeta?.aiImageSource || null,
         aiImageModel: aiImageMeta?.aiImageModel || null,
         aiImageNote: aiImageMeta?.aiImageNote || null,
@@ -1459,3 +1678,6 @@ module.exports.parseMarketingContent = parseMarketingContent;
 module.exports.buildNairobiStudioPrompt = buildNairobiStudioPrompt;
 module.exports.generateAICopywriting = generateAICopywriting;
 module.exports.generateNairobiStudioImage = generateNairobiStudioImage;
+module.exports.extractReferenceStyleFromUrl = extractReferenceStyleFromUrl;
+module.exports.isSafeExternalReferenceUrl = isSafeExternalReferenceUrl;
+module.exports.NAIROBI_IMAGE_MODELS = NAIROBI_IMAGE_MODELS;

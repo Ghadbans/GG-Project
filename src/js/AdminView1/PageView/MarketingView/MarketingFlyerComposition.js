@@ -1,9 +1,143 @@
 import React from 'react';
-import { AbsoluteFill, Audio, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, Video, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import defaultGgLogo from '../../../img/GG-2 copy.png';
 
 function isSafeRemotionAudioSrc(src) {
   return typeof src === 'string' && /^(data:audio\/[a-z0-9.+-]+;base64,|https:\/\/)/i.test(src.trim());
 }
+
+/**
+ * Automatic Global Gate Brand Stamp (Rule 266)
+ * Deterministically locks Global Gate SARL logo, Kolwezi DRC, www.globalgate.sarl & +243 827 722 222
+ * onto every Nairobi Studio AI flyer and Video/Reel end-card so branding is always razor-sharp and typo-free.
+ */
+export const GlobalGateBrandStamp = ({ brandLogo = null, isReel = false, fullCard = false }) => {
+  const logoSrc = brandLogo || defaultGgLogo;
+  if (fullCard) {
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0b132b 58%, #040714 100%)',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          padding: 64,
+          textAlign: 'center',
+          fontFamily: "'Segoe UI', 'Inter', Arial, sans-serif",
+          color: '#ffffff',
+        }}
+      >
+        <div
+          style={{
+            width: 150,
+            height: 150,
+            borderRadius: 28,
+            backgroundColor: '#ffffff',
+            padding: 16,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            boxShadow: '0 20px 50px rgba(0,0,0,0.55)',
+            border: '3px solid #f59e0b',
+            marginBottom: 28,
+          }}
+        >
+          <img src={logoSrc} alt="Global Gate SARL" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        </div>
+        <div style={{ fontSize: 44, fontWeight: 900, letterSpacing: '2px', color: '#ffffff' }}>
+          GLOBAL GATE SARL
+        </div>
+        <div style={{ fontSize: 22, fontWeight: 600, letterSpacing: '2.5px', color: '#fbbf24', marginTop: 8, textTransform: 'uppercase' }}>
+          Kolwezi, DRC
+        </div>
+        <div
+          style={{
+            marginTop: 32,
+            padding: '18px 36px',
+            borderRadius: 999,
+            background: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
+            color: '#0f172a',
+            fontSize: 30,
+            fontWeight: 900,
+            letterSpacing: '1px',
+            boxShadow: '0 12px 32px rgba(245,158,11,0.4)',
+          }}
+        >
+          +243 827 722 222
+        </div>
+        <div style={{ fontSize: 24, fontWeight: 700, color: '#93c5fd', marginTop: 22, letterSpacing: '1px' }}>
+          www.globalgate.sarl
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 20,
+        padding: isReel ? '22px 34px' : '16px 28px',
+        background: 'linear-gradient(180deg, rgba(4,7,20,0.78) 0%, rgba(4,7,20,0.96) 100%)',
+        borderTop: '2.5px solid #f59e0b',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 16,
+        fontFamily: "'Segoe UI', 'Inter', Arial, sans-serif",
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div
+          style={{
+            width: isReel ? 58 : 48,
+            height: isReel ? 58 : 48,
+            borderRadius: 10,
+            backgroundColor: '#ffffff',
+            padding: 5,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            border: '1.5px solid #f59e0b',
+            flexShrink: 0,
+          }}
+        >
+          <img src={logoSrc} alt="Global Gate SARL" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+        </div>
+        <div>
+          <div style={{ fontSize: isReel ? 22 : 18, fontWeight: 900, letterSpacing: '1.2px', color: '#ffffff', lineHeight: 1.15 }}>
+            GLOBAL GATE SARL
+          </div>
+          <div style={{ fontSize: isReel ? 15 : 13, fontWeight: 600, color: '#cbd5e1', marginTop: 2 }}>
+            Kolwezi, DRC · <span style={{ color: '#93c5fd', fontWeight: 700 }}>www.globalgate.sarl</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        style={{
+          padding: isReel ? '12px 22px' : '9px 18px',
+          borderRadius: 12,
+          background: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
+          color: '#0f172a',
+          fontWeight: 900,
+          fontSize: isReel ? 20 : 17,
+          letterSpacing: '0.5px',
+          whiteSpace: 'nowrap',
+          boxShadow: '0 6px 20px rgba(0,0,0,0.45)',
+        }}
+      >
+        +243 827 722 222
+      </div>
+    </div>
+  );
+};
 
 const THEME_PALETTES = {
   universal: {
@@ -71,6 +205,8 @@ export const StudioFlyerView = ({
   badges = [],
   productImage = null,
   aiFlyerImage = null,
+  videoClips = [],
+  brandLogo = null,
   designMode = 'studio',
   theme = 'universal',
   aspect = 'square',
@@ -80,8 +216,90 @@ export const StudioFlyerView = ({
   const palette = THEME_PALETTES[theme] || THEME_PALETTES.universal;
   const isReel = aspect === 'reel';
 
-  // Rule 265: When Nairobi Studio AI Design mode supplies a custom generated poster,
-  // render it full-bleed with subtle Ken Burns motion instead of the static 4-box template.
+  // Rule 266: Video / Reel Mode — compose uploaded video clips with dynamic text overlays,
+  // smooth transitions, and an automatic Global Gate Brand Stamp end-card (9:16 Reel).
+  const safeVideoClips = Array.isArray(videoClips)
+    ? videoClips.filter((v) => typeof (v?.src || v?.dataUrl || v) === 'string' && (v?.src || v?.dataUrl || v).length > 10)
+    : [];
+  if (safeVideoClips.length > 0) {
+    const clipFrames = 90;
+    const totalClipsFrames = safeVideoClips.length * clipFrames;
+    const overlayOpacity = interpolate(frame, [0, 15], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+    return (
+      <div style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', backgroundColor: '#040714', overflow: 'hidden' }}>
+        {safeVideoClips.map((clip, idx) => {
+          const clipSrc = typeof clip === 'string' ? clip : (clip.src || clip.dataUrl);
+          return (
+            <Sequence key={idx} from={idx * clipFrames} durationInFrames={clipFrames}>
+              <Video
+                src={clipSrc}
+                muted
+                style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+              />
+            </Sequence>
+          );
+        })}
+
+        {/* Dynamic Top Offer Overlay during clips */}
+        {frame < totalClipsFrames && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 44,
+              left: 36,
+              right: 36,
+              zIndex: 15,
+              opacity: overlayOpacity,
+              fontFamily: "'Segoe UI', 'Inter', Arial, sans-serif",
+            }}
+          >
+            <div
+              style={{
+                display: 'inline-block',
+                padding: '8px 20px',
+                borderRadius: 999,
+                backgroundColor: 'rgba(15,23,42,0.85)',
+                border: '2px solid #f59e0b',
+                color: '#fbbf24',
+                fontWeight: 900,
+                fontSize: 18,
+                letterSpacing: '1.5px',
+                textTransform: 'uppercase',
+                marginBottom: 14,
+              }}
+            >
+              {String(badge || 'SPECIAL OFFER').toUpperCase()}
+            </div>
+            <div
+              style={{
+                background: 'linear-gradient(135deg, rgba(4,7,20,0.82), rgba(15,23,42,0.72))',
+                borderLeft: '6px solid #f59e0b',
+                borderRadius: 16,
+                padding: '18px 24px',
+                color: '#ffffff',
+                fontSize: isReel ? 42 : 34,
+                fontWeight: 900,
+                lineHeight: 1.12,
+                textShadow: '0 4px 16px rgba(0,0,0,0.6)',
+              }}
+            >
+              {String(headline || 'GLOBAL GATE OFFER').toUpperCase()}
+            </div>
+          </div>
+        )}
+
+        {/* Persistent Brand Stamp on clips + Full End-Card after clips */}
+        {frame < totalClipsFrames ? (
+          <GlobalGateBrandStamp brandLogo={brandLogo} isReel={isReel} fullCard={false} />
+        ) : (
+          <GlobalGateBrandStamp brandLogo={brandLogo} isReel={isReel} fullCard={true} />
+        )}
+      </div>
+    );
+  }
+
+  // Rule 265 / 266: When Nairobi Studio AI Design mode supplies a custom generated poster,
+  // render it full-bleed with subtle Ken Burns motion + Automatic Global Gate Brand Stamp.
   if (designMode === 'nairobi_ai' && aiFlyerImage && typeof aiFlyerImage === 'string') {
     const zoomScale = interpolate(frame, [0, 150], [1.0, 1.04], {
       extrapolateLeft: 'clamp',
@@ -112,6 +330,7 @@ export const StudioFlyerView = ({
             transformOrigin: 'center center',
           }}
         />
+        <GlobalGateBrandStamp brandLogo={brandLogo} isReel={isReel} fullCard={false} />
       </div>
     );
   }

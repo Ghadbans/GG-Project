@@ -1232,7 +1232,21 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       inlineAudioSrc = null;
     }
 
-    const compositionId = aspect === 'reel' ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';
+    let inlineBrandLogo = payload.brandLogo || null;
+    if (!inlineBrandLogo) {
+      try {
+        const logoPath = path.join(projectRoot, 'src', 'js', 'img', 'GG-2 copy.png');
+        if (fs.existsSync(logoPath)) {
+          inlineBrandLogo = `data:image/png;base64,${fs.readFileSync(logoPath).toString('base64')}`;
+        }
+      } catch (_) {}
+    }
+
+    const videoClips = Array.isArray(payload.videoClips)
+      ? payload.videoClips.filter((v) => v && typeof (v.dataUrl || v.src || v) === 'string').slice(0, 4)
+      : [];
+
+    const compositionId = (aspect === 'reel' || videoClips.length > 0) ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';
     const inputProps = {
       badge: payload.badge || 'SPECIAL OFFER',
       headline: payload.headline || 'GLOBAL GATE OFFER',
@@ -1241,10 +1255,12 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       badges: Array.isArray(payload.badges) ? payload.badges : [],
       productImage: payload.productImage || null,
       aiFlyerImage: payload.aiFlyerImage || null,
+      videoClips,
+      brandLogo: inlineBrandLogo,
       designMode: payload.designMode || 'studio',
       audioSrc: inlineAudioSrc,
       theme: payload.theme || 'universal',
-      aspect,
+      aspect: videoClips.length > 0 ? 'reel' : aspect,
     };
 
     const composition = await selectComposition({
@@ -1253,8 +1269,12 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       inputProps,
     });
 
+    const dynamicDuration = videoClips.length > 0
+      ? Math.min(450, videoClips.length * 90 + 60)
+      : composition.durationInFrames;
+
     await renderMedia({
-      composition,
+      composition: { ...composition, durationInFrames: dynamicDuration },
       serveUrl: cachedRemotionServeUrl,
       codec: 'h264',
       outputLocation: saveRes.filePath,
