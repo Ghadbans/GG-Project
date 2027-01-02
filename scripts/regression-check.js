@@ -7315,6 +7315,57 @@ async function runTests() {
     );
   }
 
+  // Group 2dj: Rule 265 — Marketing MP4 ECONNREFUSED Fix & Nairobi Studio AI Flyer/Caption Generation
+  console.log('\n[Group 2dj: Rule 265 — Remotion MP4 Audio Fix & Nairobi Studio AI Design]');
+  {
+    const compSrc265 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingFlyerComposition.js'), 'utf8');
+    const mainJsSrc265 = fs.readFileSync(path.join(__dirname, '../main.js'), 'utf8');
+    const mktViewSrc265 = fs.readFileSync(path.join(__dirname, '../src/js/AdminView1/PageView/MarketingView/MarketingViewAdmin.js'), 'utf8');
+    const mktRouteSrc265 = fs.readFileSync(path.join(__dirname, '../server/routes/marketingRoutes.js'), 'utf8');
+    const mktRoute265 = require('../server/routes/marketingRoutes');
+
+    assert(
+      !compSrc265.includes('studio-bgm.wav') &&
+        !compSrc265.includes('localhost:3000') &&
+        compSrc265.includes('isSafeRemotionAudioSrc') &&
+        compSrc265.includes("designMode === 'nairobi_ai' && aiFlyerImage"),
+      'MarketingFlyerComposition.js eliminates localhost:3000/studio-bgm.wav import, guards <Audio>, and renders Nairobi Studio AI flyers full-bleed'
+    );
+    assert(
+      mainJsSrc265.includes('data:audio/wav;base64,') &&
+        mainJsSrc265.includes('aiFlyerImage: payload.aiFlyerImage || null') &&
+        mainJsSrc265.includes("designMode: payload.designMode || 'studio'"),
+      'main.js inlines local studio-bgm.wav as data URI (or skips cleanly) and forwards Nairobi AI props into Remotion export'
+    );
+
+    const parsed265 = mktRoute265.parseMarketingContent('AC & Solar Preventive Maintenance Promotion in Kolwezi');
+    const prompt265 = mktRoute265.buildNairobiStudioPrompt({
+      brief: 'AC & Solar Preventive Maintenance Promotion in Kolwezi',
+      copyData: parsed265,
+      aspect: 'square',
+      hasProductImage: false,
+    });
+    assert(
+      Boolean(parsed265.captions?.facebook) &&
+        Boolean(parsed265.captions?.instagram) &&
+        Boolean(parsed265.captions?.whatsapp) &&
+        parsed265.captions.whatsapp.includes('+243 827 722 222') &&
+        prompt265.includes('GLOBAL GATE SARL') &&
+        prompt265.includes('Kolwezi, DRC') &&
+        prompt265.includes('+243 827 722 222'),
+      'Nairobi Studio generates tailored Facebook/Instagram/WhatsApp captions & branded art-direction prompts for the exact offer'
+    );
+    assert(
+      mktRouteSrc265.includes('process.env.GEMINI_API_KEY') &&
+        mktRouteSrc265.includes('if (previewOnly)') &&
+        mktViewSrc265.includes('Generate with Nairobi Studio (AI Design)') &&
+        mktViewSrc265.includes('result.copy.captions.facebook') &&
+        mktViewSrc265.includes('result.copy.captions.instagram') &&
+        mktViewSrc265.includes('result.copy.captions.whatsapp'),
+      'MarketingViewAdmin & marketingRoutes reuse GEMINI_API_KEY, expose Nairobi Studio AI mode, and preserve the two-stage Preview -> CEO Approval -> Publish gate'
+    );
+  }
+
   let authToken = null;
   if (mongoose.connection.readyState === 1) {
     const User = require('../server/model/employeeUserSchema');

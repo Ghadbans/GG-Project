@@ -1209,12 +1209,27 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       process.chdir(projectRoot);
     }
 
-    if (!cachedRemotionServeUrl) {
-      const bundleOutDir = path.join(os.tmpdir(), 'gg-remotion-bundle');
+    if (!cachedRemotionServeUrl || !fs.existsSync(cachedRemotionServeUrl)) {
+      const bundleOutDir = path.join(os.tmpdir(), 'gg-remotion-bundle-v2');
       cachedRemotionServeUrl = await bundle({
         entryPoint,
         outDir: bundleOutDir,
       });
+    }
+
+    // Rule 265: Inline local studio-bgm.wav as a data:audio/wav URI (or skip audio cleanly if absent)
+    // so Remotion never attempts http://localhost:3000/*.wav fetches that fail with ECONNREFUSED ::1:3000.
+    let inlineAudioSrc = null;
+    try {
+      const bgmPath = path.join(projectRoot, 'src', 'remotion', 'studio-bgm.wav');
+      if (fs.existsSync(bgmPath)) {
+        const bgmBuf = fs.readFileSync(bgmPath);
+        if (bgmBuf && bgmBuf.length > 0 && bgmBuf.length <= 2 * 1024 * 1024) {
+          inlineAudioSrc = `data:audio/wav;base64,${bgmBuf.toString('base64')}`;
+        }
+      }
+    } catch (_) {
+      inlineAudioSrc = null;
     }
 
     const compositionId = aspect === 'reel' ? 'GlobalGateVerticalReel' : 'GlobalGateSquareFlyer';
@@ -1225,6 +1240,9 @@ ipcMain.handle('export-marketing-mp4', async (_event, payload = {}) => {
       slogan: payload.slogan || '',
       badges: Array.isArray(payload.badges) ? payload.badges : [],
       productImage: payload.productImage || null,
+      aiFlyerImage: payload.aiFlyerImage || null,
+      designMode: payload.designMode || 'studio',
+      audioSrc: inlineAudioSrc,
       theme: payload.theme || 'universal',
       aspect,
     };

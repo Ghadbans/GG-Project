@@ -193,6 +193,18 @@ function parseMarketingContent(rawBrief, customSlogan = '') {
     '💬 Contact our team today to place your order or request an official quote!\n\n' +
     '#GlobalGate #Kolwezi #Lualaba #DRC #QualityFirst #B2B #SpecialOffer';
 
+  const captions = {
+    facebook: caption,
+    instagram:
+      `✨ ${headline}\n\n${subtitle}\n\n` +
+      badges.map(b => `${b.icon || '✅'} ${b.title} — ${b.sub}`).join('\n') +
+      `\n\n📍 Global Gate SARL · Kolwezi, DRC\n📲 WhatsApp / Call: +243 827 722 222\n\n#GlobalGateSARL #Kolwezi #Lualaba #DRC #Engineering #QualityService`,
+    whatsapp:
+      `*GLOBAL GATE SARL — ${badge}*\n*${headline}*\n\n${subtitle}\n\n` +
+      badges.map(b => `• *${b.title}*: ${b.sub}`).join('\n') +
+      `\n\n📍 Kolwezi, Lualaba, DRC\n📞 Call / WhatsApp: +243 827 722 222\nReply here for an immediate quote.`,
+  };
+
   return {
     cleanBrief: clean,
     badge,
@@ -200,12 +212,35 @@ function parseMarketingContent(rawBrief, customSlogan = '') {
     subtitle,
     slogan: finalSlogan,
     badges,
-    caption
+    caption,
+    captions,
   };
 }
 
+function buildNairobiStudioPrompt({ brief, copyData, aspect = 'square', hasProductImage = false }) {
+  const layoutLabel = aspect === 'reel' ? 'vertical 9:16 social media reel poster' : 'square 1:1 commercial social media flyer poster';
+  const highlights = (Array.isArray(copyData?.badges) ? copyData.badges : [])
+    .slice(0, 4)
+    .map((b) => `${b.title} (${b.sub})`)
+    .join(', ');
+  return [
+    `Create a high-end, bespoke agency-grade ${layoutLabel} designed by Nairobi Studio for GLOBAL GATE SARL (Kolwezi, Lualaba, DR Congo).`,
+    `EXACT CAMPAIGN BRIEF: "${String(brief || copyData?.headline || '').trim()}"`,
+    `HEADLINE TEXT TO FEATURE PROMINENTLY: "${copyData?.headline || ''}"`,
+    `OFFER BADGE: "${copyData?.badge || 'SPECIAL OFFER'}"`,
+    `SUBTITLE / OFFER DETAILS: "${copyData?.subtitle || ''}"`,
+    highlights ? `KEY OFFER HIGHLIGHTS: ${highlights}` : '',
+    `BRANDING & CONTACT FOOTER (MUST BE CLEANLY INTEGRATED): "GLOBAL GATE SARL" | "Kolwezi, DRC" | "+243 827 722 222"`,
+    hasProductImage
+      ? 'Incorporate the provided product/service photo naturally as the hero visual centerpiece with realistic studio lighting.'
+      : 'Illustrate realistic, crisp commercial photography / 3D editorial artwork matching the EXACT brief subject (do NOT use generic unrelated icons or a 4-box corporate grid).',
+    'Visual direction: Executive modern industrial-commercial aesthetic using deep navy (#0f172a), crisp white typography, and warm amber-gold (#f59e0b) accents. Ultra-sharp layout, generous breathing room, zero garbled text, zero watermarks.',
+  ].filter(Boolean).join('\n');
+}
+
 /**
- * Optional Gemini AI Creative Copywriter (falls back cleanly to parseMarketingContent)
+ * Optional Gemini AI Creative Copywriter — Nairobi Studio (nairobi-marketing)
+ * Reuses process.env.GEMINI_API_KEY cleanly; generates tailored per-platform captions for Facebook (GG SARL), Instagram (@globalgate.sarl), and WhatsApp.
  */
 async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'universal') {
   const fallback = parseMarketingContent(rawBrief, customSlogan);
@@ -214,53 +249,180 @@ async function generateAICopywriting(rawBrief, customSlogan = '', theme = 'unive
     return fallback;
   }
 
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 6000);
-    const prompt = [
-      'You are an executive B2B marketing copywriter for GLOBAL GATE SARL in Kolwezi, Lualaba, DR Congo (engineering, solar energy, construction, industrial supply, security/CCTV).',
-      `Brief: "${rawBrief}"`,
-      `Visual Theme: "${theme}"`,
-      customSlogan ? `Required Slogan: "${customSlogan}"` : '',
-      'Return ONLY valid JSON with keys:',
-      '- badge: 2-3 words uppercase (e.g. "SOLAR POWER", "TURNKEY SOLUTIONS", "LIMITED OFFER")',
-      '- headline: punchy 4-9 words uppercase, NO ellipsis (...), under 72 chars',
-      '- subtitle: 1 crisp sentence (12-20 words) highlighting business value',
-      '- slogan: 1 memorable tagline (8-14 words)',
-      '- badges: array of exactly 4 objects { "icon": "<single emoji>", "title": "<2-3 words>", "sub": "<2-4 words>" }',
-      '- caption: engaging WhatsApp & Facebook post with emojis, bullet highlights, Kolwezi/Lualaba location, +243 827 722 222 contact, and hashtags.'
-    ].filter(Boolean).join('\n');
+  const prompt = [
+    'You are Nairobi Studio (nairobi-marketing), Creative & Social Marketing Director for GLOBAL GATE SARL in Kolwezi, Lualaba, DR Congo.',
+    `Brief: "${rawBrief}"`,
+    `Visual Theme: "${theme}"`,
+    customSlogan ? `Required Slogan: "${customSlogan}"` : '',
+    'Match the EXACT offer in the brief (never substitute generic company divisions unless the brief explicitly asks for a company overview).',
+    'Return ONLY valid JSON with keys:',
+    '- badge: 2-3 words uppercase (e.g. "AC & SOLAR CARE", "LIMITED OFFER")',
+    '- headline: punchy 4-9 words uppercase, NO ellipsis (...), under 72 chars',
+    '- subtitle: 1 crisp sentence (12-20 words) matching the exact offer',
+    '- slogan: 1 memorable tagline (8-14 words)',
+    '- badges: array of exactly 4 objects { "icon": "<single emoji>", "title": "<2-3 words>", "sub": "<2-4 words>" } strictly tailored to the brief',
+    '- caption: main promotional caption',
+    '- captions: object with 3 tailored platform captions:',
+    '   - facebook: engaging post for Facebook Page "GG SARL" with offer highlights, Kolwezi DRC, +243 827 722 222, CTA, and hashtags',
+    '   - instagram: crisp visual post for Instagram "@globalgate.sarl" with clean spacing, CTA, and focused hashtags',
+    '   - whatsapp: concise direct broadcast for WhatsApp with *bold* formatting, bullet highlights, and +243 827 722 222 CTA'
+  ].filter(Boolean).join('\n');
 
-    const resp = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.7, responseMimeType: 'application/json' },
-        }),
-      }
-    );
-    clearTimeout(timer);
-    if (!resp.ok) return fallback;
-    const json = await resp.json();
-    const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) return fallback;
-    const ai = JSON.parse(text);
-    return {
-      cleanBrief: fallback.cleanBrief,
-      badge: String(ai.badge || fallback.badge).toUpperCase().slice(0, 26),
-      headline: String(ai.headline || fallback.headline).toUpperCase().slice(0, 78),
-      subtitle: String(ai.subtitle || fallback.subtitle),
-      slogan: customSlogan ? customSlogan.trim() : String(ai.slogan || fallback.slogan),
-      badges: Array.isArray(ai.badges) && ai.badges.length === 4 ? ai.badges : fallback.badges,
-      caption: String(ai.caption || fallback.caption),
-    };
-  } catch (_err) {
-    return fallback;
+  const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+  for (const model of models) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 12000);
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.75, responseMimeType: 'application/json' },
+          }),
+        }
+      );
+      clearTimeout(timer);
+      if (!resp.ok) continue;
+      const json = await resp.json();
+      const text = json?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (!text) continue;
+      const ai = JSON.parse(text);
+      const mainCaption = String(ai.caption || ai.captions?.facebook || fallback.caption);
+      return {
+        cleanBrief: fallback.cleanBrief,
+        badge: String(ai.badge || fallback.badge).toUpperCase().slice(0, 26),
+        headline: String(ai.headline || fallback.headline).toUpperCase().slice(0, 78),
+        subtitle: String(ai.subtitle || fallback.subtitle),
+        slogan: customSlogan ? customSlogan.trim() : String(ai.slogan || fallback.slogan),
+        badges: Array.isArray(ai.badges) && ai.badges.length === 4 ? ai.badges : fallback.badges,
+        caption: mainCaption,
+        captions: {
+          facebook: String(ai.captions?.facebook || mainCaption || fallback.captions.facebook),
+          instagram: String(ai.captions?.instagram || fallback.captions.instagram),
+          whatsapp: String(ai.captions?.whatsapp || fallback.captions.whatsapp),
+        },
+      };
+    } catch (_err) {
+      // Try next Gemini model
+    }
   }
+  return fallback;
+}
+
+/**
+ * Nairobi Studio AI Image Generator (reuses existing process.env.GEMINI_API_KEY via Gemini Native Image / Imagen 3)
+ * Falls back cleanly to a tailored offer-specific SVG poster (never the static 4-box template).
+ */
+async function generateNairobiStudioImage({ brief, copyData, aspect = 'square', productImage = null }) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  const visualPrompt = buildNairobiStudioPrompt({
+    brief,
+    copyData,
+    aspect,
+    hasProductImage: Boolean(productImage && /^data:image\/(png|jpe?g|webp);base64,/i.test(productImage)),
+  });
+
+  if (apiKey && typeof fetch === 'function') {
+    // Tier 1: Gemini Native Image Generation (supports optional productImage reference)
+    const imageModels = ['gemini-2.5-flash-image-preview', 'gemini-2.0-flash-exp-image-generation'];
+    const baseParts = [{ text: visualPrompt }];
+    if (productImage && typeof productImage === 'string') {
+      const m = productImage.match(/^data:(image\/(?:png|jpeg|jpg|webp));base64,([A-Za-z0-9+/=]+)$/i);
+      if (m) {
+        baseParts.push({ inlineData: { mimeType: m[1].toLowerCase() === 'image/jpg' ? 'image/jpeg' : m[1].toLowerCase(), data: m[2] } });
+      }
+    }
+
+    for (const model of imageModels) {
+      try {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 35000);
+        const resp = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [{ parts: baseParts }],
+              generationConfig: { responseModalities: ['TEXT', 'IMAGE'] },
+            }),
+          }
+        );
+        clearTimeout(timer);
+        if (!resp.ok) continue;
+        const json = await resp.json();
+        const parts = json?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find((p) => p?.inlineData?.data && /^image\//i.test(p.inlineData.mimeType || ''));
+        if (imgPart) {
+          const mime = imgPart.inlineData.mimeType || 'image/png';
+          return {
+            flyerBase64: `data:${mime};base64,${imgPart.inlineData.data}`,
+            aiImageSource: 'gemini_image',
+            aiImageModel: model,
+            aiImageNote: `Custom AI flyer generated by Nairobi Studio (${model}).`,
+            visualPrompt,
+          };
+        }
+      } catch (_err) {
+        // Continue to next image model
+      }
+    }
+
+    // Tier 2: Google Imagen 3 via same GEMINI_API_KEY
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      const resp = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/imagen-3.0-generate-002:predict?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            instances: [{ prompt: visualPrompt }],
+            parameters: {
+              sampleCount: 1,
+              aspectRatio: aspect === 'reel' ? '9:16' : '1:1',
+            },
+          }),
+        }
+      );
+      clearTimeout(timer);
+      if (resp.ok) {
+        const json = await resp.json();
+        const b64 = json?.predictions?.[0]?.bytesBase64Encoded;
+        const mime = json?.predictions?.[0]?.mimeType || 'image/png';
+        if (b64) {
+          return {
+            flyerBase64: `data:${mime};base64,${b64}`,
+            aiImageSource: 'imagen_3',
+            aiImageModel: 'imagen-3.0-generate-002',
+            aiImageNote: 'Custom AI flyer generated by Nairobi Studio (Imagen 3).',
+            visualPrompt,
+          };
+        }
+      }
+    } catch (_err) {
+      // Fall through to tailored vector fallback
+    }
+  }
+
+  // Tier 3: Tailored offer-specific SVG poster (uses actual brief copy/highlights — never the static 4-division template)
+  const fallbackSvg = generateSvgFlyerBase64(copyData, '', copyData?.badge || 'SPECIAL OFFER', productImage, 'universal', false, copyData?.slogan || '');
+  return {
+    flyerBase64: fallbackSvg,
+    aiImageSource: 'tailored_vector_fallback',
+    aiImageModel: 'nairobi-vector-fallback',
+    aiImageNote: apiKey
+      ? 'Gemini image model was temporarily unavailable; rendered tailored offer poster with Nairobi Studio copy.'
+      : 'GEMINI_API_KEY not configured on server; rendered tailored offer poster with Nairobi Studio copy.',
+    visualPrompt,
+  };
 }
 
 /**
@@ -805,7 +967,22 @@ router.get('/flyer', (req, res) => {
  * POST /publish - Generate flyer and publish to Facebook and/or WhatsApp
  */
 router.post('/publish', verifyMarketingAccess, async (req, res) => {
-  const { brief, whatsappNumber, platforms = {}, productImage = null, flyerImage = null, previewOnly = false, theme = 'universal', isFullFlyer = false, customSlogan = '' } = req.body;
+  const {
+    brief,
+    whatsappNumber,
+    platforms = {},
+    productImage = null,
+    flyerImage = null,
+    previewOnly = false,
+    theme = 'universal',
+    isFullFlyer = false,
+    customSlogan = '',
+    designMode = 'studio',
+    aspect = 'square',
+    captions: clientCaptions = null,
+  } = req.body;
+
+  const isNairobiAiMode = designMode === 'nairobi_ai' && !isFullFlyer;
 
   if (!brief || !String(brief).trim()) {
     return res.status(400).json({ success: false, error: 'Promotional brief is required.' });
@@ -818,8 +995,8 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 
   const cloudWa = cloudWhatsAppService.getCloudWhatsAppStatus();
 
-  // If Cloud WhatsApp is not ready, check if local agent daemon is listening on port 5055
-  if (!cloudWa.isReady) {
+  // If Cloud WhatsApp is not ready AND not in Nairobi AI Design mode, check if local agent daemon is listening on port 5055
+  if (!cloudWa.isReady && !isNairobiAiMode) {
     try {
       const httpRes = await fetch('http://127.0.0.1:5055/publish', {
         method: 'POST',
@@ -984,12 +1161,28 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
   }
 }
 
-  // Strategy 3: Cloud / Remote environment (24/7 Cloud WhatsApp Master on Railway)
-  console.log('[Marketing] Running via Cloud Platform engine. Generating agency-grade flyer...');
+  // Strategy 3: Cloud / Remote environment (24/7 Cloud WhatsApp Master on Railway + Nairobi Studio AI Design)
+  console.log(`[Marketing] Running via Cloud Platform engine (designMode=${isNairobiAiMode ? 'nairobi_ai' : 'studio'})...`);
   try {
     const copyData = await generateAICopywriting(brief, customSlogan, theme);
-    const flyerBase64 = generateSvgFlyerBase64(copyData, '', copyData.badge, productImage, theme, isFullFlyer, customSlogan);
+    let flyerBase64 = null;
+    let aiImageMeta = null;
+
+    if (isNairobiAiMode && previewOnly) {
+      aiImageMeta = await generateNairobiStudioImage({ brief, copyData, aspect, productImage });
+      flyerBase64 = aiImageMeta.flyerBase64;
+    } else if (isNairobiAiMode && flyerImage && typeof flyerImage === 'string' && /^data:image\//i.test(flyerImage)) {
+      flyerBase64 = flyerImage;
+    } else {
+      flyerBase64 = generateSvgFlyerBase64(copyData, '', copyData.badge, productImage, theme, isFullFlyer, customSlogan);
+    }
+
     const caption = copyData.caption;
+    const resolvedCaptions = {
+      facebook: String(clientCaptions?.facebook || copyData.captions?.facebook || caption),
+      instagram: String(clientCaptions?.instagram || copyData.captions?.instagram || caption),
+      whatsapp: String(clientCaptions?.whatsapp || copyData.captions?.whatsapp || caption),
+    };
 
     const dataUrlMatch = typeof flyerBase64 === 'string'
       ? flyerBase64.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/)
@@ -1002,11 +1195,16 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
       latestFlyerBuffer = Buffer.from(flyerBase64.replace(/^data:image\/svg\+xml;base64,/, ''), 'base64');
     }
 
-    // IF PREVIEW ONLY: DO NOT DISPATCH TO SOCIAL MEDIA PLATFORMS
+    // IF PREVIEW ONLY: DO NOT DISPATCH TO SOCIAL MEDIA PLATFORMS (Strict Two-Stage CEO Approval Gate)
     if (previewOnly) {
       return res.json({
         success: true,
         previewOnly: true,
+        designMode: isNairobiAiMode ? 'nairobi_ai' : 'studio',
+        actorAgentId: isNairobiAiMode ? 'nairobi-marketing' : null,
+        aiImageSource: aiImageMeta?.aiImageSource || null,
+        aiImageModel: aiImageMeta?.aiImageModel || null,
+        aiImageNote: aiImageMeta?.aiImageNote || null,
         brief,
         headline: copyData.headline,
         copy: {
@@ -1015,7 +1213,8 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
           details: copyData.subtitle,
           slogan: copyData.slogan,
           badges: copyData.badges,
-          caption: copyData.caption
+          caption: copyData.caption,
+          captions: resolvedCaptions,
         },
         flyerBase64,
         facebook: { success: false, postId: null, postUrl: null, error: null },
@@ -1093,7 +1292,7 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 
           // Publish to Page Feed
           const feedPayload = {
-            message: caption,
+            message: resolvedCaptions.facebook,
             access_token: fbToken
           };
           if (photoId) {
@@ -1144,7 +1343,7 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
           if (!imageUrl) {
             imageUrl = 'https://api.globalgate.sarl/api/marketing/flyer';
           }
-          const cRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media?image_url=${encodeURIComponent(imageUrl)}&caption=${encodeURIComponent(caption)}&access_token=${igToken}`, { method: 'POST' });
+          const cRes = await fetch(`https://graph.facebook.com/v21.0/${igAccountId}/media?image_url=${encodeURIComponent(imageUrl)}&caption=${encodeURIComponent(resolvedCaptions.instagram)}&access_token=${igToken}`, { method: 'POST' });
           const cData = await cRes.json();
           if (cData.id) {
             // Wait for Meta's async media container to finish processing before calling media_publish
@@ -1196,7 +1395,7 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
           console.log(`[Marketing] [${tenantId}] Dispatching flyer via Railway Cloud WhatsApp Master...`);
           waResult = await cloudWhatsAppService.dispatchMarketingFlyerCloud({
             imageBuffer: photoBuffer,
-            caption,
+            caption: resolvedCaptions.whatsapp,
             recipients: whatsappNumber,
             postToStatus: sendWhatsAppStatus
           });
@@ -1226,6 +1425,8 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 
     return res.json({
       success: true,
+      designMode: isNairobiAiMode ? 'nairobi_ai' : 'studio',
+      actorAgentId: isNairobiAiMode ? 'nairobi-marketing' : null,
       brief,
       copy: {
         badge: copyData.badge,
@@ -1233,7 +1434,8 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
         details: copyData.subtitle || brief,
         slogan: copyData.slogan,
         badges: copyData.badges,
-        caption
+        caption: resolvedCaptions.facebook,
+        captions: resolvedCaptions,
       },
       flyerBase64,
       facebook: fbResult || { success: false, error: postToFacebook ? 'Facebook publish failed.' : 'Facebook dispatch not selected.' },
@@ -1253,3 +1455,7 @@ router.post('/publish', verifyMarketingAccess, async (req, res) => {
 });
 
 module.exports = router;
+module.exports.parseMarketingContent = parseMarketingContent;
+module.exports.buildNairobiStudioPrompt = buildNairobiStudioPrompt;
+module.exports.generateAICopywriting = generateAICopywriting;
+module.exports.generateNairobiStudioImage = generateNairobiStudioImage;

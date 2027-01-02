@@ -128,6 +128,7 @@ function MarketingViewAdmin() {
   const [productImage, setProductImage] = useState(null);
   const [productImageName, setProductImageName] = useState('');
   const [theme, setTheme] = useState('universal'); // 'universal' | 'villa' | 'corporate' | 'industrial' | 'solar'
+  const [designMode, setDesignMode] = useState('nairobi_ai'); // 'nairobi_ai' | 'studio'
   const [flyerAspect, setFlyerAspect] = useState('square'); // 'square' | 'reel'
   const [exportingMp4, setExportingMp4] = useState(false);
   const stillContainerRef = useRef(null);
@@ -654,6 +655,8 @@ function MarketingViewAdmin() {
       whatsappNumber: buildWhatsappNumbers(),
       productImage: productImage || null,
       theme,
+      designMode: isFullFlyer ? 'studio' : designMode,
+      aspect: flyerAspect,
       isFullFlyer,
       previewOnly: true,
       customSlogan: customSlogan.trim(),
@@ -669,9 +672,11 @@ function MarketingViewAdmin() {
     try {
       let resData = null;
 
-      // Primary Channel: Railway Cloud API (universal preview engine for all users and laptops)
+      // Primary Channel: Railway Cloud API (universal preview engine + Nairobi Studio AI Design)
       try {
-        const res = await axios.post(`${API_BASE_URL}/api/marketing/publish`, payload, { timeout: 35000 });
+        const res = await axios.post(`${API_BASE_URL}/api/marketing/publish`, payload, {
+          timeout: designMode === 'nairobi_ai' ? 65000 : 35000,
+        });
         if (res.data && res.data.success) {
           resData = res.data;
         }
@@ -740,7 +745,12 @@ function MarketingViewAdmin() {
     setErrorMessage('');
 
     let exportFlyerImage = result?.flyerBase64 || productImage || null;
-    if (!isFullFlyer && stillContainerRef.current) {
+    const hasRasterAiFlyer =
+      result?.designMode === 'nairobi_ai' &&
+      typeof result?.flyerBase64 === 'string' &&
+      /^data:image\/(png|jpe?g|webp);base64,/i.test(result.flyerBase64);
+
+    if (!isFullFlyer && !hasRasterAiFlyer && stillContainerRef.current) {
       try {
         exportFlyerImage = await toPng(stillContainerRef.current, {
           width: 1080,
@@ -765,6 +775,9 @@ function MarketingViewAdmin() {
       productImage: productImage || null,
       flyerImage: exportFlyerImage,
       theme,
+      designMode: isFullFlyer ? 'studio' : (result?.designMode || designMode),
+      aspect: flyerAspect,
+      captions: result?.copy?.captions || null,
       isFullFlyer,
       previewOnly: false,
       customSlogan: customSlogan.trim(),
@@ -999,17 +1012,46 @@ function MarketingViewAdmin() {
 
                       {!isFullFlyer && (
                         <Box sx={{ mt: 1.5, mb: 1 }}>
-                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5, p: 1.2, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0', flexWrap: 'wrap' }}>
-                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#1e293b' }}>
-                              🎨 Template Style:
+                          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 1.5, p: 1.25, bgcolor: '#f8fafc', borderRadius: 2, border: '1px solid #e2e8f0', flexWrap: 'wrap' }}>
+                            <Typography variant="body2" sx={{ fontWeight: 700, color: '#1e293b', mr: 0.5 }}>
+                              🎨 Design Engine:
                             </Typography>
                             <Chip
-                              label="✨ Clean Universal Commercial Studio"
+                              label="✨ Generate with Nairobi Studio (AI Design)"
                               size="small"
-                              sx={{ fontWeight: 700, bgcolor: '#0f172a', color: '#f8fafc' }}
+                              clickable
+                              onClick={() => {
+                                setDesignMode('nairobi_ai');
+                                setPreviewGenerated(false);
+                                setResult(null);
+                              }}
+                              sx={{
+                                fontWeight: 700,
+                                bgcolor: designMode === 'nairobi_ai' ? '#4f46e5' : '#e2e8f0',
+                                color: designMode === 'nairobi_ai' ? '#ffffff' : '#334155',
+                                '&:hover': { bgcolor: designMode === 'nairobi_ai' ? '#4338ca' : '#cbd5e1' },
+                              }}
                             />
-                            <Typography variant="caption" sx={{ color: '#64748b' }}>
-                              (Universal high-end layout for any product, equipment, or technical service)
+                            <Chip
+                              label="📐 Classic Studio Template"
+                              size="small"
+                              clickable
+                              onClick={() => {
+                                setDesignMode('studio');
+                                setPreviewGenerated(false);
+                                setResult(null);
+                              }}
+                              sx={{
+                                fontWeight: 700,
+                                bgcolor: designMode === 'studio' ? '#0f172a' : '#e2e8f0',
+                                color: designMode === 'studio' ? '#f8fafc' : '#334155',
+                                '&:hover': { bgcolor: designMode === 'studio' ? '#1e293b' : '#cbd5e1' },
+                              }}
+                            />
+                            <Typography variant="caption" sx={{ color: '#475569', width: '100%', mt: 0.25 }}>
+                              {designMode === 'nairobi_ai'
+                                ? 'Nairobi Studio (nairobi-marketing) generates a bespoke AI visual flyer matching your exact brief + tailored captions for Facebook Page, Instagram & WhatsApp.'
+                                : 'Uses the classic Remotion commercial studio template layout.'}
                             </Typography>
                           </Box>
 
@@ -1976,7 +2018,9 @@ function MarketingViewAdmin() {
                             <Box>
                               <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 1, mb: 1.5 }}>
                                 <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1e293b' }}>
-                                  🎬 Remotion Studio Preview ({flyerAspect === 'reel' ? '1080×1920 Reel' : '1080×1080 Flyer'})
+                                  {result.designMode === 'nairobi_ai'
+                                    ? `✨ Nairobi Studio AI Design (${flyerAspect === 'reel' ? '1080×1920 Reel' : '1080×1080 Flyer'})`
+                                    : `🎬 Remotion Studio Preview (${flyerAspect === 'reel' ? '1080×1920 Reel' : '1080×1080 Flyer'})`}
                                 </Typography>
                                 <Box sx={{ display: 'flex', gap: 0.75 }}>
                                   <Chip
@@ -2016,6 +2060,8 @@ function MarketingViewAdmin() {
                                     slogan: result.copy?.slogan || customSlogan || '',
                                     badges: result.copy?.badges || [],
                                     productImage: productImage || null,
+                                    aiFlyerImage: result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null,
+                                    designMode: result.designMode || 'studio',
                                     theme,
                                     aspect: flyerAspect,
                                   }}
@@ -2078,6 +2124,8 @@ function MarketingViewAdmin() {
                                         slogan: result.copy?.slogan || customSlogan || '',
                                         badges: result.copy?.badges || [],
                                         productImage: productImage || null,
+                                        aiFlyerImage: result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null,
+                                        designMode: result.designMode || 'studio',
                                         theme,
                                         aspect: flyerAspect,
                                       });
@@ -2127,6 +2175,8 @@ function MarketingViewAdmin() {
                                     slogan={result.copy?.slogan || customSlogan || ''}
                                     badges={result.copy?.badges || []}
                                     productImage={productImage || null}
+                                    aiFlyerImage={result.designMode === 'nairobi_ai' ? (result.flyerBase64 || null) : null}
+                                    designMode={result.designMode || 'studio'}
                                     theme={theme}
                                     aspect={flyerAspect}
                                   />
@@ -2171,7 +2221,43 @@ function MarketingViewAdmin() {
                         </Box>
                       )}
 
-                      {result.copy?.caption && (
+                      {result.aiImageNote && (
+                        <Alert severity={result.aiImageSource === 'tailored_vector_fallback' ? 'info' : 'success'} sx={{ mt: 1.5, py: 0.25, fontSize: '0.8rem' }}>
+                          {result.aiImageNote}
+                        </Alert>
+                      )}
+
+                      {result.copy?.captions ? (
+                        <Box sx={{ mt: 2, display: 'flex', flexDirection: 'column', gap: 1.25 }}>
+                          <Typography variant="subtitle2" sx={{ fontWeight: 700, color: '#1e293b' }}>
+                            Tailored Platform Captions (Nairobi Studio):
+                          </Typography>
+                          <Paper sx={{ p: 1.25, backgroundColor: '#f8fafc', borderLeft: '3px solid #1877f2' }}>
+                            <Typography variant="caption" sx={{ fontWeight: 800, color: '#1877f2', display: 'block', mb: 0.5 }}>
+                              Facebook Page{integrations.facebook?.pageName ? ` (${integrations.facebook.pageName})` : ''}
+                            </Typography>
+                            <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', fontSize: '0.82rem', color: '#334155', maxHeight: 110, overflowY: 'auto' }}>
+                              {result.copy.captions.facebook}
+                            </Typography>
+                          </Paper>
+                          <Paper sx={{ p: 1.25, backgroundColor: '#f8fafc', borderLeft: '3px solid #e1306c' }}>
+                            <Typography variant="caption" sx={{ fontWeight: 800, color: '#e1306c', display: 'block', mb: 0.5 }}>
+                              Instagram{integrations.instagram?.username ? ` (@${integrations.instagram.username})` : ''}
+                            </Typography>
+                            <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', fontSize: '0.82rem', color: '#334155', maxHeight: 110, overflowY: 'auto' }}>
+                              {result.copy.captions.instagram}
+                            </Typography>
+                          </Paper>
+                          <Paper sx={{ p: 1.25, backgroundColor: '#f8fafc', borderLeft: '3px solid #16a34a' }}>
+                            <Typography variant="caption" sx={{ fontWeight: 800, color: '#16a34a', display: 'block', mb: 0.5 }}>
+                              WhatsApp Broadcast
+                            </Typography>
+                            <Typography variant="body2" sx={{ whiteSpace: 'pre-wrap', fontSize: '0.82rem', color: '#334155', maxHeight: 110, overflowY: 'auto' }}>
+                              {result.copy.captions.whatsapp}
+                            </Typography>
+                          </Paper>
+                        </Box>
+                      ) : result.copy?.caption && (
                         <Box sx={{ mt: 2 }}>
                           <Typography variant="subtitle2" sx={{ fontWeight: 600, color: '#475569', mb: 0.5 }}>
                             Promotional Caption:

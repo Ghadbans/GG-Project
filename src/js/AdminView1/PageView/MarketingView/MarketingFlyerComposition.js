@@ -1,6 +1,9 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import studioBgm from '../../../../remotion/studio-bgm.wav';
+
+function isSafeRemotionAudioSrc(src) {
+  return typeof src === 'string' && /^(data:audio\/[a-z0-9.+-]+;base64,|https:\/\/)/i.test(src.trim());
+}
 
 const THEME_PALETTES = {
   universal: {
@@ -67,6 +70,8 @@ export const StudioFlyerView = ({
   slogan = 'Quality equipment, rapid installation, and trusted support across Lualaba.',
   badges = [],
   productImage = null,
+  aiFlyerImage = null,
+  designMode = 'studio',
   theme = 'universal',
   aspect = 'square',
   frame = 120,
@@ -74,6 +79,42 @@ export const StudioFlyerView = ({
 }) => {
   const palette = THEME_PALETTES[theme] || THEME_PALETTES.universal;
   const isReel = aspect === 'reel';
+
+  // Rule 265: When Nairobi Studio AI Design mode supplies a custom generated poster,
+  // render it full-bleed with subtle Ken Burns motion instead of the static 4-box template.
+  if (designMode === 'nairobi_ai' && aiFlyerImage && typeof aiFlyerImage === 'string') {
+    const zoomScale = interpolate(frame, [0, 150], [1.0, 1.04], {
+      extrapolateLeft: 'clamp',
+      extrapolateRight: 'clamp',
+    });
+    return (
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          backgroundColor: '#040714',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <img
+          src={aiFlyerImage}
+          alt={headline || 'Nairobi Studio AI Flyer'}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            transform: `scale(${zoomScale})`,
+            transformOrigin: 'center center',
+          }}
+        />
+      </div>
+    );
+  }
 
   const headerProgress = spring({ frame, fps, config: { damping: 14, stiffness: 110 } });
   const heroProgress = spring({ frame: Math.max(0, frame - 8), fps, config: { damping: 14, stiffness: 95 } });
@@ -501,9 +542,10 @@ export const StudioFlyerView = ({
 export const MarketingFlyerComposition = (props) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const safeAudioSrc = isSafeRemotionAudioSrc(props.audioSrc) ? props.audioSrc.trim() : null;
   return (
     <AbsoluteFill>
-      <Audio src={studioBgm} volume={0.65} />
+      {safeAudioSrc ? <Audio src={safeAudioSrc} volume={0.65} /> : null}
       <StudioFlyerView {...props} frame={frame} fps={fps} />
     </AbsoluteFill>
   );

@@ -8683,3 +8683,15 @@ Implemented a zero-manual-intervention in-app update pipeline across Electron Wi
   - Left `server/utils/bankBalanceUtils.js` completely untouched.
 - **Frontend (`src/js/AdminView1/PageView/SettingsView/ReconciliationExceptionsPanel.js`):** Displays a read-only `Legacy Pre-Cutoff Skipped: N` chip (with tooltip showing `openingBalanceCutoffDate`) whenever `ignoredLegacyCount > 0`.
 - **Regression Coverage:** Added `[Group 2di: Rule 264]` in `scripts/regression-check.js`.
+
+---
+
+### Rule 265 — Marketing MP4 Export `ECONNREFUSED` Fix & Nairobi Studio AI Flyer/Caption Generation (`v3.7.164`)
+- **Remotion MP4 / Reel Export Fix (`MarketingFlyerComposition.js`, `main.js`):**
+  - Removed the static `import studioBgm from '../../../../remotion/studio-bgm.wav'` from `MarketingFlyerComposition.js` and guarded `<Audio>` via `isSafeRemotionAudioSrc()` (`data:audio/...;base64,` or `https://` only; zero `http://localhost:3000/*.wav` fetches).
+  - Updated `ipcMain.handle('export-marketing-mp4')` in `main.js` to inline local `src/remotion/studio-bgm.wav` as a `data:audio/wav;base64,...` URI (or skip audio cleanly if absent) and forward `aiFlyerImage` + `designMode` into Remotion `inputProps`, eliminating `ECONNREFUSED ::1:3000`.
+- **Nairobi Studio AI Design Mode (`server/routes/marketingRoutes.js`, `MarketingViewAdmin.js`, `MarketingFlyerComposition.js`):**
+  - Added **"Generate with Nairobi Studio (AI Design)"** mode (`designMode: 'nairobi_ai'`) alongside Classic Studio Template in `MarketingViewAdmin.js`.
+  - Reused existing `process.env.GEMINI_API_KEY` (no new paid services or hardcoded keys) to generate tailored per-platform captions for **Facebook Page (`GG SARL`)**, **Instagram (`@globalgate.sarl`)**, and **WhatsApp**, plus bespoke AI visual flyers via Gemini Native Image Generation (`gemini-2.5-flash-image-preview` / `gemini-2.0-flash-exp-image-generation`) -> Imagen 3 (`imagen-3.0-generate-002`) -> tailored offer-specific vector fallback (branded with Global Gate SARL, Kolwezi DRC, `+243 827 722 222`), bypassing the static `TURNKEY ENGINEERING & SUPPLY` 4-box fallback when AI mode is selected.
+  - Preserved the two-stage **Preview -> CEO Approval -> Publish** gate strictly (`previewOnly` never dispatches externally).
+- **Regression Coverage:** Added `[Group 2dj: Rule 265]` in `scripts/regression-check.js`.
